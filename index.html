@@ -972,7 +972,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 
 <!-- Bản 3.2 (15/12/2026): phần giữa hai dấu KK-PRE là Trang chủ dựng sẵn (đúng nội dung lần vẽ đầu tiên của khách), để nội dung hiện ngay khi trang về, không chờ nạp xong mã.
      Dựng lại sau khi sửa trang chủ, thanh điều hướng hoặc danh mục: node tools/dung-san/dung_san.js (kho kk-edu-content); kiểm: thêm --check -->
-<main id="view" class="wrap" tabindex="-1"><!--KK-PRE:home-->
+<main id="view" class="wrap" tabindex="-1" data-kkpre="1"><!--KK-PRE:home-->
   
   <section class="board"><div class="wrap hero">
     <div>
@@ -1155,7 +1155,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
     <button class="btn pri" id="hDemo2">Học thử bài demo</button>
   </section><!--/KK-PRE:home--></main>
 <script>/* Mở thẳng một màn hình khác Trang chủ (#video, #goi, ?bai=...): bỏ ngay phần Trang chủ dựng sẵn để không nháy sai nội dung */
-(function(){try{if(location.hash.replace(/^#/,"")||/[?&]bai=/.test(location.search)){var v=document.getElementById("view");v.innerHTML="";v.setAttribute("aria-busy","true");}}catch(e){}})();</script>
+(function(){try{if(location.hash.replace(/^#/,"")||/[?&]bai=/.test(location.search)){var v=document.getElementById("view");v.innerHTML="";v.removeAttribute("data-kkpre");v.setAttribute("aria-busy","true");}}catch(e){}})();</script>
 <div id="kkLive" class="kksr" role="status" aria-live="polite"></div>
 
 <footer class="ft"><div class="wrap in">
@@ -2743,7 +2743,7 @@ function viewHome(v){
   const nBooks = CATALOG.length, nLessons = CATALOG.reduce((a,b)=>a+(b.lessons||0),0);
   const nVQ = CATALOG.reduce((a,b)=>a+(b.videoQuiz||0),0), nMQ = CATALOG.reduce((a,b)=>a+(b.masteryQuiz||0),0);
   const gradeSpan = L => { const cl=g=>String(g).replace(/\s*\(.*?\)/g,"").trim(); const gs=[...new Set(CATALOG.filter(b=>b.level===L.key).map(b=>b.grade).filter(Boolean))].sort((a,b)=>gradeOrder(a)-gradeOrder(b)).map(cl); const u=[...new Set(gs)]; return u.length>1?`${u[0]} → ${u[u.length-1]}`:(u[0]||""); };
-  v.innerHTML = `
+  const html = `
   ${S.settings.announcement?`<div class="alertbox" style="margin-top:14px">${esc(S.settings.announcement)}</div>`:""}
   <section class="board"><div class="wrap hero">
     <div>
@@ -2833,6 +2833,21 @@ function viewHome(v){
     <div><h2>Học thử ngay, không cần đăng nhập</h2><p>${trialN()} bài đầu của mỗi sách đúng lớp mở miễn phí. Bài demo Toán 7 có video thật, câu hỏi dừng giây và chấm điểm như bài học chính thức.</p></div>
     <button class="btn pri" id="hDemo2">Học thử bài demo</button>
   </section>`;
+  /* Bản 3.2: không thay lại Trang chủ khi nội dung y nguyên. Trước đây mỗi lần render() (2 đến 3 lần lúc khởi động) đều dựng lại toàn bộ:
+     hình minh họa chạy lại từ đầu, và trình duyệt tính lại "nội dung lớn nhất" ở lần vẽ cuối, tức vài giây sau khi trang đã hiện (LCP trễ).
+     a) Lần vẽ đầu: phần dựng sẵn trong HTML trùng với nội dung sắp vẽ thì giữ nguyên các phần tử, chỉ gắn sự kiện.
+     b) Các lần sau: Trang chủ đang hiện đúng nội dung này (và đã gắn sự kiện) thì không làm gì. */
+  const cur = v.querySelector(":scope > section.board");
+  if(cur && cur.__kkHtml === html) return;
+  let keep = false;
+  if(v.hasAttribute("data-kkpre")){
+    v.removeAttribute("data-kkpre");
+    try{ const t=document.createElement("main"); t.innerHTML=html; const o="<"+"!--", c="KK-PRE:home--"+">";   // ghép chuỗi để mã không chứa nguyên văn hai dấu của phần dựng sẵn
+      const norm=x=>x.replace(o+c,"").replace(o+"/"+c,"").replace(/ aria-level="\d"/g,"");   // cấp tiêu đề (aria-level) do kkAfterRender gắn sau mỗi lần vẽ, phần dựng sẵn đã có sẵn
+      keep = norm(t.innerHTML) === norm(v.innerHTML); }catch(e){}
+  }
+  if(!keep) v.innerHTML = html;
+  const sec = v.querySelector(":scope > section.board"); if(sec) sec.__kkHtml = html;
   const goLv=c=>{ catalogFilter.level=c.dataset.lv; catalogFilter.grade=""; go({name:"video"}); };
   v.querySelectorAll(".lvcard").forEach(c=>{ c.onclick=()=>goLv(c); c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); goLv(c); } }; });
   const demo=(vt)=>{ kkTrack("hoc_thu", {vi_tri:vt, ma_sach:"CS-TOAN-7"}); go({name:"hoc", code:"CS-TOAN-7", i:0}); };
