@@ -393,6 +393,19 @@ nav.steps button.active small{opacity:.9}
 .jw{min-width:78px}.jw .wl{white-space:normal;line-height:1.25;font-size:10.5px}
 .jw.lock{opacity:1;background:var(--bg);border-style:dashed}.jw.lock .wn,.jw.lock .wp{color:var(--mute)}
 [role="button"]:focus-visible,[role="group"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Mở trang không xô lệch bố cục: giữ sẵn chỗ cho phần mã vẽ sau khi dữ liệu về. Chân trang không nhảy ra vào màn hình; hàng nhãn ở khối giới thiệu luôn nằm dòng riêng;
+   thanh chặng IELTS giữ sẵn chiều cao cuối (89 px); ô Giọng, Tốc độ có bề rộng cố định từ đầu; trên điện thoại ô tài khoản giữ sẵn chỗ nên hai hàng của thanh đầu trang không xếp lại */
+main{min-height:calc(100vh - 140px)}
+.hero .tags{flex:1 0 100%;align-content:flex-start}
+nav.steps{min-height:89px}
+.topbar .user{min-height:36px}
+#zvoice{width:106px}#zrate{width:72px}
+.topbar .user #kkUser{min-width:137px;min-height:36px}
+@media(max-width:640px){.topbar .user input#uname{flex-basis:100px}}
+@media(max-width:527px){body:has(nav.steps) .hero .tags{min-height:52px}}
+/* Máy tính bảng và cửa sổ hẹp (761 đến 940 px): thanh đầu trang một hàng không đủ chỗ cho Tiếng Trung, ô Giọng và Tốc độ bị cắt ngoài mép phải (tràn 132 px ở 768 px).
+   Cho phép xuống hàng: phần tài khoản và các ô chọn tự xuống hàng hai khi không đủ chỗ, đủ chỗ thì vẫn một hàng */
+@media(min-width:761px) and (max-width:940px){.topbar{flex-wrap:wrap;row-gap:8px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy-bg:#2c5a8f;--teal-t:#4fcfc8;--good-t:#5fd39a;--bad-t:#ff9a8f}
 :root:not([data-theme="light"]) .item .code{color:var(--gold)}
 :root:not([data-theme="light"]) :is(nav.steps button.active .n,.jw.done,.witem.done,.qwrap.right .q,.qwrap.wrong .q,.heat td.h1,.heat td.h2,.heat td.h3,.zvwpage,.chart,.cert,.badge.ok,.badge[style*="background"]){--ink:#14213d;--mute:#5B6B7F;--navy:#0f2a4a;--line:#d8e0ea;--card:#ffffff;--light:#EAF5F4;--teal-t:#0A6F6B;--good-t:#1B7F3B;--bad-t:#B3261E;color:#14213d}}

@@ -905,6 +905,9 @@ html.rx-lock #cbFab,html.rx-lock #cbPanel,html.rx-lock .consent{display:none!imp
 .hero>*{min-width:0}.hero .examcta em{min-width:0}
 @media(max-width:520px){.hero .examcta em,.hero .examcta i{white-space:normal}}
 @media(max-width:400px){.hero .examcta{font-size:.9rem;gap:8px;padding-right:14px}.hero .examcta span{display:none}}
+/* Tiêu đề Trang chủ: chỗ ngắt dòng do bề rộng màn hình quyết định, không do phông đang hiện. Trước đây phông dự phòng hẹp hơn xếp "giáo dục số trọn đời" trên một dòng,
+   phông thật về thì thành hai dòng, đẩy cả phần dưới xuống 64 px (xô lệch bố cục). Từ 480 đến 900 px dòng này luôn đủ chỗ (dư trên 20%) nên để tự nhiên */
+@media(min-width:480px) and (max-width:900px){.hero-title .hbr{display:none}}
 a.btn{text-decoration:none}
 @media(max-width:480px){.kksep{display:none}}
 /* Chế độ tối: ba chỗ dùng màu mực đậm (--ink) làm màu chữ nên thành chữ tối trên nền tối (1,1:1): số sách ở bậc thang học vấn, tiêu đề cột của bảng, số thứ tự bài học */
@@ -979,7 +982,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
       <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
       <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp&nbsp;1 đến Lớp&nbsp;12</i></em><span aria-hidden="true">→</span></a>
       <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.2</div>
-      <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <span class="gold glow">trọn đời</span></h1>
+      <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">248 đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
       <div class="rowline">
@@ -2750,7 +2753,7 @@ function viewHome(v){
       <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
       <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp&nbsp;1 đến Lớp&nbsp;12</i></em><span aria-hidden="true">→</span></a>
       <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.2</div>
-      <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <span class="gold glow">trọn đời</span></h1>
+      <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">${nBooks} đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
       <div class="rowline">
