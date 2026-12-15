@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Allow: /media/fonts/
+Allow: /media/logo/
 Disallow: /media/
 Disallow: /bao-cao/
 

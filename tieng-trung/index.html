@@ -21,12 +21,10 @@
 <meta property="og:title" content="Tiếng Trung giao tiếp tương tác - KK-EDU">
 <meta property="og:description" content="140 bài tiếng Trung giao tiếp cho người Việt: chữ Hán, phát âm, ghép câu, nghe hiểu, role-play với AI."><meta property="og:url" content="https://www.kk-edu.com/tieng-trung/"><meta property="og:image" content="https://www.kk-edu.com/hoc-tieng-trung/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="KK-EDU GIA SƯ SỐ - học bằng video tương tác từ Nhà trẻ đến Tiến sĩ">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='%230f2a4a'/%3E%3Cpath d='M24 15.2 C20.4 11.2 15.4 10.4 11.6 12.3 C13.7 7.3 20.2 6 24 9.5 C27.8 6 34.3 7.3 36.4 12.3 C32.6 10.4 27.6 11.2 24 15.2 Z' fill='%23faf6ec'/%3E%3Cpath transform='translate(15 -2.2)' d='M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z' fill='%234f7bab'/%3E%3Cpath transform='translate(10.4 0)' d='M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z' fill='%23e0b941' stroke='%230f2a4a' stroke-width='1.2' paint-order='stroke'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/media/fonts/kk-fonts.css?v=20261215">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
-:root{--navy:#0f2a4a;--teal:#0E8F8A;--gold:#d4af37;--gold2:#a9871f;--bg:#f5f7fb;--card:#ffffff;--ink:#14213d;--mute:#5B6B7F;--line:#d8e0ea;--light:#EAF5F4;--bad:#B3261E;--good:#1B7F3B;--warn:#8a5a00;--warnbg:#FFF4D6;--font-d:"Playfair Display","Noto Serif",Georgia,serif;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root{--navy:#0f2a4a;--teal:#0C7D79;--gold:#d4af37;--gold2:#a9871f;--bg:#f5f7fb;--card:#ffffff;--ink:#14213d;--mute:#5B6B7F;--line:#d8e0ea;--light:#EAF5F4;--bad:#B3261E;--good:#1B7F3B;--warn:#8a5a00;--warnbg:#FFF4D6;--font-d:"Playfair Display","Noto Serif",Georgia,serif;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1626;--card:#132238;--ink:#e6edf5;--mute:#9FB0C3;--line:#2b3a4d;--light:#13303a;--navy:#dbe7f5;--warnbg:#3a2f12}}
 :root[data-theme="dark"]{--bg:#0b1626;--card:#132238;--ink:#e6edf5;--mute:#9FB0C3;--line:#2b3a4d;--light:#13303a;--navy:#dbe7f5;--warnbg:#3a2f12}
 *{box-sizing:border-box}
@@ -34,49 +32,49 @@ body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font
 nav.steps{display:flex;gap:6px;padding:10px 16px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
 nav.steps::-webkit-scrollbar{display:none}
 nav.steps button{flex:1;min-width:120px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 6px;border-radius:999px;cursor:pointer;font-size:13px;white-space:nowrap;font-family:var(--font);font-weight:500}
-nav.steps button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-nav.steps button .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--light);color:var(--teal);font-weight:700;font-size:12px;line-height:20px;text-align:center;margin-right:6px}
+nav.steps button.active{background:var(--navy-bg);color:#fff;border-color:var(--navy-bg)}
+nav.steps button .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--light);color:var(--teal-t);font-weight:700;font-size:12px;line-height:20px;text-align:center;margin-right:6px}
 nav.steps button.active .n{background:#fff}
 main{max-width:1200px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 0 rgba(15,42,74,.04)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .skill{cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
-.skill:hover,.skill.sel{border-color:var(--teal)}
-.skill h3{margin:0 0 6px;color:var(--teal)}
+.skill:hover,.skill.sel{border-color:var(--teal-t)}
+.skill h3{margin:0 0 6px;color:var(--teal-t)}
 .skill small{color:var(--mute)}
 h1{font-family:var(--font-d);font-size:26px;margin:0 0 8px;color:var(--navy);letter-spacing:.005em}
 h2{font-family:var(--font-d);font-size:20px;margin:14px 0 8px;color:var(--navy)}
 h3{font-size:15px;margin:12px 0 6px}
 .mute{color:var(--mute);font-size:13px}
-button.btn{font-family:var(--font);font-weight:600;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+button.btn{font-family:var(--font);font-weight:600;background:var(--navy-bg);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
 button.btn.sec{background:transparent;color:var(--navy);border:1px solid var(--line)}
 button.btn.sec:hover{border-color:var(--navy)}
 button.btn.gold{background:var(--gold);color:#14213d}
 button.btn:disabled{opacity:.5;cursor:not-allowed}
 .list{display:flex;flex-direction:column;gap:6px}
 .item{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--card)}
-.item:hover{border-color:var(--teal)}
+.item:hover{border-color:var(--teal-t)}
 .item .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--gold);min-width:130px}
-.item .done{margin-left:auto;font-size:12px;color:var(--good)}
+.item .done{margin-left:auto;font-size:12px;color:var(--good-t)}
 .doc p{margin:6px 0;text-align:justify}
 .doc .en{padding-left:10px;border-left:3px solid var(--light);color:var(--ink)}
 .doc table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
-.doc th{background:var(--navy);color:#fff;text-align:left;padding:5px 6px}
+.doc th{background:var(--navy-bg);color:#fff;text-align:left;padding:5px 6px}
 :root[data-theme="dark"] .doc th,:root:not([data-theme="light"]) .doc th{color:#0B1E3A}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .doc th{color:#fff}}
 .doc td{border:1px solid var(--line);padding:5px 6px;vertical-align:top}
 .doc .box{background:var(--light);border:1px solid var(--teal);border-radius:8px;padding:10px 12px;margin:8px 0}
-.doc .box b.t{color:var(--teal)}
+.doc .box b.t{color:var(--teal-t)}
 .doc pre{background:#0f1721;color:#E6EDF5;padding:10px;border-radius:8px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
 .doc .note{font-size:12.5px;color:var(--mute)}
 .seg{border-left:4px solid var(--teal);padding:8px 12px;margin:10px 0;background:var(--card)}
 .seg .vis{font-size:13px;color:var(--mute);font-style:italic}
 .opt{display:block;width:100%;text-align:left;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
-.opt.ok{border-color:var(--good);background:#E9F7EE;color:#0d3d1f}
-.opt.ko{border-color:var(--bad);background:#FBEAEA;color:#5a1510}
+.opt.ok{border-color:var(--good-t);background:#E9F7EE;color:#0d3d1f}
+.opt.ko{border-color:var(--bad-t);background:#FBEAEA;color:#5a1510}
 .fb{margin:6px 0;padding:8px 10px;border-radius:8px;background:var(--light)}
 .timer{font-family:ui-monospace,monospace;font-size:20px;font-weight:700;color:var(--navy)}
-.timer.warn{color:var(--bad)}
+.timer.warn{color:var(--bad-t)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 .passage{max-height:70vh;overflow:auto;padding-right:6px}
@@ -84,18 +82,18 @@ button.btn:disabled{opacity:.5;cursor:not-allowed}
 .q{padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
 .q input[type=text]{padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:160px;background:var(--card);color:var(--ink)}
 .q select{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-.q.right{border-color:var(--good)} .q.wrong{border-color:var(--bad)}
+.q.right{border-color:var(--good-t)} .q.wrong{border-color:var(--bad-t)}
 .q .ex{font-size:13px;color:var(--mute);margin-top:4px}
 textarea{width:100%;min-height:260px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.5;background:var(--card);color:var(--ink);font-family:inherit}
 .bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .band{background:var(--light);border-radius:10px;padding:12px;text-align:center}
-.band .v{font-size:30px;font-weight:800;color:var(--teal)}
+.band .v{font-size:30px;font-weight:800;color:var(--teal-t)}
 .band.ov .v{color:var(--gold)}
-.tag{display:inline-block;background:var(--light);color:var(--teal);border-radius:6px;padding:1px 7px;font-size:12px;margin-right:4px}
+.tag{display:inline-block;background:var(--light);color:var(--teal-t);border-radius:6px;padding:1px 7px;font-size:12px;margin-right:4px}
 .warnbox{background:var(--warnbg);border:1px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13px}
 .cert{background:#fff;color:#0B1E3A;border:10px double #0B1E3A;padding:28px 36px;max-width:900px;margin:0 auto;position:relative}
 .cert h1{text-align:center;color:#0B1E3A;font-size:26px;letter-spacing:1px}
-.cert .sub{text-align:center;color:#0E8F8A;font-weight:600}
+.cert .sub{text-align:center;color:#0C7D79;font-weight:600}
 .cert table{width:100%;border-collapse:collapse;margin:14px 0}
 .cert td,.cert th{border:1px solid #C9D6E2;padding:6px 8px;text-align:center}
 .cert th{background:#EAF5F4}
@@ -106,7 +104,7 @@ textarea{width:100%;min-height:260px;padding:10px;border:1px solid var(--line);b
 .hidden{display:none}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:16px}
 @media print{header,nav,footer,.noprint{display:none!important}main{padding:0}.cert{border-width:8px}}
-.pill{border-radius:999px;padding:2px 10px;font-size:12px;background:var(--light);color:var(--teal)}
+.pill{border-radius:999px;padding:2px 10px;font-size:12px;background:var(--light);color:var(--teal-t)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .radar{width:320px;height:320px}
 
@@ -146,7 +144,7 @@ body{overflow-x:clip}
 
 #kkUser .who{font-weight:600;color:var(--navy)} #kkUser .who small{color:var(--mute);font-weight:400}
 #kkUser .lnk{background:none;border:0;color:var(--mute);cursor:pointer;font-family:var(--font);font-size:12.5px;text-decoration:underline}
-a.btn,.btn.sm{display:inline-block;text-decoration:none;font-weight:600;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:var(--font)}
+a.btn,.btn.sm{display:inline-block;text-decoration:none;font-weight:600;background:var(--navy-bg);color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:var(--font)}
 /* AI tích hợp */
 .aibox{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--card)}
 .aibox .t{color:var(--navy)} .aibox .out{margin-top:8px} .aibox pre{white-space:pre-wrap;font-size:12px}
@@ -171,7 +169,7 @@ a.btn,.btn.sm{display:inline-block;text-decoration:none;font-weight:600;backgrou
 .vp .ctr select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .vp .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .vp .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;font-family:var(--font)}
-.vp .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)} .vp .chip:disabled{opacity:.45;cursor:not-allowed}
+.vp .chip.on{background:var(--navy-bg);color:#fff;border-color:var(--navy-bg)} .vp .chip:disabled{opacity:.45;cursor:not-allowed}
 #vpText{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 #vpText .s{opacity:.55;transition:opacity .2s} #vpText .s.on{opacity:1;background:var(--light);border-radius:6px;padding:4px 6px;margin:4px -6px}
 @media(max-width:760px){.vp .stage{min-height:160px;padding:12px}.vp .scene .vis{font-size:1rem}}
@@ -184,22 +182,22 @@ nav.steps button.done .n{background:var(--good);color:#fff}
 .pill.lang{background:var(--gold);color:#14213d;font-weight:600}
 .jmap{display:flex;gap:6px;align-items:stretch;overflow-x:auto;padding:6px 0;scrollbar-width:none}
 .jw{flex:1;min-width:76px;border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;cursor:pointer;background:var(--card);font-size:11.5px}
-.jw:hover{border-color:var(--navy)} .jw.now{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset} .jw.done{background:#e9f7ee;border-color:var(--good)} .jw.lock{opacity:.45;cursor:not-allowed}
+.jw:hover{border-color:var(--navy)} .jw.now{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset} .jw.done{background:#e9f7ee;border-color:var(--good-t)} .jw.lock{opacity:.45;cursor:not-allowed}
 .jw .wn{font-family:var(--font-d);font-size:1.05rem;color:var(--navy)} .jw .wp{font-weight:600;color:var(--navy)} .jw .wl{color:var(--mute);font-size:10px;white-space:nowrap}
-.jgate{align-self:center;font-size:20px;color:var(--mute)} .jgate.open{color:var(--good)}
-.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0} .bar i{display:block;height:100%;background:var(--navy)} .bar.big{height:10px}
-.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px} .chip.done{border-color:var(--good);color:var(--good)}
+.jgate{align-self:center;font-size:20px;color:var(--mute)} .jgate.open{color:var(--good-t)}
+.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0} .bar i{display:block;height:100%;background:var(--navy-bg)} .bar.big{height:10px}
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px} .chip.done{border-color:var(--good-t);color:var(--good-t)}
 .wlist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .witem{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
 .witem.done{background:#f3faf5;border-color:#bfe3c8} .witem .ic{width:28px;text-align:center;font-size:16px} .witem .tx{flex:1;min-width:0} .witem .tx b{display:block;font-weight:600;font-size:.95rem} .witem .tx small{color:var(--mute)}
-.badge{display:inline-block;font-size:.72rem;border-radius:999px;padding:2px 8px;background:var(--light);color:var(--mute);vertical-align:middle} .badge.ok{background:#e9f7ee;color:var(--good)}
+.badge{display:inline-block;font-size:.72rem;border-radius:999px;padding:2px 8px;background:var(--light);color:var(--mute);vertical-align:middle} .badge.ok{background:#e9f7ee;color:var(--good-t)}
 .chot{border-left:4px solid var(--gold)} .chot .eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:700}
-.qwrap{position:relative} .qwrap.right .q{border-color:var(--good);background:#f3faf5} .qwrap.wrong .q{border-color:var(--bad);background:#fdf3f2}
+.qwrap{position:relative} .qwrap.right .q{border-color:var(--good-t);background:#f3faf5} .qwrap.wrong .q{border-color:var(--bad-t);background:#fdf3f2}
 .qwrap .ex{font-size:13px;color:var(--mute);margin:-2px 0 8px 10px} .qwrap .stuck{margin:-4px 0 6px 10px}
 .lnk{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-family:var(--font);font-size:12.5px;padding:0}
 .heat td{text-align:center} .heat td.h1{background:#fff4d6} .heat td.h2{background:#ffe0a3} .heat td.h3{background:#f7b7b0;font-weight:700}
 .prog{width:100%;max-width:640px;height:220px}
-#kkToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:99;max-width:90vw}
+#kkToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy-bg);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:99;max-width:90vw}
 #kkToast.show{opacity:1;transform:translateX(-50%)}
 @media(max-width:760px){nav.steps button{min-width:96px}.jw{min-width:64px}}
 
@@ -214,7 +212,7 @@ i.en{font-style:italic;color:var(--navy)}
 /* ===== KK-EDU Tiếng Trung: bổ sung trên nền giao diện chung của phân hệ Ngoại ngữ (dùng biến màu của site) ===== */
 .zhapp .zh{font-size:1.25em;font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",var(--font)}
 .zhapp h1{font-family:var(--font-d);color:var(--navy);font-size:1.45rem;margin:0 0 8px}
-.zhapp h2{font-size:1.1rem;margin:14px 0 8px;color:var(--teal)}
+.zhapp h2{font-size:1.1rem;margin:14px 0 8px;color:var(--teal-t)}
 .zhapp h3{font-size:1rem;margin:12px 0 6px}
 .zhapp .mute{color:var(--mute);font-size:13px}
 .zhapp .box{background:var(--light);border:1px solid var(--teal);border-radius:8px;padding:10px 12px;margin:8px 0}
@@ -222,9 +220,9 @@ i.en{font-style:italic;color:var(--navy)}
 .zhapp .prog i{display:block;height:100%;background:var(--teal)}
 .zhapp .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .zhapp .tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:500}
-.zhapp .tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.zhapp .tabs button.active{background:var(--navy-bg);color:#fff;border-color:var(--navy-bg)}
 .zhapp table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13.5px}
-.zhapp th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px}
+.zhapp th{background:var(--navy-bg);color:#fff;text-align:left;padding:6px 8px}
 .zhapp td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
 .zhapp .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .zhapp .svgwrap{overflow-x:auto}
@@ -235,8 +233,8 @@ i.en{font-style:italic;color:var(--navy)}
 .zhapp .chip.used{opacity:.35;cursor:default}
 .zhapp .rail{min-height:56px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
 .zhapp .rail .chip{cursor:pointer}
-.zhapp .rail.ok{border-color:var(--good)}
-.zhapp .rail.ko{border-color:var(--bad);animation:zhshake .3s}
+.zhapp .rail.ok{border-color:var(--good-t)}
+.zhapp .rail.ko{border-color:var(--bad-t);animation:zhshake .3s}
 @keyframes zhshake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}100%{transform:translateX(0)}}
 @media (prefers-reduced-motion: reduce){.zhapp .rail.ko{animation:none}}
 .zhapp .fb.bad{background:#FBEAEA;color:#5a1510}
@@ -255,8 +253,8 @@ i.en{font-style:italic;color:var(--navy)}
 /* Video tương tác */
 .zhapp .zvsteps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .zhapp .zvsteps button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 10px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer}
-.zhapp .zvsteps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.zhapp .zvsteps button.done{border-color:var(--good);color:var(--good)}
+.zhapp .zvsteps button.on{background:var(--navy-bg);color:#fff;border-color:var(--navy-bg)}
+.zhapp .zvsteps button.done{border-color:var(--good-t);color:var(--good-t)}
 .zhapp .zvsteps button:disabled{opacity:.45;cursor:not-allowed}
 .zhapp .zvscreen{border:2px solid var(--navy);border-radius:12px;background:var(--card);padding:12px;min-height:240px;overflow:hidden}
 .zhapp .zvboard{background:linear-gradient(135deg,#0f2a4a,#1e4472);color:#fff;border-radius:10px;padding:22px 18px;font-size:16px;line-height:1.7;min-height:200px}
@@ -275,13 +273,13 @@ i.en{font-style:italic;color:var(--navy)}
 .zhapp .zvsub .zvzh{color:#f0cf63}
 .zhapp .zvsub mark{background:rgba(212,175,55,.28);color:inherit;border-radius:3px}
 .zhapp .zvsub.pause{outline:2px dashed var(--gold)}
-.zhapp .zvcp h3{margin-top:0;color:var(--teal)}
+.zhapp .zvcp h3{margin-top:0;color:var(--teal-t)}
 .zhapp .zvdet{margin-top:8px;font-size:13px;color:var(--mute)}
 /* Đề thi */
 .zhapp .ztnav{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
 .zhapp .ztnav button{width:34px;height:30px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer;font:inherit;font-size:12.5px}
-.zhapp .ztnav button.done{background:var(--light);border-color:var(--teal)}
-.zhapp .ztnav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.zhapp .ztnav button.done{background:var(--light);border-color:var(--teal-t)}
+.zhapp .ztnav button.on{background:var(--navy-bg);color:#fff;border-color:var(--navy-bg)}
 /* Trợ lý AI */
 .zhapp .zaz{cursor:pointer;border-bottom:1px dotted var(--teal)}
 .zhapp .btn.sm{padding:5px 10px;font-size:12.5px}
@@ -292,7 +290,7 @@ i.en{font-style:italic;color:var(--navy)}
 .zhapp .zhblock .zsub{margin-top:2px}
 .zhapp .zbact{gap:6px;flex-wrap:wrap;margin:8px 0 4px}
 .zhapp .zst{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.zhapp .zst.ok{border-color:var(--good);color:var(--good)}
+.zhapp .zst.ok{border-color:var(--good-t);color:var(--good-t)}
 .zhapp .zst.now{border-color:var(--gold);color:#7a5a00;background:#fff7dc}
 .zhapp .zst.lock{opacity:.7}
 .zhapp .item.next{outline:2px solid var(--gold);border-radius:8px}
@@ -304,7 +302,7 @@ i.en{font-style:italic;color:var(--navy)}
 .zhapp .zhcert{position:relative;border:3px double var(--gold);border-radius:12px;padding:22px 24px;background:#fffdf6;color:#1b2533;text-align:center;max-width:760px;margin:10px auto}
 .zhapp .zhcert h2{color:#142a4a;font-size:1.35rem;margin:10px 0 2px;letter-spacing:.04em}
 .zhapp .zcbrand{font-weight:800;font-size:22px;color:#142a4a}
-.zhapp .zcsub{color:#0E8F8A;font-size:13px}
+.zhapp .zcsub{color:#0C7D79;font-size:13px}
 .zhapp .zcname{font-size:26px;font-weight:700;margin:4px 0 10px;font-family:var(--font-d)}
 .zhapp .zccode{font-family:ui-monospace,monospace;font-size:13.5px}
 .zhapp .zcfoot{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;text-align:left}
@@ -332,7 +330,7 @@ body.zvwopen{overflow:hidden}#zvwPrint{display:none}
 #kkUser{position:relative;display:flex;align-items:center}
 .kkava{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;cursor:pointer;color:var(--ink);font-family:var(--font);font-size:13px;max-width:230px}
 .kkava:hover{border-color:var(--gold)}
-.kkav{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:none}
+.kkav{width:28px;height:28px;border-radius:50%;background:var(--navy-bg);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex:none}
 .kkavt{font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kkcar{font-size:10px;color:var(--mute)}
 .kkumenu{position:absolute;right:0;top:calc(100% + 8px);min-width:260px;max-width:88vw;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(10,20,40,.18);padding:8px;z-index:80;white-space:normal}
@@ -343,7 +341,7 @@ body.zvwopen{overflow:hidden}#zvwPrint{display:none}
 .kkumenu a,.kkumenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--ink);font-family:var(--font);font-size:13.5px;text-decoration:none;box-sizing:border-box}
 .kkumenu a:hover,.kkumenu button:hover{background:var(--light)}
 .kkumenu a.on{font-weight:700;color:var(--navy)}
-.kkumenu a.kkupri{background:var(--navy);color:#fff;font-weight:600;margin-bottom:4px;text-align:center}
+.kkumenu a.kkupri{background:var(--navy-bg);color:#fff;font-weight:600;margin-bottom:4px;text-align:center}
 .kkusep{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:8px 10px 2px;border-top:1px solid var(--line);margin-top:6px}
 .kkunote{font-size:12px;color:var(--mute);padding:8px 10px 4px;line-height:1.5}
 .kkuwarn{color:#a35a00}
@@ -386,9 +384,22 @@ body.kka-off #kkaFab,body.kka-off #kkaPanel,body.zvwopen #kkaFab,body.zvwopen #k
 <style id="kkWm">
 .brand .brandtx{display:block!important;width:auto!important;line-height:0}.kkwm{display:block;width:auto;height:52px;max-width:none}.kkwm-d{display:none}@media(max-width:560px){.brand .kkwm{height:40px}}:root[data-theme="dark"] .kkwm-l{display:none!important}:root[data-theme="dark"] .kkwm-d{display:block!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kkwm-l{display:none!important}:root:not([data-theme="light"]) .kkwm-d{display:block!important}}:root:root:root header.kkb .kkwm-l{display:block!important}:root:root:root header.kkb .kkwm-d{display:none!important}
 </style>
+<style id="kkV32p">/* Bản 3.2 (15/12/2026): vùng chạm tối thiểu 24 px; bảng cuộn dùng được bằng bàn phím; chữ nhỏ nhất 12 px */.kksr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}footer nav a,footer.ft .in a,.crumb a{display:inline-block;padding:5px 3px}.toc a{display:inline-block;padding:3px 0}.perma{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:28px;right:10px;bottom:8px}.tblx:focus-visible,.tbl:focus-visible{outline:3px solid var(--gold,#d4af37);outline-offset:2px}.pill,.tag,.kick{font-size:max(12px,.75rem)}.warnbox a{color:var(--navy,#0f2a4a);font-weight:600}.topbar .crumb>:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:640px){.topbar .user{flex-wrap:wrap!important;row-gap:6px}.topbar .user input#uname{flex:1 1 110px;min-width:0}}p.more a{display:inline-block;padding:4px 0}</style>
+<style id="kkV32L">/* Bản 3.2 (15/12/2026), hai phân hệ ngoại ngữ. Chế độ tối: nút, tiêu đề bảng, thẻ đang chọn không còn chữ trắng trên nền nhạt; vùng nền sáng cố định (câu đã chấm, tuần đã xong, chứng chỉ) giữ bảng màu sáng để chữ đọc được. Chữ báo đúng, sai (xanh, đỏ) có màu riêng cho nền tối. Mục đang khóa không làm mờ chữ. Bản đồ 12 tuần: nhãn không đè sang ô bên cạnh. */
+:root{--navy-bg:#0f2a4a;--teal-t:#0A6F6B;--good-t:#1B7F3B;--bad-t:#B3261E}
+.item .code{color:#86650f}
+.zhapp .zst.lock,.zst.lock{opacity:1;border-style:dashed}
+nav.steps button.active small{opacity:.9}
+.jw{min-width:78px}.jw .wl{white-space:normal;line-height:1.25;font-size:10.5px}
+.jw.lock{opacity:1;background:var(--bg);border-style:dashed}.jw.lock .wn,.jw.lock .wp{color:var(--mute)}
+[role="button"]:focus-visible,[role="group"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy-bg:#2c5a8f;--teal-t:#4fcfc8;--good-t:#5fd39a;--bad-t:#ff9a8f}
+:root:not([data-theme="light"]) .item .code{color:var(--gold)}
+:root:not([data-theme="light"]) :is(nav.steps button.active .n,.jw.done,.witem.done,.qwrap.right .q,.qwrap.wrong .q,.heat td.h1,.heat td.h2,.heat td.h3,.zvwpage,.chart,.cert,.badge.ok,.badge[style*="background"]){--ink:#14213d;--mute:#5B6B7F;--navy:#0f2a4a;--line:#d8e0ea;--card:#ffffff;--light:#EAF5F4;--teal-t:#0A6F6B;--good-t:#1B7F3B;--bad-t:#B3261E;color:#14213d}}
+</style>
 </head>
 <body>
-<div class="topbar">
+<div class="topbar" role="banner">
   <a class="brand" href="/" aria-label="Về trang chủ KK-EDU"><svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Logo KK-EDU GIA SƯ SỐ" shape-rendering="geometricPrecision">
       <defs><linearGradient id="kkSg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d93bf"/><stop offset="1" stop-color="#2d5583"/></linearGradient>
       <linearGradient id="kkGg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf63"/><stop offset="1" stop-color="#c79a26"/></linearGradient></defs>
@@ -401,11 +412,11 @@ body.kka-off #kkaFab,body.kka-off #kkaPanel,body.zvwopen #kkaFab,body.zvwopen #k
       <!-- 2 chữ K lồng nhau như hình với bóng: K vàng (hình) + K xanh (bóng) -->
       <path transform="translate(15 -2.2)" d="M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z" fill="url(#kkSg)"/>
       <path transform="translate(10.4 0)" d="M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z" fill="url(#kkGg)" stroke="#0f2a4a" stroke-width="1.2" stroke-linejoin="round" paint-order="stroke"/>
-    </svg><span class="brandtx"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_khoi-chu.png" alt="KK-EDU GIA SƯ SỐ" width="850" height="379" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_khoi-chu-nen-toi.png" alt="" aria-hidden="true" width="850" height="379" decoding="async"></span></a>
+    </svg><span class="brandtx"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_khoi-chu-336.webp" alt="KK-EDU GIA SƯ SỐ" width="336" height="150" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_khoi-chu-nen-toi-336.webp" alt="" aria-hidden="true" width="336" height="150" loading="lazy" decoding="async"></span></a>
   <div class="crumb"><a href="/">Trang chủ</a><span>›</span><a href="/#ngoaingu">Ngoại ngữ</a><span>›</span><span>Tiếng Trung</span><span>›</span><b>Tiếng Trung giao tiếp tương tác</b></div>
   <div class="user"><span id="kkUser"></span><label for="uname">Học viên</label><input id="uname" placeholder="Họ và tên" autocomplete="name"><label for="zvoice">Giọng</label><select id="zvoice" aria-label="Giọng đọc tiếng Trung"></select><label for="zrate">Tốc độ</label><select id="zrate" aria-label="Tốc độ đọc"></select></div>
 </div>
-<div class="hero"><div class="in"><div><div class="kick">Phân hệ Ngoại ngữ · bản thử nghiệm</div><h1>Tiếng Trung <em>giao tiếp tương tác</em></h1><p>140 bài cho người Việt theo lộ trình tuần tự (Giai đoạn 1: HSK 1-3, Giai đoạn 2: HSK 4), mỗi bài ba lớp: Trực quan hóa, Thực hành tương tác, Trợ lý AI. Cô Lin đọc mẫu tiếng Trung; tiến độ lưu theo tài khoản KK-EDU.</p></div><div class="tags"><span class="tag">Chữ Hán</span><span class="tag">Pinyin và thanh điệu</span><span class="tag">Ghép câu</span><span class="tag">Role-play</span></div></div></div>
+<div class="hero" role="region" aria-label="Giới thiệu phân hệ"><div class="in"><div><div class="kick">Phân hệ Ngoại ngữ · bản thử nghiệm</div><h1>Tiếng Trung <em>giao tiếp tương tác</em></h1><p>140 bài cho người Việt theo lộ trình tuần tự (Giai đoạn 1: HSK 1-3, Giai đoạn 2: HSK 4), mỗi bài ba lớp: Trực quan hóa, Thực hành tương tác, Trợ lý AI. Cô Lin đọc mẫu tiếng Trung; tiến độ lưu theo tài khoản KK-EDU.</p></div><div class="tags"><span class="tag">Chữ Hán</span><span class="tag">Pinyin và thanh điệu</span><span class="tag">Ghép câu</span><span class="tag">Role-play</span></div></div></div>
 <main id="main" class="zhapp"><div class="card"><h1>Đang tải bài học tiếng Trung...</h1><p class="mute">Bài học, hình minh họa và dữ liệu nét chữ được nạp từ máy chủ KK-EDU.</p></div></main>
 <footer>Tác giả và bản quyền © Nguyễn Duy Điển · <a href="/">www.kk-edu.com</a> · <a href="/hoc-tieng-trung/">Giới thiệu chương trình</a> · <a href="/hoi-dap/">Hỏi đáp</a> · Toàn bộ bài học, video và tài liệu thuộc bản quyền tác giả. Học liệu bổ trợ, mô hình thí điểm; chứng chỉ KK-EDU không thay thế chứng chỉ HSK chính thức. Tập viết dùng Hanzi Writer (MIT). AI gợi ý, con người quyết định.</footer>
 <script>
@@ -489,7 +500,7 @@ function tabWrite(el,d,p){
   writers={}; W.chars.forEach(ch=>{ const el2=document.getElementById('w_'+ch.codePointAt(0)); if(!STROKES[ch]){ el2.textContent='(chưa có dữ liệu nét)'; return; } writers[ch]=HanziWriter.create(el2,ch,{width:200,height:200,padding:10,showOutline:true,showCharacter:false,strokeColor:'#0B1E3A',outlineColor:'#DDE3EA',drawingColor:'#0E8F8A',drawingWidth:12,highlightColor:'#B8860B',charDataLoader:(c,ok)=>ok(STROKES[c])}); });
 }
 function wAnim(ch){ writers[ch]&&writers[ch].animateCharacter(); }
-function wQuiz(ch){ const w=writers[ch]; if(!w) return; const fb=document.getElementById('wf_'+ch.codePointAt(0)); let mistakes=0; fb.textContent='Hãy viết nét 1...'; w.quiz({showHintAfterMisses:3, leniency:1.1, onMistake:(s)=>{ mistakes++; fb.innerHTML=`<span style="color:var(--bad)">Nét ${s.strokeNum+1} chưa đúng (sai hướng hoặc thứ tự). Thử lại.</span>`; if(s.mistakesOnStroke===3) logErr('bút thuận', ch+' nét '+(s.strokeNum+1)); }, onCorrectStroke:(s)=>{ fb.textContent=`Đúng nét ${s.strokeNum+1}/${s.totalStrokes}. Nét ${s.strokeNum+2}...`; }, onComplete:(s)=>{ fb.innerHTML=`<span style="color:var(--good)">Hoàn thành ${ch} với ${s.totalMistakes} lỗi.</span>`; PR(S.lesson).write[ch]=s.totalMistakes<=3; save(); if(s.totalMistakes<=3) setTimeout(render,800); }}); }
+function wQuiz(ch){ const w=writers[ch]; if(!w) return; const fb=document.getElementById('wf_'+ch.codePointAt(0)); let mistakes=0; fb.textContent='Hãy viết nét 1...'; w.quiz({showHintAfterMisses:3, leniency:1.1, onMistake:(s)=>{ mistakes++; fb.innerHTML=`<span style="color:var(--bad-t)">Nét ${s.strokeNum+1} chưa đúng (sai hướng hoặc thứ tự). Thử lại.</span>`; if(s.mistakesOnStroke===3) logErr('bút thuận', ch+' nét '+(s.strokeNum+1)); }, onCorrectStroke:(s)=>{ fb.textContent=`Đúng nét ${s.strokeNum+1}/${s.totalStrokes}. Nét ${s.strokeNum+2}...`; }, onComplete:(s)=>{ fb.innerHTML=`<span style="color:var(--good-t)">Hoàn thành ${ch} với ${s.totalMistakes} lỗi.</span>`; PR(S.lesson).write[ch]=s.totalMistakes<=3; save(); if(s.totalMistakes<=3) setTimeout(render,800); }}); }
 
 /* ---------- Layer 2: assembly ---------- */
 let asm = {};
@@ -1000,7 +1011,7 @@ function zvVisual(vis, d){
   if(/thứ tự nét|ô điền tự cách|điền tự cách|bảng điện tử/i.test(v)) return `<div class="zvchars">${d.layer2.writing.chars.map(c=>`<div class="zvch"><span class="hw zvhw" data-ch="${esc(c)}" id="zv_${c.codePointAt(0)}"></span><div><b class="zh">${esc(c)}</b></div></div>`).join("")}</div>`;
   if(/sóng âm|đường cao độ/i.test(v) && svg.pron && svg.pron.length) return svg.pron.slice(0,2).map(x=>`<div class="svgwrap">${x}</div>`).join("");
   if(/role-play|khung chat/i.test(v)){ const R=d.layer3.roleplay; return `<div class="zvrp"><div class="mute">Role-play: ${esc(R.scene)}</div><div class="msg ai"><b class="zh">${esc(R.opening.zh)}</b><br><span class="mute">${esc(R.opening.py)}</span><br>${esc(R.opening.vi)}</div><div>${R.hints.map(h=>`<span class="tag zh">${esc(h)}</span>`).join(" ")}</div></div>`; }
-  if(/hội thoại|lớp học|ba dòng|đoạn thoại/i.test(v)) return `<div class="tblwrap"><table><tr><th></th><th>Tiếng Trung</th><th>Pinyin</th></tr>${L1.dialogue.map(x=>`<tr><td>${esc(x.who)}</td><td class="zh">${esc(x.zh)}</td><td>${esc(x.py)}</td></tr>`).join("")}</table></div>`;
+  if(/hội thoại|lớp học|ba dòng|đoạn thoại/i.test(v)) return `<div class="tblwrap"><table><tr><th><span class="kksr">Người nói</span></th><th>Tiếng Trung</th><th>Pinyin</th></tr>${L1.dialogue.map(x=>`<tr><td>${esc(x.who)}</td><td class="zh">${esc(x.zh)}</td><td>${esc(x.py)}</td></tr>`).join("")}</table></div>`;
   return `<div class="zvboard">${zvBig(v || d.title)}</div>`;
 }
 function zvMountChars(){
@@ -1033,7 +1044,7 @@ function tabVideo(el, d, p){
       <span class="mute">${step?esc(step.n+". "+step.name+" ("+step.start+"-"+step.end+")"):"Kiểm tra sau video"}</span>
       <label class="mute"><input type="checkbox" ${ZV.sub?"checked":""} onchange="ZV.sub=this.checked;render()"> Phụ đề</label>
     </div>
-    ${cur.it.t==="scene" && ZV.sub && cur.it.say ? `<div class="zvsub" id="zvSub">${zvBig(cur.it.say)}</div>`:""}
+    ${cur.it.t==="scene" && ZV.sub && cur.it.say ? `<div class="zvsub" id="zvSub" tabindex="0" role="group" aria-label="Phụ đề, cuộn được">${zvBig(cur.it.say)}</div>`:""}
   </div>`;
   zvMountChars(); zvMountCp(v, d, cur);
 }
@@ -1189,7 +1200,7 @@ function zhGradesView(m){
     <h1>Sổ điểm Tiếng Trung</h1><p class="mute">Điểm mỗi bài tính tự động theo thang 100 từ video, ba lớp học và kiểm tra. ${KK.user?"Sổ điểm lưu theo tài khoản KK-EDU.":"Đăng nhập để lưu sổ điểm lên đám mây."}</p>
     <div class="bands"><div class="band"><div class="v">${done}/${LESSONS.length}</div>bài hoàn thành</div><div class="band"><div class="v">${avg}</div>điểm trung bình</div><div class="band"><div class="v" style="font-size:22px">${started.length?zhGrade(avg):"-"}</div>xếp loại chung</div><div class="band"><div class="v">${tests.length}</div>lần kiểm tra</div></div>
     <p class="mute">Trung bình theo phần: Phần A ${part("A")} · Phần B ${part("B")} · Khối C1 ${part("C")}</p></div>
-    <div class="card"><h2>Điểm từng bài</h2><div class="tblwrap"><table><tr><th>Bài</th><th>Tên bài</th><th>Video</th><th>Điểm</th><th>Xếp loại</th><th></th></tr>${rows.map(({x,r})=>{ const v=(S.video||{})["V-"+x.id]; return `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}</td><td>${v&&v.done?v.score+"/"+v.total:"-"}</td><td>${r&&r.started?r.score:"-"}</td><td>${r&&r.started?r.grade:"Chưa học"}</td><td><button class="btn sec" onclick="S.page=null;S.lesson='${x.id}';S.tab='score';save();render()">Xem</button></td></tr>`; }).join("")}</table></div></div>
+    <div class="card"><h2>Điểm từng bài</h2><div class="tblwrap"><table><tr><th>Bài</th><th>Tên bài</th><th>Video</th><th>Điểm</th><th>Xếp loại</th><th><span class="kksr">Thao tác</span></th></tr>${rows.map(({x,r})=>{ const v=(S.video||{})["V-"+x.id]; return `<tr><td>${esc(x.id)}</td><td>${esc(x.title)}</td><td>${v&&v.done?v.score+"/"+v.total:"-"}</td><td>${r&&r.started?r.score:"-"}</td><td>${r&&r.started?r.grade:"Chưa học"}</td><td><button class="btn sec" onclick="S.page=null;S.lesson='${x.id}';S.tab='score';save();render()">Xem</button></td></tr>`; }).join("")}</table></div></div>
     <div class="card"><h2>Lịch sử kiểm tra và thi thử</h2>${tests.length?`<div class="tblwrap"><table><tr><th>Ngày</th><th>Bài thi</th><th>Kết quả</th><th>Đánh giá</th></tr>${tests.map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td>${esc(t.scoreText)}</td><td>${t.pass?"Đạt":"Chưa đạt"}</td></tr>`).join("")}</table></div>`:'<p class="mute">Chưa có lần kiểm tra nào.</p>'}</div>
     ${(S.errors||[]).length?`<div class="card"><h2>Sổ lỗi và điều hướng ôn tập</h2>${errorSummary()}<div class="row" style="margin-top:8px"><button class="btn sec" onclick="zaPracticeGlobal()">AI soạn bài luyện từ lỗi của tôi</button></div><div id="zaPg"></div></div>`:""}`;
 }
@@ -1652,8 +1663,8 @@ function kkRenderUser(){
     : `<a class="kkupri" href="${kkLoginUrl()}">Đăng nhập</a><a href="${kkLoginUrl()}">Đăng ký thành viên (miễn phí)</a>
        <div class="kkusep">Phân hệ ngoại ngữ</div>${mods}
        <div class="kkunote">Một tài khoản KK-EDU dùng cho mọi phân hệ: tiến độ, điểm và sổ lỗi lưu trên đám mây, học tiếp trên mọi thiết bị.</div>`;
-  box.innerHTML = `<button type="button" class="kkava" id="kkAvaBtn" aria-haspopup="true" aria-expanded="false" aria-label="Tài khoản">
-      <span class="kkav">${esc(initial)}</span><span class="kkavt">${esc(u?name:"Đăng nhập")}</span><span class="kkcar">▾</span></button>
+  box.innerHTML = `<button type="button" class="kkava" id="kkAvaBtn" aria-haspopup="true" aria-expanded="false">
+      <span class="kkav" aria-hidden="true">${esc(initial)}</span><span class="kksr">Tài khoản: </span><span class="kkavt">${esc(u?name:"Đăng nhập")}</span><span class="kkcar">▾</span></button>
     <div class="kkumenu" id="kkUMenu" hidden><div class="kkuhead"><b>${esc(name)}</b><span>${role}${u&&u.email?" · "+esc(u.email):""}${age}</span></div>${items}</div>`;
   const b=document.getElementById("kkAvaBtn"), m=document.getElementById("kkUMenu");
   b.onclick=e=>{ e.stopPropagation(); m.hidden=!m.hidden; b.setAttribute("aria-expanded", String(!m.hidden)); if(!m.hidden) kkPlaceMenu(b, m); };
@@ -1839,6 +1850,17 @@ async function kkaAsk(){
 try{ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", kkaMount); else kkaMount(); }catch(e){}
 
 zhBoot();
+</script>
+<script id="kkV32Ls">
+/* Bản 3.2 (15/12/2026): phần tử bấm được bằng onclick nhưng không phải nút (dòng bài học, ô tuần, thẻ kỹ năng) nay tới được bằng phím Tab và bấm được bằng Enter hoặc phím cách. Phần tử đã chứa nút hay liên kết bên trong thì giữ nguyên. */
+(function(){
+  var SEL='[onclick]:not(a):not(button):not(input):not(select):not(textarea):not(summary):not(label):not(option):not([role]):not([tabindex])', INNER='a[href],button,input,select,textarea,summary,[tabindex]';
+  function mark(e){ try{ if(e.querySelector(INNER)) return; e.setAttribute('role','button'); e.setAttribute('tabindex','0'); }catch(_){} }
+  function scan(root){ try{ if(!root||root.nodeType!==1) return; if(root.matches(SEL)) mark(root); var l=root.querySelectorAll(SEL); for(var i=0;i<l.length;i++) mark(l[i]); }catch(_){} }
+  scan(document.documentElement);
+  try{ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++) scan(a[j]); } }).observe(document.documentElement,{childList:true,subtree:true}); }catch(_){}
+  document.addEventListener('keydown',function(e){ var t=e.target; if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.hasAttribute('onclick')&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(t.tagName)){ e.preventDefault(); t.click(); } });
+})();
 </script>
 </body>
 </html>

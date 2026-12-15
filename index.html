@@ -28,13 +28,19 @@
 <meta name="twitter:title" content="KK-EDU GIA SƯ SỐ - Học bằng video tương tác từ Nhà trẻ đến Tiến sĩ">
 <meta name="twitter:description" content="KK-EDU GIA SƯ SỐ - gia sư số học bằng video tương tác từ Nhà trẻ đến Tiến sĩ: 248 đầu sách, 7.208 bài học, kiểm tra thành thạo, trợ giảng AI. Học thử 10 bài đầu và thi thử miễn phí.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='11' fill='%230f2a4a'/%3E%3Cpath d='M24 15.2 C20.4 11.2 15.4 10.4 11.6 12.3 C13.7 7.3 20.2 6 24 9.5 C27.8 6 34.3 7.3 36.4 12.3 C32.6 10.4 27.6 11.2 24 15.2 Z' fill='%23faf6ec'/%3E%3Cpath transform='translate(15 -2.2)' d='M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z' fill='%234f7bab'/%3E%3Cpath transform='translate(10.4 0)' d='M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z' fill='%23e0b941' stroke='%230f2a4a' stroke-width='1.2' paint-order='stroke'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Bản 3.2 (15/12/2026): phông chữ đặt sẵn trên KK-EDU (media/fonts, giấy phép OFL), không còn chờ fonts.googleapis.com; tải trước các tệp dùng ngay ở màn hình đầu -->
+<link rel="preload" href="/media/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/be-vietnam-pro-vietnamese-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/be-vietnam-pro-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/noto-serif-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/noto-serif-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/kk-doc.js?v=20261127" as="script">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://firestore.googleapis.com">
 <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "KK-EDU GIA SƯ SỐ", "alternateName": "KK-EDU", "url": "https://www.kk-edu.com/", "description": "KK-EDU - mô hình giáo dục số thử nghiệm: học bằng video tương tác từ Nhà trẻ đến Tiến sĩ. 248 đầu sách bám sát Chương trình GDPT 2018 và chuẩn quốc tế, 7.208 bài học, kiểm tra thành thạo và trợ giảng AI.", "founder": {"@type": "Person", "name": "Nguyễn Duy Điển"}, "inLanguage": "vi-VN"}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style id="kkFonts">/*KK-PRE:fonts*/@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/be-vietnam-pro-vietnamese-500-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/be-vietnam-pro-vietnamese-600-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(/media/fonts/be-vietnam-pro-vietnamese-800-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(/media/fonts/be-vietnam-pro-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/noto-serif-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/noto-serif-vietnamese-500-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:500;font-display:swap;src:url(/media/fonts/noto-serif-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/noto-serif-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/noto-serif-vietnamese-600-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/noto-serif-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/noto-serif-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/noto-serif-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Noto Serif';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/noto-serif-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/playfair-display-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/playfair-display-vietnamese-600-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(/media/fonts/playfair-display-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/playfair-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/playfair-display-vietnamese-700-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/media/fonts/playfair-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:800;font-display:swap;src:url(/media/fonts/playfair-display-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:800;font-display:swap;src:url(/media/fonts/playfair-display-vietnamese-800-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:800;font-display:swap;src:url(/media/fonts/playfair-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"KK Serif Fallback";font-weight:700 900;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:94.4%}@font-face{font-family:"KK Serif Fallback";font-weight:600;src:local("Georgia Bold"),local("Georgia-Bold");size-adjust:92.4%}@font-face{font-family:"KK Sans Fallback";font-weight:100 500;src:local("Segoe UI"),local("Roboto"),local("Helvetica Neue"),local("Arial");size-adjust:109%}@font-face{font-family:"KK Sans Fallback";font-weight:600;src:local("Segoe UI Semibold"),local("Roboto Medium"),local("Helvetica Neue Medium"),local("Arial Bold");size-adjust:108.4%}@font-face{font-family:"KK Sans Fallback";font-weight:700 900;src:local("Segoe UI Bold"),local("Roboto Bold"),local("Helvetica Neue Bold"),local("Arial Bold");size-adjust:108%}/*/KK-PRE:fonts*/</style>
 <style>
 /* ============================================================
    KK-EDU - Hệ thống giao diện 3.0 "Bảng lớp & vở ô ly"
@@ -620,17 +626,16 @@ nav.main{justify-content:safe flex-end}
 }
 </style>
 
-<link rel="stylesheet" id="kkFont4" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style id="kkTheme4">:root{
---ink:#0d2f2a; --lapis:#0f8a6a; --jade:#1fb592; --gold:#f2a42c; --gold-hi:#ffc95e; --porcelain:#f4f8f6;
---bg:#f4f8f6; --bg2:#e5efeb; --card:#ffffff; --fg:#0f2420; --fg2:#46605a; --navy:#0d2f2a; --navy2:#0f8a6a; --gold2:#b9700a;
---line:#d3e2dc; --grid:#dbe8e2; --chip:#e4f2ec; --ok:#1fb592; --shadow:0 1px 2px rgba(13,47,42,.06),0 10px 28px -12px rgba(13,47,42,.22);
+--ink:#0d2f2a; --lapis:#0d785c; --jade:#1fb592; --gold:#f2a42c; --gold-hi:#ffc95e; --porcelain:#f4f8f6;
+--bg:#f4f8f6; --bg2:#e5efeb; --card:#ffffff; --fg:#0f2420; --fg2:#46605a; --navy:#0d2f2a; --navy2:#0d785c; --gold2:#985c08;
+--line:#d3e2dc; --grid:#dbe8e2; --chip:#e4f2ec; --ok:#13715b; --shadow:0 1px 2px rgba(13,47,42,.06),0 10px 28px -12px rgba(13,47,42,.22);
 --r-s:10px; --r-m:14px; --r-l:20px;
---font-d:"Noto Serif","Playfair Display",Georgia,serif; --font-b:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;
+--font-d:"Noto Serif","KK Serif Fallback",Georgia,serif; --font-b:"Be Vietnam Pro","KK Sans Fallback",system-ui,"Segoe UI",Arial,sans-serif;
 --t-xs:.8rem; --t-s:.9rem; --t-m:1rem; --t-l:1.25rem; --t-xl:1.563rem; --t-2xl:1.953rem; --t-3xl:2.441rem;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#06120f;--bg2:#0a1b17;--card:#0e2420;--fg:#e8f3ef;--fg2:#9dbcb2;--navy:#e8f3ef;--navy2:#7fd8bf;--line:#1e4038;--grid:#0f2622;--chip:#123029;--gold2:#ffc95e;--shadow:0 10px 28px -12px rgba(0,0,0,.6)}}
-:root[data-theme="dark"]{--bg:#06120f;--bg2:#0a1b17;--card:#0e2420;--fg:#e8f3ef;--fg2:#9dbcb2;--navy:#e8f3ef;--navy2:#7fd8bf;--line:#1e4038;--grid:#0f2622;--chip:#123029;--gold2:#ffc95e;--shadow:0 10px 28px -12px rgba(0,0,0,.6)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#06120f;--bg2:#0a1b17;--card:#0e2420;--fg:#e8f3ef;--fg2:#9dbcb2;--navy:#e8f3ef;--navy2:#7fd8bf;--line:#1e4038;--grid:#0f2622;--chip:#123029;--gold2:#ffc95e;--lapis:#5ccdb0;--ok:#4cc08a;--shadow:0 10px 28px -12px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#06120f;--bg2:#0a1b17;--card:#0e2420;--fg:#e8f3ef;--fg2:#9dbcb2;--navy:#e8f3ef;--navy2:#7fd8bf;--line:#1e4038;--grid:#0f2622;--chip:#123029;--gold2:#ffc95e;--lapis:#5ccdb0;--ok:#4cc08a;--shadow:0 10px 28px -12px rgba(0,0,0,.6)}
 #heroDemo #hg stop:first-child{stop-color:#14564b}
 #heroDemo #hg stop:last-child{stop-color:#082622}
 #heroDemo [fill="#0f2a4a"]{fill:#0d2f2a}
@@ -888,10 +893,52 @@ html.rx-lock #cbFab,html.rx-lock #cbPanel,html.rx-lock .consent{display:none!imp
 <style id="kkWm">
 .brand .brandtx{display:block!important;width:auto!important;line-height:0}.kkwm{display:block;width:auto;height:54px;max-width:none}.kkwm-d{display:none}@media(min-width:1341px) and (max-width:1600px){.brand .kkwm{height:50px}}@media(min-width:1160px) and (max-width:1340px){.brand .kkwm{height:48px}}@media(max-width:640px){.brand .kkwm{height:44px}}:root[data-theme="dark"] .kkwm-l{display:none!important}:root[data-theme="dark"] .kkwm-d{display:block!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kkwm-l{display:none!important}:root:not([data-theme="light"]) .kkwm-d{display:block!important}}:root:root:root header.kkb .kkwm-l{display:block!important}:root:root:root header.kkb .kkwm-d{display:none!important}footer.ft .ftlogo{flex:none}footer.ft .ftlogo .kkwm{height:104px}
 </style>
+<style id="kkV32">
+/* ===== Bản 3.2 (15/12/2026): dùng được bằng bàn phím và trình đọc màn hình, vùng chạm đủ lớn, không giật bố cục lúc mở trang ===== */
+.kksr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.kkskip{position:absolute;left:8px;top:-70px;z-index:200;background:var(--card);color:var(--fg);border:2px solid var(--gold);border-radius:10px;padding:10px 14px;font-weight:600;text-decoration:none;transition:top .12s}
+.kkskip:focus{top:8px}
+/* Thẻ "Sắp ra mắt": không làm mờ cả thẻ (chữ mô tả bị nhạt dưới mức đọc được), chỉ làm dịu biểu tượng và bỏ gạch chân của nhãn */
+.zone.soon{opacity:1}.zone.soon:hover{background:transparent}.zone.soon .zi{opacity:.5}
+.zone.soon .go{color:var(--fg2);border-bottom:0;font-weight:500}
+/* Trang chủ trên điện thoại hẹp (320 đến 400 px): cột không được nở theo dòng chữ không xuống hàng, nếu không tiêu đề và mô tả bị cắt ở mép phải */
+.hero>*{min-width:0}.hero .examcta em{min-width:0}
+@media(max-width:520px){.hero .examcta em,.hero .examcta i{white-space:normal}}
+@media(max-width:400px){.hero .examcta{font-size:.9rem;gap:8px;padding-right:14px}.hero .examcta span{display:none}}
+a.btn{text-decoration:none}
+@media(max-width:480px){.kksep{display:none}}
+/* Chế độ tối: ba chỗ dùng màu mực đậm (--ink) làm màu chữ nên thành chữ tối trên nền tối (1,1:1): số sách ở bậc thang học vấn, tiêu đề cột của bảng, số thứ tự bài học */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.lessitem .num,table.tb th,.abtbl th){color:var(--fg)}:root:not([data-theme="light"]) .step .cnt{color:var(--gold)}}
+:root[data-theme="dark"] :is(.lessitem .num,table.tb th,.abtbl th){color:var(--fg)}
+/* Nút Trợ lý nhường chỗ cho thanh đồng ý dữ liệu bằng translate: không bị tính là xê dịch bố cục (CLS) như khi đổi bottom, và không đụng hiệu ứng phóng to lúc rê chuột */
+@supports (translate:0 1px){#cbFab{bottom:18px;translate:0 calc(-1*var(--consentH,0px))}@media(max-width:640px){#cbFab{bottom:12px}}}
+/* Chân trang không lọt vào màn hình đầu khi nội dung chưa vẽ xong: hết cảnh cả trang bị đẩy xuống lúc mở */
+main#view{min-height:100vh;min-height:100svh}
+main#view:focus,.modal:focus{outline:none}
+.card.click:focus-visible,.lessitem:focus-visible,#brandHome:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#brandHome{cursor:pointer}
+.userbox .ava{background:linear-gradient(135deg,#0d785c,#0d2f2a)}
+/* Vùng chạm tối thiểu 24 px (WCAG 2.5.8) cho liên kết chân trang và nút chữ nhỏ */
+footer.ft .in a{display:inline-block;padding:4px 2px}
+.sec .more,button.more{min-height:28px;padding-top:3px;padding-bottom:3px}
+#hNewsAll,#hLangAll{display:inline-block;padding:5px 0}
+/* Khung xin đồng ý lưu dữ liệu trên điện thoại: gọn hơn, hai nút cùng một hàng (trước đây che khoảng một phần ba màn hình ở lần mở đầu) */
+@media(max-width:600px){
+  .consent{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  .consent .in{gap:8px 10px;font-size:.84rem;line-height:1.45}
+  .consent .in>div{flex:1 1 100%!important;min-width:0!important}
+  .consent .in .btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;justify-content:center;text-align:center}
+}
+/* Chữ nhỏ nhất 12 px */
+.bkcard .code{font-size:.76rem}
+/* Nhãn Miễn phí và số thứ tự bài đã xong: chữ trắng trên nền đủ đậm (trước là 2,6:1) */
+.badge.free,.lessitem.done .num{background:#0d785c;color:#fff}
+</style>
 </head>
 <body>
+<a class="kkskip" href="#view">Bỏ qua, tới nội dung chính</a>
 <header class="top"><div class="wrap topbar">
-  <div class="brand" id="brandHome">
+  <div class="brand" id="brandHome" role="link" tabindex="0" data-kkkey="1" aria-label="KK-EDU GIA SƯ SỐ, về Trang chủ">
     <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="Logo KK-EDU GIA SƯ SỐ" shape-rendering="geometricPrecision">
       <defs><linearGradient id="kkSg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d93bf"/><stop offset="1" stop-color="#2d5583"/></linearGradient>
       <linearGradient id="kkGg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf63"/><stop offset="1" stop-color="#c79a26"/></linearGradient></defs>
@@ -905,16 +952,214 @@ html.rx-lock #cbFab,html.rx-lock #cbPanel,html.rx-lock .consent{display:none!imp
       <path transform="translate(15 -2.2)" d="M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z" fill="url(#kkSg)"/>
       <path transform="translate(10.4 0)" d="M0 42 V18.5 h6.2 v10.1 L15.6 18.5 h7.3 L12.7 29.9 23.6 42 h-7.5 l-7.6-8.7 -2.3 2.5 V42 Z" fill="url(#kkGg)" stroke="#0f2a4a" stroke-width="1.2" stroke-linejoin="round" paint-order="stroke"/>
     </svg>
-    <div class="brandtx"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_khoi-chu.png" alt="KK-EDU GIA SƯ SỐ" width="850" height="379" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_khoi-chu-nen-toi.png" alt="" aria-hidden="true" width="850" height="379" decoding="async"></div>
+    <div class="brandtx"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_khoi-chu-336.webp" alt="KK-EDU GIA SƯ SỐ" width="336" height="150" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_khoi-chu-nen-toi-336.webp" alt="" aria-hidden="true" width="336" height="150" loading="lazy" decoding="async"></div>
   </div>
-  <nav class="main" id="mainNav"></nav>
-  <div class="userbox" id="userBox"></div>
+  <nav class="main" id="mainNav" aria-label="Điều hướng chính"><!--KK-PRE:nav--><button data-r="home" class="on" aria-current="page">Trang chủ</button><button data-r="tailieu" class="">Tài liệu</button><button data-r="video" class="">Video Online</button><button data-r="live" class="">Dạy Online</button><button data-r="thi" class="">Kiểm tra</button><button data-r="ngoaingu" class=" hasmenu" aria-haspopup="true" aria-expanded="false">Ngoại ngữ<svg class="car" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button data-r="dash" class="">Học tập</button><button data-r="thugian" class="">Thư giãn</button><button data-r="goi" class="">Gói học</button><button data-r="about" class="">Giới thiệu</button><!--/KK-PRE:nav--></nav>
+  <div class="userbox" id="userBox"><!--KK-PRE:user--><button class="avabtn" id="avaBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uMenu">
+      <span class="ava" aria-hidden="true">K</span><span class="kksr">Tài khoản: </span><span class="avatxt">Khách</span><span class="caret" aria-hidden="true">▾</span></button>
+    <div class="umenu" id="uMenu" hidden="">
+      <div class="uhead"><b>Khách</b><span>Khách</span>
+      </div>
+      <button data-u="profile">👤 Hồ sơ học viên</button>
+      <button data-u="dash">📊 Học tập của tôi</button>
+      
+      
+      
+      <div class="unote">Dữ liệu đang lưu trên máy này.</div>
+    </div><!--/KK-PRE:user--></div>
 </div></header>
+<noscript><p style="margin:12px 16px;color:var(--bad)">Trình duyệt đang tắt JavaScript - hãy bật JavaScript để học trên KK-EDU.</p></noscript>
 
-<main id="view" class="wrap" aria-live="polite"><section style="padding:40px 0 28px"><p style="margin:0 0 8px;font-weight:600;color:var(--gold2)">KK-EDU GIA SƯ SỐ</p><h1 style="margin:0 0 .3em;color:var(--navy);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.15">Hệ sinh thái giáo dục số trọn đời</h1><p style="margin:0 0 .6em;font-weight:600;color:var(--fg)">Gia sư số: học bằng Video tương tác và giáo trình số</p><p style="margin:0;max-width:40em;color:var(--fg2)">Học từ Nhà trẻ đến Tiến sĩ với video dừng đúng giây để hỏi, sơ đồ chuẩn, kiểm tra thành thạo cuối bài và Thi thử miễn phí; có Luyện thi IELTS và Học tiếng Trung.</p><noscript><p style="margin-top:12px;color:var(--bad)">Trình duyệt đang tắt JavaScript - hãy bật JavaScript để học trên KK-EDU.</p></noscript></section></main>
+<!-- Bản 3.2 (15/12/2026): phần giữa hai dấu KK-PRE là Trang chủ dựng sẵn (đúng nội dung lần vẽ đầu tiên của khách), để nội dung hiện ngay khi trang về, không chờ nạp xong mã.
+     Dựng lại sau khi sửa trang chủ, thanh điều hướng hoặc danh mục: node tools/dung-san/dung_san.js (kho kk-edu-content); kiểm: thêm --check -->
+<main id="view" class="wrap" tabindex="-1"><!--KK-PRE:home-->
+  
+  <section class="board"><div class="wrap hero">
+    <div>
+      <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
+      <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp&nbsp;1 đến Lớp&nbsp;12</i></em><span aria-hidden="true">→</span></a>
+      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.2</div>
+      <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <span class="gold glow">trọn đời</span></h1>
+      <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
+      <p class="lead">248 đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
+      <div class="rowline">
+        <button class="btn pri" id="hExplore">Vào học Video Online</button>
+        <button class="btn ghost" id="hDemo">Học thử bài demo có video thật</button>
+        <!-- 08/11/2026: tạm ẩn Tải ứng dụng Android - bật lại: <a class="btn ghost" id="hApp" href="/tai-app/">Tải ứng dụng Android</a> -->
+        <a class="btn ghost" id="hPlans" href="#goi">Gói học và mã kích hoạt</a>
+      </div>
+      <div class="statrow">
+        <div class="stat"><b>248</b><span>đầu sách</span></div>
+        <div class="stat"><b>7.208</b><span>bài học</span></div>
+        <div class="stat"><b>49.529</b><span>điểm tương tác video</span></div>
+        <div class="stat"><b>28.832</b><span>câu kiểm tra thành thạo</span></div>
+      </div>
+    </div>
+    <div class="hero-art"><svg viewBox="0 0 440 300" style="width:100%;height:auto;cursor:pointer" id="heroDemo" role="img" aria-label="Demo video tương tác - bấm để học thử">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16395f"></stop><stop offset="1" stop-color="#0b1f38"></stop></linearGradient>
+    <linearGradient id="hfr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e9eef5"></stop></linearGradient>
+  </defs>
+  <!-- khung máy tính bảng -->
+  <rect x="8" y="10" width="424" height="280" rx="22" fill="url(#hfr)"></rect>
+  <rect x="8" y="10" width="424" height="280" rx="22" fill="none" stroke="#d4af37" stroke-width="1.5" opacity=".9"></rect>
+  <!-- màn hình bài giảng -->
+  <rect x="24" y="30" width="262" height="160" rx="12" fill="url(#hg)"></rect>
+  <rect x="30" y="36" width="54" height="18" rx="9" fill="#d4af37"></rect><text x="57" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2a4a" font-family="Be Vietnam Pro,sans-serif">DEMO</text>
+  <g id="hdPlay" style="transition:opacity .4s"><circle cx="155" cy="112" r="26" fill="#d4af37"></circle><polygon points="147,99 147,125 169,112" fill="#0f2a4a"></polygon></g>
+  <g id="hdBoard" opacity="0" style="transition:opacity .5s" font-family="Be Vietnam Pro,sans-serif">
+    <text x="40" y="76" font-size="11.5" font-weight="700" fill="#d4af37">Toán 7 · Số hữu tỉ</text>
+    <rect x="40" y="88" width="62" height="28" rx="6" fill="none" stroke="#f3e9c9" stroke-width="1.6"></rect>
+    <text x="71" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2/3</text>
+    <text x="115" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#d4af37">+</text>
+    <rect x="128" y="88" width="62" height="28" rx="6" fill="none" stroke="#f3e9c9" stroke-width="1.6"></rect>
+    <text x="159" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1/6</text>
+    <path id="hdArrow" d="M115 126 v14" stroke="#d4af37" stroke-width="1.8" fill="none" opacity="0" style="transition:opacity .4s"></path>
+    <rect id="hdSum" x="84" y="144" width="62" height="28" rx="6" fill="#d4af37" opacity="0" style="transition:opacity .4s"></rect>
+    <text id="hdSumT" x="115" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2a4a" opacity="0" style="transition:opacity .4s">= 5/6</text>
+  </g>
+  <!-- thẻ câu hỏi bật lên -->
+  <g id="hdQ" opacity="0" style="transition:opacity .35s" font-family="Be Vietnam Pro,sans-serif">
+    <rect x="34" y="42" width="242" height="136" rx="10" fill="#f5f7fb" stroke="#d4af37" stroke-width="1.5"></rect>
+    <text x="48" y="66" font-size="10.5" fill="#a9871f" font-weight="700">Dừng đúng giây · Câu hỏi</text>
+    <text x="48" y="88" font-size="14" fill="#0f2a4a" font-weight="700">2/3 + 1/6 = ?</text>
+    <rect id="hdA1" x="48" y="100" width="100" height="28" rx="7" fill="#e9eff8" stroke="#d8e0ea"></rect>
+    <text x="98" y="119" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f2a4a">A. 5/6</text>
+    <rect id="hdA2" x="160" y="100" width="100" height="28" rx="7" fill="#e9eff8" stroke="#d8e0ea"></rect>
+    <text x="210" y="119" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f2a4a">B. 3/9</text>
+    <text id="hdOK" x="48" y="158" font-size="12" font-weight="700" fill="#1e7d4f" opacity="0" style="transition:opacity .3s">✓ Chính xác! +10 điểm · học tiếp ngay</text>
+  </g>
+  <!-- thanh phát -->
+  <rect x="24" y="206" width="262" height="8" rx="4" fill="#dfe6ef"></rect>
+  <rect id="hdFill" x="24" y="206" width="21" height="8" rx="4" fill="#d4af37"></rect>
+  <circle cx="146" cy="210" r="5" fill="#fff" stroke="#0f2a4a" stroke-width="2"></circle>
+  <circle id="hdDot" cx="45" cy="210" r="7" fill="#0f2a4a" stroke="#d4af37" stroke-width="2"></circle>
+  <text id="hdCap" x="24" y="240" font-size="12" fill="#4f5d73" font-family="Be Vietnam Pro,sans-serif">▶ Video bài giảng đang phát...</text>
+  <text x="24" y="270" font-size="11.5" fill="#a9871f" font-weight="700" font-family="Be Vietnam Pro,sans-serif">Bấm để học thử bài này →</text>
+  <!-- cột tính năng -->
+  <g transform="translate(300,30)" font-family="Be Vietnam Pro,sans-serif" font-weight="600">
+    <rect id="hdC1" width="116" height="36" rx="9" fill="#e9eff8" style="transition:fill .4s"></rect><text x="58" y="23" text-anchor="middle" font-size="12.5" fill="#0f2a4a">Hỏi - đáp</text>
+    <rect id="hdC2" y="46" width="116" height="36" rx="9" fill="#e9eff8" style="transition:fill .4s"></rect><text x="58" y="69" text-anchor="middle" font-size="12.5" fill="#0f2a4a">Sơ đồ chuẩn</text>
+    <rect id="hdC3" y="92" width="116" height="36" rx="9" fill="#e9eff8" style="transition:fill .4s"></rect><text x="58" y="115" text-anchor="middle" font-size="12.5" fill="#0f2a4a">Thành thạo</text>
+    <rect id="hdC4" y="138" width="116" height="36" rx="9" fill="#e9eff8" style="transition:fill .4s"></rect><text x="58" y="161" text-anchor="middle" font-size="12.5" fill="#0f2a4a">Trợ giảng AI</text>
+    <g transform="translate(0,190)"><rect width="116" height="70" rx="9" fill="#0f2a4a"></rect>
+      <text x="58" y="26" text-anchor="middle" font-size="10" fill="#aebdd0">Điểm bài học</text>
+      <text x="58" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="#d4af37">40·40·20</text>
+      <text x="58" y="62" text-anchor="middle" font-size="8.5" fill="#aebdd0">video · thành thạo · tự luận</text></g>
+  </g>
+</svg></div>
+  </div></section>
+
+  <section class="home-sec">
+    <div class="sec"><h2>Chọn đúng bậc học của bạn</h2></div>
+    <p class="sec-lead">Bảy bậc nối tiếp nhau theo đúng tiến trình học tập. Khai năm sinh một lần, hệ thống tự xếp lớp và gợi ý sách phù hợp.</p>
+    <div class="ladder"><div class="step lvcard" data-lv="Mầm non" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="1.5"></rect><rect x="13" y="12" width="8" height="8" rx="1.5"></rect><rect x="8" y="4" width="8" height="8" rx="1.5"></rect></svg></div>
+        <div class="sn">Bậc 1</div>
+        <h3>Mầm non</h3>
+        <div class="meta">Nhà trẻ → Trẻ 3-6 tuổi</div>
+        <div class="cnt"><b>21</b>sách</div>
+      </div><div class="step lvcard" data-lv="Tiểu học" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 8 6l4 12M5.5 14h5"></path><path d="M14 18V6h3.5a2.5 2.5 0 0 1 0 5H14h4a2.5 2.5 0 0 1 0 5z"></path></svg></div>
+        <div class="sn">Bậc 2</div>
+        <h3>Tiểu học</h3>
+        <div class="meta">Lớp 1 → Lớp 5</div>
+        <div class="cnt"><b>61</b>sách</div>
+      </div><div class="step lvcard" data-lv="Trung học cơ sở" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.8-5-2-8-1v13c3-1 6-.8 8 1 2-1.8 5-2 8-1V5c-3-1-6-.8-8 1z"></path><path d="M12 6v13"></path></svg></div>
+        <div class="sn">Bậc 3</div>
+        <h3>THCS</h3>
+        <div class="meta">Lớp 6 → Lớp 9</div>
+        <div class="cnt"><b>60</b>sách</div>
+      </div><div class="step lvcard" data-lv="Trung học phổ thông" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor" stroke="none" opacity=".9"></path></svg></div>
+        <div class="sn">Bậc 4</div>
+        <h3>THPT</h3>
+        <div class="meta">Lớp 10 → Lớp 12</div>
+        <div class="cnt"><b>54</b>sách</div>
+      </div><div class="step lvcard" data-lv="Đại học" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"></path><path d="M6 11.5v4.5c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M21.5 9v6"></path></svg></div>
+        <div class="sn">Bậc 5</div>
+        <h3>Đại học</h3>
+        <div class="meta">Giáo trình ngành, năm 1 → năm 4</div>
+        <div class="cnt"><b>36</b>sách</div>
+      </div><div class="step lvcard" data-lv="Thạc sĩ" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-5 3 3 5-7"></path></svg></div>
+        <div class="sn">Bậc 6</div>
+        <h3>Thạc sĩ</h3>
+        <div class="meta">Phương pháp nghiên cứu và ứng dụng</div>
+        <div class="cnt"><b>8</b>sách</div>
+      </div><div class="step lvcard" data-lv="Tiến sĩ" role="button" tabindex="0">
+        <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><ellipse cx="12" cy="12" rx="9" ry="3.6"></ellipse><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"></ellipse></svg></div>
+        <div class="sn">Bậc 7</div>
+        <h3>Tiến sĩ</h3>
+        <div class="meta">Công trình và năng lực học thuật</div>
+        <div class="cnt"><b>8</b>sách</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-sec">
+    <div class="sec"><h2>Ba cách học trên KK-EDU</h2></div>
+    <div class="zones">
+      <div class="zone" id="zoneVD" role="button" tabindex="0">
+        <div class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2.5"></rect><path d="m10 9 5 2.5-5 2.5z" fill="currentColor" stroke="none"></path><path d="M7 21h10"></path></svg></div><h3>Video Online</h3>
+        <div class="meta">Học bằng video tương tác: dừng đúng giây để hỏi, gợi ý 2 mức khi sai, kiểm tra thành thạo, chấm điểm 40·40·20 và trợ giảng AI theo từng bài.</div>
+        <span class="go">Vào học</span>
+      </div>
+      <div class="zone" id="zoneTL" role="button" tabindex="0">
+        <div class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5V4.5M8 6h8M8 10h6"></path></svg></div><h3>Kho tài liệu</h3>
+        <div class="meta">Sách PDF và kịch bản video của 248 đầu sách, đọc ngay trong trình đọc bảo vệ bản quyền, tra cứu theo cấp học và môn.</div>
+        <span class="go">Mở tài liệu</span>
+      </div>
+      <div class="zone" id="zoneLV" role="button" tabindex="0">
+        <div class="zi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="12" rx="2"></rect><path d="M8 7h8M8 10.5h5"></path><circle cx="7" cy="20" r="1.6"></circle><path d="M12 21h8M12 15.5v2"></path></svg></div><h3>Giáo viên dạy Online</h3>
+        <div class="meta">Lớp học trực tuyến theo lịch với giáo viên thật qua Zoom hoặc Google Meet: xem lịch, đăng ký chỗ và vào lớp đúng giờ.</div>
+        <span class="go">Xem lịch lớp</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-sec" id="hNgoaiNgu">
+    <div class="sec"><h2>Ngoại ngữ: Luyện thi IELTS và Tiếng Trung</h2></div>
+    <p class="sec-lead">Phân hệ thứ năm của KK-EDU, dùng chung tài khoản: ôn - luyện - thi thử IELTS 4 kỹ năng có AI chấm, và Tiếng Trung giao tiếp 140 bài cho người Việt đến HSK 4.</p>
+    <div class="lang2"><div class="lcard"><div class="lhead"><div class="lico en">EN</div><div><h3>Luyện thi và thi thử IELTS</h3><div class="lsub">Tiếng Anh · IELTS Academic · lộ trình 12 tuần</div></div></div>
+    <div class="lstats"><span><b>12</b> tuần lộ trình</span><span><b>7</b> chặng</span><span><b>52</b> video tương tác</span><span><b>44</b> tài liệu</span><span><b>600</b> từ vựng</span><span><b>4</b> kỹ năng</span></div>
+    <ul class="lfeat"><li><b>Chẩn đoán đầu vào 4 kỹ năng</b> (khoảng 60 phút): Nghe, Đọc, Viết Task 2 và Nói, cho band khởi điểm từng kỹ năng để xếp lộ trình.</li><li><b>Lộ trình 12 tuần, 7 chặng</b>: Chẩn đoán → Xây nền (tuần 1-4) → Kỹ năng (tuần 5-10) → Luyện đề → Thi thử → Kết quả → Chứng chỉ; tỉ lệ tiếng Anh tăng dần 50% → 70% → 100%, có cổng đánh giá giữa các giai đoạn.</li><li><b>Ôn luyện nền tảng</b>: 600 từ vựng học thuật theo 12 chủ đề với flashcard lặp lại ngắt quãng (phát âm Anh-Anh, ví dụ có audio), 8 bài ngữ pháp, 6 bài phát âm có ghi âm so khớp.</li><li><b>52 video tương tác</b> dừng đúng lúc để hỏi, phụ đề Tắt / Việt / Anh / Song ngữ; giọng đọc Anh-Anh cho bài nghe, giọng Việt cho lời giảng.</li><li><b>Viết và Nói có AI chấm</b> theo tiêu chí IELTS (Writing 4 tiêu chí, Speaking 3 tiêu chí), kèm bài mẫu band cao, mã lỗi và “Chốt lỗi” để không lặp lại.</li></ul>
+    <div class="lcta"><a class="btn pri" href="/ielts/" data-kkl="en">Vào luyện thi IELTS</a><a class="btn line" href="/ielts/#go=chan-doan" data-kkl="en">Làm bài chẩn đoán</a></div></div><div class="lcard"><div class="lhead"><div class="lico zh">中</div><div><h3>Tiếng Trung giao tiếp tương tác</h3><div class="lsub">Cho người Việt · HSK 1 đến HSK 4 · học tuần tự</div></div></div>
+    <div class="lstats"><span><b>140</b> bài học</span><span><b>140</b> video tương tác</span><span><b>412</b> chữ tập viết</span><span><b>24</b> tài liệu</span><span><b>HSK 1-4</b> cấp độ</span><span><b>3</b> lớp mỗi bài</span></div>
+    <ul class="lfeat"><li><b>Lộ trình 3 giai đoạn</b>: Giai đoạn 1 (HSK 1-3) gồm Phần A 6 bài nền tảng, Phần B 24 bài giao tiếp, 9 khối ngữ pháp C01-C90; Giai đoạn 2 (HSK 4) đã mở D01-D20; Giai đoạn 3 (HSK 7-9) đang biên soạn.</li><li><b>Học tuần tự, vào thẳng bài tiếp theo</b>: mở trang là tới đúng bài cần học, thanh Bài n/140, bài trước - bài sau; học vượt được hỏi lại trước khi mở.</li><li><b>Mỗi bài 3 lớp</b>: Trực quan hóa (từ vựng, chiết tự, sơ đồ ngữ pháp) - Thực hành tương tác (tập viết nhận diện nét, ghép câu, nghe nói) - Trợ lý AI (hội thoại nhập vai, hỏi đáp).</li><li><b>Lợi thế người Việt</b>: tận dụng cầu nối âm Hán-Việt và chiết tự để nhớ chữ nhanh, luyện nghe nói theo nhịp lặp lại khoa học.</li><li><b>140 video tương tác</b> với giọng Cô Lin chuẩn phổ thông, pinyin đọc đúng thanh điệu; giọng đọc được lưu sẵn nên phát liền mạch.</li></ul>
+    <div class="lcta"><a class="btn pri" href="/tieng-trung/" data-kkl="zh">Học Tiếng Trung</a><a class="btn line" href="/tieng-trung/#tai-lieu" data-kkl="zh">Tài liệu xem / in</a></div></div></div>
+    <p style="margin:12px 0 0;display:flex;gap:6px 18px;flex-wrap:wrap"><a href="/luyen-thi-ielts/" style="color:var(--navy2);font-weight:600">Giới thiệu Luyện thi IELTS online →</a><a href="/hoc-tieng-trung/" style="color:var(--navy2);font-weight:600">Giới thiệu Học tiếng Trung cho người Việt →</a><a href="#about_nn" id="hLangAll" style="color:var(--navy2);font-weight:600">So sánh hai chương trình →</a></p>
+  </section>
+
+  <section class="home-sec">
+    <div class="sec"><h2>Có gì mới</h2></div>
+    <div class="newlist"><div class="newrow"><div class="nd"><b>15/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình</h4><p>Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ.</p></div></div><div class="newrow"><div class="nd"><b>14/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: điểm ván đang chơi không còn bị mất</h4><p>Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau.</p></div></div><div class="newrow"><div class="nd"><b>18/11/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Phụ huynh đặt giờ chơi Góc thư giãn cho con</h4><p>Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học.</p></div></div><div class="newrow"><div class="nd"><b>17/11/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: học xong được chơi sớm, có giờ đóng cửa</h4><p>Đang nghỉ giữa hai lượt mà học xong một bài mới, hoặc ôn Sổ ôn tập (ít nhất 5 câu, hoặc hết câu đến hạn), thì Góc thư giãn mở lại ngay. Tối đa 3 lượt mỗi ngày; đóng trong giờ học (07:00-11:30, 13:30-17:00 thứ Hai đến thứ Sáu) và giờ ngủ (22:00-06:00). Quản trị chỉnh được các mức này.</p></div></div></div>
+    <p style="margin:12px 0 0"><a href="#about_moi" id="hNewsAll" style="color:var(--navy2);font-weight:600">Xem toàn bộ nhật ký cập nhật →</a></p>
+  </section>
+
+  <section class="home-sec">
+    <div class="sec"><h2>Một bài học diễn ra như thế nào</h2></div>
+    <p class="sec-lead">Bốn bước của Phương pháp 2.0, lặp lại trong mọi bài học, dựa trên các nguyên lý khoa học học tập đã được kiểm chứng.</p>
+    <div class="flow">
+      <div class="fstep"><div class="fn">1</div><h3>Mã hóa kép</h3><div class="meta">Mỗi khái niệm trọng tâm có sơ đồ đi kèm. Cùng một sơ đồ xuất hiện trong sách và trong video để người học nhận ra ngay.</div></div>
+      <div class="fstep"><div class="fn">2</div><h3>Thực hành truy xuất</h3><div class="meta">Video dừng để người học trả lời, không xem thụ động. Câu hỏi rải suốt video, có thăm dò quan niệm sai trước khi học.</div></div>
+      <div class="fstep"><div class="fn">3</div><h3>Phản hồi có hướng dẫn</h3><div class="meta">Sai thì nhận gợi ý nhẹ, rồi gợi ý rõ, rồi lời giải thích kèm mốc xem lại đúng đoạn video liên quan.</div></div>
+      <div class="fstep"><div class="fn">4</div><h3>Đánh giá thành thạo</h3><div class="meta">Điểm trọng số 40·40·20, ngưỡng Đạt 70% và Nâng cao 90%. Mầm non chỉ quan sát 3 mức, Tiểu học không xếp hạng.</div></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div><h2>Học thử ngay, không cần đăng nhập</h2><p>10 bài đầu của mỗi sách đúng lớp mở miễn phí. Bài demo Toán 7 có video thật, câu hỏi dừng giây và chấm điểm như bài học chính thức.</p></div>
+    <button class="btn pri" id="hDemo2">Học thử bài demo</button>
+  </section><!--/KK-PRE:home--></main>
+<script>/* Mở thẳng một màn hình khác Trang chủ (#video, #goi, ?bai=...): bỏ ngay phần Trang chủ dựng sẵn để không nháy sai nội dung */
+(function(){try{if(location.hash.replace(/^#/,"")||/[?&]bai=/.test(location.search)){var v=document.getElementById("view");v.innerHTML="";v.setAttribute("aria-busy","true");}}catch(e){}})();</script>
+<div id="kkLive" class="kksr" role="status" aria-live="polite"></div>
 
 <footer class="ft"><div class="wrap in">
-  <span class="ftlogo"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_logo-dung.png" alt="Nhãn hiệu KK-EDU GIA SƯ SỐ" width="898" height="893" loading="lazy" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_logo-dung-nen-toi.png" alt="" aria-hidden="true" width="898" height="893" loading="lazy" decoding="async"></span>
+  <span class="ftlogo"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_logo-dung-315.webp" alt="Nhãn hiệu KK-EDU GIA SƯ SỐ" width="315" height="313" loading="lazy" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_logo-dung-nen-toi-315.webp" alt="" aria-hidden="true" width="315" height="313" loading="lazy" decoding="async"></span>
   <span>© 2026 KK-EDU GIA SƯ SỐ - Học liệu bổ trợ, mô hình thí điểm. <a href="#goi" style="color:inherit">Gói học</a> · <a href="/kich-hoat/" style="color:inherit">Kích hoạt gói</a> · Không thay thế sách giáo khoa được phê duyệt. <a href="#about" style="color:inherit">Giới thiệu & pháp lý</a> · <a href="/hoi-dap/" style="color:inherit">Hỏi đáp</a> · <a href="/luyen-thi-ielts/" style="color:inherit">Luyện thi IELTS</a> · <a href="/hoc-tieng-trung/" style="color:inherit">Học tiếng Trung</a> · <a href="/huong-dan/" style="color:inherit">Hướng dẫn</a> · <a href="/thi-thu/" style="color:inherit">Thi thử</a> · <a href="/chinh-sach-rieng-tu/" style="color:inherit">Quyền riêng tư</a><!-- KK-V57 --></span>
   <span id="ftContact"></span>
   <span>Tác giả : Nguyễn Duy Điển</span>
@@ -1330,11 +1575,51 @@ function modal(html, opts){
   // đang toàn màn hình thì thoát trước - hộp thoại nằm ngoài vùng fullscreen sẽ bị che mất
   try{ if(document.fullscreenElement||document.webkitFullscreenElement) (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){}
   const host=$("#modalHost"); opts=opts||{};
-  host.innerHTML = `<div class="modalwrap" id="mw"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  if(!host.firstChild){ try{ S._modalBack=document.activeElement; }catch(e){} }   // nhớ nút vừa bấm để trả tiêu điểm khi đóng hộp (15/12/2026)
+  host.innerHTML = `<div class="modalwrap" id="mw"><div class="modal" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`;
+  host.dataset.lock = opts.lock ? "1" : "";
   if(!opts.lock){ $("#mw").addEventListener("click", e=>{ if(e.target.id==="mw") closeModal(); }); }
+  try{ kkModalA11y(host); }catch(e){}
   return host;
 }
-function closeModal(){ $("#modalHost").innerHTML=""; }
+function closeModal(){ const host=$("#modalHost"); const had=!!host.firstChild; host.innerHTML=""; host.dataset.lock="";
+  if(had){ const b=S._modalBack; S._modalBack=null;
+    try{ if(b&&b.isConnected&&b!==document.body){ let n=b; while(n&&n!==document.body&&!n.getClientRects().length) n=n.parentElement;   // nút nằm trong trình đơn đã đóng: trả tiêu điểm về nút mở trình đơn đó
+        const t=(n===b)?b:(n&&n!==document.body?(n.querySelector('button,a[href],[tabindex]:not([tabindex="-1"])')||null):null); if(t) t.focus({preventScroll:true}); } }catch(e){} } }
+/* ---------- Hộp thoại dùng được bằng bàn phím và trình đọc màn hình (15/12/2026, bản 3.2) ----------
+   Tên hộp lấy từ tiêu đề đầu tiên; tiêu điểm vào hộp khi mở (không đặt vào ô nhập, để điện thoại không bật bàn phím ảo ngay);
+   phím Tab đi vòng trong hộp; phím Esc đóng hộp không khóa (như bấm ra ngoài); đóng hộp thì tiêu điểm về nút vừa bấm. */
+function kkModalA11y(host){
+  const m=host.querySelector(".modal"); if(!m) return;
+  const h=m.querySelector("h1,h2,h3,h4");
+  if(h){ if(!h.id) h.id="kkDlgT"; m.setAttribute("aria-labelledby",h.id); if(h.tagName!=="H2") h.setAttribute("aria-level","2"); } else m.setAttribute("aria-label","Hộp thoại");
+  requestAnimationFrame(()=>{ try{ if(m.isConnected && !m.contains(document.activeElement)) m.focus({preventScroll:true}); }catch(e){} });
+}
+/* Màn hình "không tìm thấy" (liên kết cũ, gõ thiếu mã): có tiêu đề và lối đi tiếp, thay cho một dòng chữ trơ trọi (15/12/2026) */
+function kkNotFound(title, msg, back){
+  return `<div class="card" style="margin-top:30px;max-width:36em"><h1 style="margin-top:0;font-size:var(--t-xl,1.56rem)">${esc(title)}</h1><p class="note">${esc(msg)}</p>
+    <div class="rowline">${back?`<a class="btn pri" href="${esc(back)}">Về trang sách</a>`:""}<a class="btn ${back?"ghost":"pri"}" href="#video">Xem danh mục Video Online</a><a class="btn ghost" href="/">Về Trang chủ</a></div></div>`;
+}
+function kkModalAutoClose(){ const host=$("#modalHost"); if(host && host.firstChild && !host.dataset.lock && !(typeof KKC!=="undefined"&&KKC._open)) closeModal(); }
+document.addEventListener("keydown", e=>{
+  const host=document.getElementById("modalHost"), m=host&&host.querySelector(".modal");
+  if(m){
+    if(e.key==="Escape" && !host.dataset.lock && !e.defaultPrevented){ e.preventDefault(); closeModal(); return; }
+    if(e.key==="Tab"){
+      const f=[...m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length);
+      const a=document.activeElement;
+      if(!f.length){ e.preventDefault(); m.focus(); }
+      else if(!m.contains(a)){ e.preventDefault(); (e.shiftKey?f[f.length-1]:f[0]).focus(); }
+      else if(e.shiftKey && (a===f[0]||a===m)){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && a===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+    }
+    return;
+  }
+  /* Thẻ sách, dòng bài học, logo, khung demo: không phải nút thật nên cần Enter (và phím cách) để bấm khi đang được chọn bằng bàn phím */
+  if((e.key==="Enter"||e.key===" ") && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat){
+    const t=e.target; if(t && t.matches && t.matches("[data-kkkey]")){ e.preventDefault(); t.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window})); }
+  }
+});
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); toast("Đã sao chép"); }catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast("Đã sao chép");}catch(_){toast("Hãy bôi đen và sao chép thủ công");} ta.remove(); } }
 
 function renderUserBox(){
@@ -1357,14 +1642,14 @@ function renderUserBox(){
       ${(S.mode==="firebase"&&S.uid)?'<button data-u="logout">Đăng xuất</button>':""}
       ${(!S.uid)?'<div class="unote">Dữ liệu đang lưu trên máy này.</div>':""}`;
   }
-  el.innerHTML = `<button class="avabtn" id="avaBtn" aria-haspopup="true" aria-label="Tài khoản">
-      <span class="ava">${esc(initial)}</span><span class="avatxt">${esc(role)}</span><span class="caret">▾</span></button>
+  el.innerHTML = `<button class="avabtn" id="avaBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uMenu">
+      <span class="ava" aria-hidden="true">${esc(initial)}</span><span class="kksr">Tài khoản: </span><span class="avatxt">${esc(role)}</span><span class="caret" aria-hidden="true">▾</span></button>
     <div class="umenu" id="uMenu" hidden>
       <div class="uhead"><b>${esc(S.name)}</b><span>${role}${email?" · "+email:""}</span>
       ${(S.fbUser&&!S.fbUser.emailVerified&&S.fbUser.email)?'<span class="uwarn">Email chưa xác minh - kiểm tra hộp thư</span>':""}</div>
       ${items}
     </div>`;
-  $("#avaBtn").onclick=(e)=>{ e.stopPropagation(); const m=$("#uMenu"); m.hidden=!m.hidden; };
+  $("#avaBtn").onclick=(e)=>{ e.stopPropagation(); const m=$("#uMenu"); m.hidden=!m.hidden; e.currentTarget.setAttribute("aria-expanded", m.hidden?"false":"true"); };
   el.querySelectorAll("[data-u]").forEach(x=>x.onclick=(e)=>{ e.stopPropagation(); $("#uMenu").hidden=true;
     const k=x.dataset.u;
     if(k==="login") openLogin();
@@ -1401,7 +1686,7 @@ function openLogin(){
   <div class="fld"><label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="email"></div>
   <div class="fld"><label for="lgPass">Mật khẩu</label><input id="lgPass" type="password" autocomplete="current-password"></div>
   <div class="mrow"><button class="btn pri" id="lgOk">Đăng nhập</button><button class="btn" id="lgGg">Đăng nhập với Google</button></div>
-  <div class="mrow" style="margin-top:6px"><a href="#" id="lgForgot" class="note">Quên mật khẩu?</a><span class="note">·</span><a href="#" id="lgReg" class="note">Chưa có tài khoản? Đăng ký</a></div>
+  <div class="mrow" style="margin-top:6px"><a href="#" id="lgForgot" class="note">Quên mật khẩu?</a><span class="note kksep" aria-hidden="true">·</span><a href="#" id="lgReg" class="note">Chưa có tài khoản? Đăng ký</a></div>
   <div id="lgFb"></div>`);
   $("#lgOk").onclick=async()=>{
     try{ await S.fb.auth().signInWithEmailAndPassword($("#lgEmail").value.trim(), $("#lgPass").value); await afterLogin(); toast("Chào mừng trở lại!"); }
@@ -1527,7 +1812,7 @@ function renderFooterContact(){
 /* ---------- Đồng ý xử lý dữ liệu (NĐ 13/2023/NĐ-CP) ---------- */
 function maybeConsent(){
   if(S.consent) return;
-  $("#consentHost").innerHTML = `<div class="consent"><div class="in">
+  $("#consentHost").innerHTML = `<div class="consent" role="region" aria-label="Thông báo về dữ liệu cá nhân"><div class="in">
     <div style="flex:1;min-width:240px"><b>Bảo vệ dữ liệu cá nhân.</b> KK-EDU lưu tiến độ học và kết quả bài làm của bạn để phục vụ chính việc học (Nghị định 13/2023/NĐ-CP). Dữ liệu không chia sẻ cho bên thứ ba. Bạn có thể xóa bất cứ lúc nào trong mục Học tập.</div>
     <button class="btn pri" id="csOk">Đồng ý lưu tiến độ</button>
     <button class="btn ghost" id="csNo">Chỉ duyệt xem</button>
@@ -1801,7 +2086,7 @@ const KK_PHOTOS={
 function kkPhotoStrip(key){
   const list=KK_PHOTOS[key]||[]; if(!list.length) return "";
   return `<div class="pstrip" data-pk="${key}">${list.map((p,i)=>`<figure>
-    <img class="ph" src="${esc(p.src)}" alt="${esc(p.t)}" loading="lazy" decoding="async" data-pi="${i}">
+    <img class="ph" src="${esc(p.src)}" alt="${esc(p.t)}" width="800" height="600" loading="lazy" decoding="async" data-pi="${i}">
     <figcaption><b>${esc(p.t)}</b>${esc(p.c)}</figcaption></figure>`).join("")}</div>`;
 }
 function kkPhotoBind(root){
@@ -1821,7 +2106,9 @@ function kkTrack(ev, props){
 function go(route){
   S.route = route;
   try{ const k=route.name+"_"+(route.code||"")+"_"+(route.i??""); if(S._lastRoute!==k){ S._lastRoute=k; kkTrack("xem_trang", {trang:route.name, ma_sach:route.code||"", bai:route.i==null?"":String(route.i+1)}); } }catch(e){}
-  try{ const h = route.name==="home" ? "" : "#"+[route.name,route.code,route.i].filter(x=>x!=null).join("_").replace(/[^A-Za-z0-9._~-]/g,"-"); history.replaceState(null,"",h||location.pathname+location.search); }catch(e){}
+  try{ const h = route.name==="home" ? "" : "#"+[route.name,route.code,route.i].filter(x=>x!=null).join("_").replace(/[^A-Za-z0-9._~-]/g,"-");
+    /* 15/12/2026 (bản 3.2): chuyển màn hình tạo một mục lịch sử, để nút Quay lại của trình duyệt đưa về màn hình trước. Trước đây chỉ thay địa chỉ nên bấm Quay lại là rời khỏi KK-EDU. */
+    if(h!==(location.hash||"")) history.pushState({kk:1},"",h||location.pathname+location.search); else history.replaceState(history.state,"",h||location.pathname+location.search); }catch(e){}
   stopPlayerLoop();
   render();
   window.scrollTo({top:0});
@@ -1962,7 +2249,7 @@ function viewNgoaiNgu(v){
   <div class="zones" style="margin-top:18px">${LANGS.filter(l=>l.soon).map(l=>`<div class="zone${l.soon?' soon':''}" ${l.soon?'':'role="button" tabindex="0" data-href="'+esc(l.items[0].href)+'"'}>
       <div class="zi">${ICO[l.ico]||ICO.book}</div><h3>${esc(l.name)}${l.soon?' <span class="badge">Sắp ra mắt</span>':''}</h3>
       <div class="meta">${esc(l.desc)}</div>
-      ${l.soon?'<span class="go" style="opacity:.55">Đang biên soạn</span>':l.items.map(it=>`<a class="go" href="${esc(it.href)}">${esc(it.label)}</a>`).join("")}
+      ${l.soon?'<span class="go">Đang biên soạn</span>':l.items.map(it=>`<a class="go" href="${esc(it.href)}">${esc(it.label)}</a>`).join("")}
     </div>`).join("")}</div>`;
   kkLangBind(v);
   v.querySelectorAll(".zone[data-href]").forEach(z=>{ const open=()=>{ kkTrack("ngoaingu_chon",{muc:z.querySelector("h3").textContent.trim()}); location.href=z.dataset.href; }; z.onclick=e=>{ if(e.target.tagName!=="A") open(); }; z.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } }; });
@@ -2205,7 +2492,7 @@ const KKR = {
     ov.innerHTML=`<div class="rx-top"><span class="rx-name">Góc thư giãn</span><span class="rx-time" id="rxTime" role="timer" aria-label="Thời gian còn lại của lượt">--:--</span><span class="rx-sp"></span>
       ${fsOk?`<button class="rx-tb" id="rxFs" type="button" aria-label="Toàn màn hình">${KKR.IC.fs}<span class="lab">Toàn màn hình</span></button>`:""}
       <button class="rx-tb" id="rxExit" type="button" aria-label="Thoát">${KKR.IC.out}<span class="lab">Thoát</span></button></div>
-      <div class="rx-stage" id="rxStage"><iframe id="rxFrame" src="/thu-gian/game.html" title="Trò chơi Góc thư giãn" sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation" allow="autoplay; fullscreen"></iframe><div class="rx-warn" id="rxWarn" role="status" hidden></div></div>`;
+      <div class="rx-stage" id="rxStage"><iframe id="rxFrame" src="/thu-gian/game.html" title="Trò chơi Góc thư giãn" sandbox="allow-scripts allow-same-origin allow-top-navigation-by-user-activation" allow="autoplay; fullscreen; focus-without-user-activation"></iframe><div class="rx-warn" id="rxWarn" role="status" hidden></div></div>`;
     document.body.appendChild(ov); KKR.ov=ov; KKR.warned=false; KKR.ended=false;
     document.documentElement.classList.add("rx-lock");
     window.addEventListener("message", KKR.onMsg); document.addEventListener("keydown", KKR.onKey);
@@ -2460,9 +2747,9 @@ function viewHome(v){
   ${S.settings.announcement?`<div class="alertbox" style="margin-top:14px">${esc(S.settings.announcement)}</div>`:""}
   <section class="board"><div class="wrap hero">
     <div>
-      <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm ngay · Rõ điểm mạnh, yếu</i></em><span aria-hidden="true">→</span></a>
-      <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp 1 đến Lớp 12</i></em><span aria-hidden="true">→</span></a>
-      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.1</div>
+      <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
+      <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp&nbsp;1 đến Lớp&nbsp;12</i></em><span aria-hidden="true">→</span></a>
+      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.2</div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">${nBooks} đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
@@ -2487,7 +2774,7 @@ function viewHome(v){
     <p class="sec-lead">Bảy bậc nối tiếp nhau theo đúng tiến trình học tập. Khai năm sinh một lần, hệ thống tự xếp lớp và gợi ý sách phù hợp.</p>
     <div class="ladder">${LEVELS.map((L,i)=>{
       const n = CATALOG.filter(b=>b.level===L.key).length;
-      return `<div class="step lvcard" data-lv="${esc(L.key)}" role="button" tabindex="0" aria-label="${esc(L.short)}: ${n} sách">
+      return `<div class="step lvcard" data-lv="${esc(L.key)}" role="button" tabindex="0">
         <div class="si">${ICO[LEVEL_ICO[L.slug]]||ICO.open}</div>
         <div class="sn">Bậc ${i+1}</div>
         <h3>${esc(L.short)}</h3>
@@ -2594,9 +2881,9 @@ function viewCatalog(v){
   <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 2 · Video Online</div><h2 style="margin:0">${f.level?esc(f.level):"Toàn bộ"} · ${list.length} sách video tương tác</h2></div></div>
   ${f.type!=="NCQ"?`<div class="alertbox" style="margin:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>Mới:</b> 12 bộ Nâng cao quốc tế (Toán - Khoa học - Tư duy liên môn), mỗi lớp 1 bộ từ Lớp 1 đến Lớp 12, đối chiếu 30 nền giáo dục hàng đầu.</span><button class="btn sm" id="fNcq">Xem 12 bộ</button></div>`:""}
   <div class="controls">
-    <select id="fLevel"><option value="">Mọi cấp học</option>${LEVELS.map(L=>`<option ${f.level===L.key?"selected":""} value="${esc(L.key)}">${esc(L.short)}</option>`).join("")}</select>
+    <select id="fLevel" aria-label="Lọc theo cấp học"><option value="">Mọi cấp học</option>${LEVELS.map(L=>`<option ${f.level===L.key?"selected":""} value="${esc(L.key)}">${esc(L.short)}</option>`).join("")}</select>
     ${gradeSelectHTML(f,"fGrade")}
-    <select id="fType"><option value="">Tất cả bộ sách</option><option ${f.type==="Chuẩn"?"selected":""} value="Chuẩn">Bộ chuẩn</option><option ${f.type==="NC"?"selected":""} value="NC">Bộ Nâng cao</option><option ${f.type==="NCQ"?"selected":""} value="NCQ">Bộ Nâng cao quốc tế (mới)</option><option ${f.type==="QT"?"selected":""} value="QT">Bộ Chuẩn quốc tế</option></select>
+    <select id="fType" aria-label="Lọc theo bộ sách"><option value="">Tất cả bộ sách</option><option ${f.type==="Chuẩn"?"selected":""} value="Chuẩn">Bộ chuẩn</option><option ${f.type==="NC"?"selected":""} value="NC">Bộ Nâng cao</option><option ${f.type==="NCQ"?"selected":""} value="NCQ">Bộ Nâng cao quốc tế (mới)</option><option ${f.type==="QT"?"selected":""} value="QT">Bộ Chuẩn quốc tế</option></select>
     <input type="search" id="fQ" placeholder="Tìm môn học, mã sách..." value="${esc(f.q)}">
     ${mineBtnHTML(f,"fMine")}
     <button class="btn sm ghost" id="fQR" title="Quét mã QR in trong sách để mở đúng bài">📷 Quét mã QR</button>
@@ -2615,7 +2902,7 @@ function bookCard(b){
   const pr = priceOf(b.code), unlocked = isUnlocked(b.code);
   const pg = S.progress[b.code], pct = pg?Math.round((pg.pct||0)*100):0;
   const al = (!S.isAdmin&&myGrade())?bookAllowed(b):null;
-  return `<div class="card click bkcard" data-code="${esc(b.code)}">
+  return `<div class="card click bkcard" data-code="${esc(b.code)}" role="link" tabindex="0" data-kkkey="1">
     <div class="rowline"><span class="badge">${esc(levelOf(b)?levelOf(b).short:b.level)}</span>${/^NCQ-/.test(b.code)?'<span class="badge gold">Nâng cao quốc tế</span><span class="badge ok">Mới</span>':b.type==="NC"?'<span class="badge gold">Nâng cao</span>':b.type==="QT"?'<span class="badge qt">Chuẩn quốc tế</span>':""}
     ${al?(al.ok?`<span class="badge ok">${al.granted?"Đã được duyệt":"Đúng lớp của bạn"}</span>`:(al.why==="hed"?'<span class="badge">🎓 Cần khai báo trình độ</span>':'<span class="badge">🔒 Cần ADMIN duyệt</span>')):""}
     ${unlocked?(pr? '<span class="badge ok">Trọn bộ</span>':'<span class="badge free">Miễn phí</span>'):`<span class="badge lock">Gói ${esc(KKP.tierShort(b))}</span>`}</div>
@@ -2629,7 +2916,7 @@ function bookCard(b){
 /* ================= TRANG SÁCH ================= */
 async function viewBook(v, code){
   const b = CATALOG.find(x=>x.code===code);
-  if(!b){ v.innerHTML="<p>Không tìm thấy sách.</p>"; return; }
+  if(!b){ v.innerHTML=kkNotFound("Không tìm thấy sách", "Mã sách trong địa chỉ không có trong danh mục. Có thể liên kết đã cũ hoặc bị gõ thiếu ký tự."); return; }
   const c = S.content[code]||{};
   const unlocked = isUnlocked(code), pr = priceOf(code);
   const pg = S.progress[code]||{lessons:{}};
@@ -2680,7 +2967,7 @@ async function viewBook(v, code){
     const dur = L._dur?fmtTime(L._dur):"";
     const hasRealVideo = !!DEMO_VIDEO[L.ma];
     const locked = seqBlocked(b, pack, i);
-    return `<div class="lessitem ${st.done?"done":""}" data-i="${i}" style="${locked?"opacity:.55":""}">
+    return `<div class="lessitem ${st.done?"done":""}" data-i="${i}" role="link" tabindex="0" data-kkkey="1" style="${locked?"opacity:.55":""}">
       <div class="num">${st.done?"✓":(locked?"🔒":i+1)}</div>
       <div class="ti">${esc(L.bai)}${isTrial(i)&&!S.isAdmin&&!(myGrade()&&!bookAllowed(b).ok)?' <span class="badge ok">Học thử</span>':""}${hasRealVideo?' <span class="badge gold">video thật</span>':""}${locked?' <span class="note">· mở khi xong bài trước</span>':""}</div>
       <div class="st">${score?score+" · ":""}${dur}</div>
@@ -2793,7 +3080,7 @@ function viewDash(v){
   <div class="card"><div class="rowline">
     <button class="btn" id="expBtn">Tải xuống dữ liệu (JSON)</button>
     <button class="btn ghost" id="delBtn">Xóa toàn bộ tiến độ</button>
-    ${(S.mode==="firebase"&&S.uid)?`<button class="btn ghost" id="delAcct" style="color:#a33;border-color:#a33">Xóa tài khoản & toàn bộ dữ liệu</button>`:""}
+    ${(S.mode==="firebase"&&S.uid)?`<button class="btn ghost" id="delAcct" style="color:var(--bad);border-color:var(--bad)">Xóa tài khoản & toàn bộ dữ liệu</button>`:""}
   </div><div class="note" style="margin-top:8px">Theo Nghị định 13/2023/NĐ-CP, bạn có quyền truy cập, chỉnh sửa và xóa dữ liệu cá nhân của mình bất cứ lúc nào.</div></div>`;
   kkDashLang($("#dashLang"));
   v.querySelectorAll(".bkcard").forEach(c=> c.onclick=()=>go({name:"book", code:c.dataset.code}));
@@ -2835,7 +3122,7 @@ function viewTaiLieu(v){
   <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 1 · Kho tài liệu</div><h2 style="margin:0">Sách và kịch bản video · ${list.length} đầu sách</h2></div></div>
   <p class="note" style="max-width:46em">Mỗi đầu sách gồm <b>Sách PDF (Bộ A)</b> và <b>Kịch bản video có minh họa (Bộ B)</b>. Sách PDF mở ngay trong trình đọc bảo vệ (chỉ xem, không tải); mỗi học viên xem tài liệu <b>đúng lớp theo năm sinh</b>, lớp khác bấm để gửi yêu cầu Quản trị viên.${nLinked?"":" <b>Quản trị viên chưa gắn link</b> - vào Quản trị → Nội dung để dán link chia sẻ."}</p>
   <div class="controls">
-    <select id="tlLevel"><option value="">Mọi cấp học</option>${LEVELS.map(L=>`<option ${f.level===L.key?"selected":""} value="${esc(L.key)}">${esc(L.short)}</option>`).join("")}</select>
+    <select id="tlLevel" aria-label="Lọc theo cấp học"><option value="">Mọi cấp học</option>${LEVELS.map(L=>`<option ${f.level===L.key?"selected":""} value="${esc(L.key)}">${esc(L.short)}</option>`).join("")}</select>
     ${gradeSelectHTML(f,"tlGrade")}
     <input type="search" id="tlQ" placeholder="Tìm môn học, mã sách..." value="${esc(f.q)}">
     ${mineBtnHTML(f,"tlMine")}
@@ -2951,6 +3238,8 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
+  {d:"15/12/2026", t:"all", h:"Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình", p:"Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ."},
+  {d:"14/12/2026", t:"all", h:"Góc thư giãn: điểm ván đang chơi không còn bị mất", p:"Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau."},
   {d:"18/11/2026", t:"all", h:"Phụ huynh đặt giờ chơi Góc thư giãn cho con", p:"Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học."},
   {d:"17/11/2026", t:"all", h:"Góc thư giãn: học xong được chơi sớm, có giờ đóng cửa", p:"Đang nghỉ giữa hai lượt mà học xong một bài mới, hoặc ôn Sổ ôn tập (ít nhất 5 câu, hoặc hết câu đến hạn), thì Góc thư giãn mở lại ngay. Tối đa 3 lượt mỗi ngày; đóng trong giờ học (07:00-11:30, 13:30-17:00 thứ Hai đến thứ Sáu) và giờ ngủ (22:00-06:00). Quản trị chỉnh được các mức này."},
   {d:"17/11/2026", t:"all", h:"Góc thư giãn: 3 trò chơi nhẹ giữa giờ học", p:"Mục Thư giãn trên menu: Vượt Vũ Môn, Nhất Kiếm, Thái Cực Tháp với 4 giao diện tranh vẽ và nhạc ngũ cung. Mỗi tài khoản một lượt tối đa 15 phút, hết lượt nghỉ 2 giờ mới mở lại; giờ tính trên máy chủ, dùng chung mọi thiết bị."},
@@ -2987,7 +3276,7 @@ function viewAbout(v){
   C.gt=`
   <div class="card">
     <h3 style="margin-top:0">KK-EDU là gì?</h3>
-    <p>KK-EDU là <b>mô hình giáo dục số thử nghiệm</b> tại địa chỉ chính thức <b>www.kk-edu.com</b>: nền tảng học liệu tương tác xây dựng trên bộ KK-EDU 2.0 gồm <b>201 sách chuẩn và 19 bộ Nâng cao</b>, phủ từ Nhà trẻ đến Tiến sĩ, bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành, năm học ${AY}-${AY+1}. Từ tháng 10/2026, KK-EDU mở thêm phân hệ <b>Ngoại ngữ</b>: <b>Luyện thi và thi thử IELTS</b> và <b>Tiếng Trung giao tiếp</b> (HSK 1-4).</p>
+    <p>KK-EDU là <b>mô hình giáo dục số thử nghiệm</b> tại địa chỉ chính thức <b>www.kk-edu.com</b>: nền tảng học liệu tương tác xây dựng trên bộ KK-EDU 2.0 gồm <b>201 sách chuẩn và 19 bộ Nâng cao</b>, nay có thêm <b>${CATALOG.filter(b=>/^NCQ-/.test(b.code)).length} bộ Nâng cao quốc tế</b> và <b>${CATALOG.filter(b=>b.type==="QT").length} sách Chuẩn quốc tế</b> (tổng cộng ${CATALOG.length} đầu sách), phủ từ Nhà trẻ đến Tiến sĩ, bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành, năm học ${AY}-${AY+1}. Từ tháng 10/2026, KK-EDU mở thêm phân hệ <b>Ngoại ngữ</b>: <b>Luyện thi và thi thử IELTS</b> và <b>Tiếng Trung giao tiếp</b> (HSK 1-4).</p>
     <div class="abstats">
       <div><b>${nBooks}</b><span>đầu sách</span></div>
       <div><b>${nLessons.toLocaleString("vi-VN")}</b><span>bài học</span></div>
@@ -3457,7 +3746,7 @@ async function viewPlayer(v, code, i){
   const b = CATALOG.find(x=>x.code===code);
   v.innerHTML = `<div class="note" style="margin-top:30px">Đang tải bài học...</div>`;
   const pack = await loadPack(code);
-  if(!b||!pack||!pack.lessons[i]){ v.innerHTML="<p style='margin-top:30px'>Không tìm thấy bài học.</p>"; return; }
+  if(!b||!pack||!pack.lessons[i]){ v.innerHTML=kkNotFound("Không tìm thấy bài học", "Bài học trong địa chỉ không có trong sách này. Có thể liên kết đã cũ hoặc bị gõ thiếu ký tự.", b?("#book_"+b.code):""); return; }
   if(pack.lessons[i]._locked){
     if(!S.uid){
       v.innerHTML=`<div class="card" style="margin-top:30px;max-width:34em"><h3>🔐 Đăng nhập để học tiếp</h3><div class="note">Bạn đã học thử ${Math.min(trialN(),pack.lessons.length)} bài đầu. Đăng nhập miễn phí (Google hoặc email) để học tiếp ${Math.max(0,pack.lessons.length-trialN())} bài còn lại của sách và lưu tiến độ trên mọi thiết bị.</div><div class="mrow"><button class="btn pri" id="lkLogin">Đăng nhập</button><button class="btn ghost" id="lkBack">Về trang sách</button></div></div>`;
@@ -4900,7 +5189,7 @@ function viewExams(v){
     <b>Cách đánh giá của KK-EDU (khoa học đo lường giáo dục):</b> đề được rút tự động từ ngân hàng câu hỏi của chính các bài đã học theo <b>ma trận chuẩn</b> - phủ đều các chương, ~65% câu nhớ-hiểu và ~35% câu vận dụng (thang Bloom). Mỗi học sinh nhận một đề trộn riêng nhưng cùng độ khó. <b>Lần làm đầu là điểm chính thức</b>, các lần sau là luyện tập. Điều kiện dự thi: hoàn thành ≥70% số bài trong phạm vi. Nộp bài mới xem được đáp án, giải thích và gợi ý ôn lại đúng bài - đúng phút.<br>
     <b>Điểm năm học</b> = 30% quá trình + 20% trung bình cuối chương + 20% giữa năm + 30% cuối năm · Đạt ≥70 · Giỏi ≥80 · Xuất sắc ≥90. Tiểu học chỉ ghi nhận Hoàn thành / Hoàn thành tốt, không xếp hạng. Mầm non quan sát, không thi.
   </div></div>
-  <div class="controls"><select id="exBook"><option value="">- Chọn sách để xem các kỳ kiểm tra -</option>
+  <div class="controls"><select id="exBook" aria-label="Chọn sách để xem các kỳ kiểm tra"><option value="">- Chọn sách để xem các kỳ kiểm tra -</option>
     ${books.map(b=>`<option value="${esc(b.code)}" ${code===b.code?"selected":""}>${esc(b.subject)} · ${esc(b.grade||b.level)}</option>`).join("")}
   </select></div>
   <div id="exList"><div class="note">Chọn một cuốn sách của lớp bạn để bắt đầu.</div></div>`;
@@ -5616,9 +5905,52 @@ cbAct=function(a){
 try{ cbMount(); }catch(e){}
 /* KK-V54: nút Trợ lý luôn nằm trên thanh đồng ý dữ liệu (không che nút) */
 (function(){
-  const upd=()=>{ const c=document.querySelector(".consent"); const h=(c && c.offsetParent!==null && getComputedStyle(c).display!=="none")?c.offsetHeight:0; document.documentElement.style.setProperty("--consentH", h+"px"); };
-  try{ new MutationObserver(upd).observe(document.body,{childList:true,subtree:false}); }catch(e){}
+  /* Bản 3.2: thanh đồng ý đặt cố định (position:fixed) nên offsetParent luôn là null, phép đo cũ luôn ra 0 và nút Trợ lý vẫn đè lên nút "Chỉ duyệt xem".
+     Đo bằng getClientRects và theo dõi đúng khung chứa thanh (#consentHost), kể cả khi thanh đổi chiều cao do xoay máy. */
+  const upd=()=>{ const c=document.querySelector(".consent"); const h=(c && c.getClientRects().length && getComputedStyle(c).display!=="none")?Math.round(c.getBoundingClientRect().height):0; document.documentElement.style.setProperty("--consentH", h+"px"); };
+  try{ const mo=new MutationObserver(upd); mo.observe(document.body,{childList:true,subtree:false}); const ch=document.getElementById("consentHost"); if(ch) mo.observe(ch,{childList:true,subtree:true}); }catch(e){}
   window.addEventListener("resize", upd); setTimeout(upd, 300); setTimeout(upd, 1500); upd();
+})();
+</script>
+
+<script>
+/* ================= BẢN 3.2 (15/12/2026): tên thẻ trình duyệt theo màn hình, tiêu đề cấp 1, báo màn hình mới cho trình đọc màn hình =================
+   Chạy sau mỗi lần vẽ màn hình chính (render) và mỗi khi nội dung #view được thay (màn hình nạp dữ liệu xong mới vẽ). Không đổi giao diện. */
+const KK_TITLES={video:"Video Online", tailieu:"Tài liệu", live:"Dạy Online", thi:"Kiểm tra", ngoaingu:"Ngoại ngữ", dash:"Học tập", thugian:"Góc thư giãn", goi:"Gói học", about:"Giới thiệu", admin:"Quản trị"};
+const KK_TITLE0=document.title;
+function kkViewTitle(){
+  const r=S.route||{name:"home"};
+  if(r.name==="book"||r.name==="hoc"){
+    const b=(typeof CATALOG!=="undefined"?CATALOG:[]).find(x=>x.code===r.code);
+    const bn=b?(b.subject+" - "+String(b.grade||"").replace(/\s*\(.*?\)/g,"").trim()):"Sách";
+    return r.name==="hoc" ? ("Bài "+((Number(r.i)||0)+1)+" - "+bn) : bn;
+  }
+  return KK_TITLES[r.name]||"";
+}
+function kkAfterRender(){
+  const v=document.getElementById("view"); if(!v) return;
+  const r=S.route||{name:"home"}, t=kkViewTitle();
+  if(v.hasAttribute("aria-busy")) v.removeAttribute("aria-busy");
+  try{ const nt = t ? (t+" - KK-EDU GIA SƯ SỐ") : KK_TITLE0; if(document.title!==nt) document.title=nt; }catch(e){}
+  /* Tiêu đề: tiêu đề đầu tiên của màn hình là cấp 1, các tiêu đề sau không nhảy cấp. Chỉ gắn aria-level, không đổi thẻ, nên giao diện giữ nguyên. */
+  try{
+    const hs=[...v.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(h=>h.getClientRects().length);
+    const st=[];
+    hs.forEach((h,k)=>{ const o=Number(h.tagName[1]); let lv;
+      if(k===0){ lv=1; st.length=0; st.push({o:0,n:1}); }
+      else { while(st.length>1 && st[st.length-1].o>=o) st.pop(); lv=Math.min(6, st[st.length-1].n+1); st.push({o,n:lv}); }
+      if(lv!==o){ if(h.getAttribute("aria-level")!==String(lv)) h.setAttribute("aria-level",String(lv)); } else if(h.hasAttribute("aria-level")) h.removeAttribute("aria-level"); });
+  }catch(e){}
+  /* Báo tên màn hình mới cho trình đọc màn hình (thay cho aria-live trên cả vùng nội dung, vốn đọc lại toàn bộ trang sau mỗi lần vẽ) */
+  try{ const key=r.name+"_"+(r.code||"")+"_"+(r.i??""); if(kkAfterRender._k!==undefined && kkAfterRender._k!==key){ const lv=document.getElementById("kkLive"); if(lv) lv.textContent="Đã mở: "+(t||"Trang chủ"); } kkAfterRender._k=key; }catch(e){}
+}
+(function(){
+  const r0=render;
+  render=function(){ const out=r0.apply(this,arguments); try{ kkAfterRender(); }catch(e){} return out; };
+  const v=document.getElementById("view");
+  if(v && window.MutationObserver){ let tm=0; new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(()=>{ try{ kkAfterRender(); }catch(e){} },60); }).observe(v,{childList:true}); }
+  /* Liên kết "Bỏ qua, tới nội dung chính": đưa tiêu điểm vào vùng nội dung, không đổi địa chỉ (địa chỉ dạng # là tên màn hình) */
+  const sk=document.querySelector("a.kkskip"); if(sk && v) sk.addEventListener("click", e=>{ e.preventDefault(); try{ v.focus({preventScroll:true}); v.scrollIntoView({block:"start"}); }catch(_){} });
 })();
 </script>
 
@@ -6487,7 +6819,11 @@ if(typeof window.claude==="undefined" || !window.claude || typeof window.claude.
   window.claude = { use: async()=>null, _kkShim:true }; // server tĩnh (kk-edu.com) → thử Firebase; không được thì chế độ Khách
 }
 document.addEventListener("click", e=>{ const m=document.getElementById("uMenu"); if(m && !m.hidden && !e.target.closest("#userBox")) m.hidden=true; });
-window.addEventListener("hashchange", ()=>{ const r=parseHash(); if(JSON.stringify(r)!==JSON.stringify(S.route)){ S.route=r; stopPlayerLoop(); render(); } if(KKC._open){ KKC._open=false; KKC.resume(); } });
+window.addEventListener("hashchange", ()=>{ const r=parseHash(); if(JSON.stringify(r)!==JSON.stringify(S.route)){ S.route=r; stopPlayerLoop(); try{ kkModalAutoClose(); }catch(e){} render();
+    /* 15/12/2026: bấm một liên kết dạng #... (chân trang, thẻ Mới) thì về đầu trang như các nút điều hướng; đi Quay lại hoặc Tiến thì để trình duyệt tự trả vị trí cuộn cũ */
+    if(Date.now()-(window.__kkLinkAt||0)<1500) window.scrollTo({top:0}); }
+  if(KKC._open){ KKC._open=false; KKC.resume(); } });
+document.addEventListener("click", e=>{ const a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null; if(a) window.__kkLinkAt=Date.now(); }, true);
 $("#brandHome").onclick=()=>go({name:"home"});
 /* Cân đối logo chữ: "KK-EDU" và "MÔ HÌNH GIÁO DỤC SỐ THỬ NGHIỆM" cùng bề rộng (giãn chữ theo kích thước thật sau khi tải font) */
 /* ================= KK-EDU GIA SƯ SỐ - GÓI HỌC, THANH TOÁN, MÃ KÍCH HOẠT, KHAI BÁO BẬC CAO (06/11/2026) =================
@@ -7636,6 +7972,7 @@ fitBrand(); window.addEventListener("resize",()=>{ clearTimeout(window._fbT); wi
   S.route = parseHash();
   let capsDone; S.capsReady=new Promise(r=>capsDone=r);
   render();                 // vẽ ngay, không chờ capabilities
+  try{ renderUserBox(); }catch(e){}   // bản 3.2: nút tài khoản dùng được ngay từ lần vẽ đầu (trùng với phần dựng sẵn trong HTML)
   try{ await initCaps(); } finally { capsDone(); }
   countVisit();
   await loadShared();
