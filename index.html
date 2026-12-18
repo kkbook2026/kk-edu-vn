@@ -936,6 +936,22 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 .bkcard .code{font-size:.76rem}
 /* Nhãn Miễn phí và số thứ tự bài đã xong: chữ trắng trên nền đủ đậm (trước là 2,6:1) */
 .badge.free,.lessitem.done .num{background:#0d785c;color:#fff}
+/* 18/12/2026 (bản 4.0): Khung bài học 50/50 ở trang một bộ sách và bảng dẫn chứng ở trang Quản trị */
+.kk55{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;margin-top:22px}
+.kk55h{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.kk55h b{font-size:1.05rem}
+.kk55h span{font-size:.86rem;color:var(--fg2)}
+.kk55g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 26px;margin-top:8px}
+.kk55c h4{margin:8px 0 4px;font-size:.95rem}
+.kk55c ul{margin:0;padding-left:20px;font-size:.92rem;line-height:1.6}
+.kk55c li{margin:3px 0}
+.kk55 .kk55b{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;text-decoration:none}
+.kk55 .note{margin-top:10px}
+.kk55t{font-size:.92rem;line-height:1.6;margin:10px 0 0}
+.kk55dc p{max-width:62em}
+.kk55dc .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kk55dc .tbl{border-collapse:collapse;font-size:.88rem;min-width:720px}
+.kk55dc .tbl th,.kk55dc .tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 </style>
 </head>
 <body>
@@ -980,8 +996,8 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
   <section class="board"><div class="wrap hero">
     <div>
       <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
-      <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp&nbsp;1 đến Lớp&nbsp;12</i></em><span aria-hidden="true">→</span></a>
-      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.2</div>
+      <a class="examcta" id="hLuyen" href="/luyen-tap/"><b>Mới</b><em><i>Phòng luyện 50/50</i><s> · </s><i>Bài&nbsp;tập có trợ&nbsp;lý gợi&nbsp;ý</i></em><span aria-hidden="true">→</span></a>
+      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 4.0</div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">248 đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
@@ -1138,7 +1154,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 
   <section class="home-sec">
     <div class="sec"><h2>Có gì mới</h2></div>
-    <div class="newlist"><div class="newrow"><div class="nd"><b>15/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình</h4><p>Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ.</p></div></div><div class="newrow"><div class="nd"><b>14/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: điểm ván đang chơi không còn bị mất</h4><p>Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau.</p></div></div><div class="newrow"><div class="nd"><b>18/11/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Phụ huynh đặt giờ chơi Góc thư giãn cho con</h4><p>Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học.</p></div></div><div class="newrow"><div class="nd"><b>17/11/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: học xong được chơi sớm, có giờ đóng cửa</h4><p>Đang nghỉ giữa hai lượt mà học xong một bài mới, hoặc ôn Sổ ôn tập (ít nhất 5 câu, hoặc hết câu đến hạn), thì Góc thư giãn mở lại ngay. Tối đa 3 lượt mỗi ngày; đóng trong giờ học (07:00-11:30, 13:30-17:00 thứ Hai đến thứ Sáu) và giờ ngủ (22:00-06:00). Quản trị chỉnh được các mức này.</p></div></div></div>
+    <div class="newlist"><div class="newrow"><div class="nd"><b>18/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 4.0: Phòng luyện 50/50, bài tập tương tác từ Mầm non đến sau đại học</h4><p>Mở Phòng luyện 50/50 từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 78 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung bài học 50/50.</p></div></div><div class="newrow"><div class="nd"><b>15/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình</h4><p>Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ.</p></div></div><div class="newrow"><div class="nd"><b>14/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: điểm ván đang chơi không còn bị mất</h4><p>Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau.</p></div></div><div class="newrow"><div class="nd"><b>18/11/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Phụ huynh đặt giờ chơi Góc thư giãn cho con</h4><p>Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học.</p></div></div></div>
     <p style="margin:12px 0 0"><a href="#about_moi" id="hNewsAll" style="color:var(--navy2);font-weight:600">Xem toàn bộ nhật ký cập nhật →</a></p>
   </section>
 
@@ -1163,7 +1179,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 
 <footer class="ft"><div class="wrap in">
   <span class="ftlogo"><img class="kkwm kkwm-l" src="/media/logo/kk-edu-gia-su-so_logo-dung-315.webp" alt="Nhãn hiệu KK-EDU GIA SƯ SỐ" width="315" height="313" loading="lazy" decoding="async"><img class="kkwm kkwm-d" src="/media/logo/kk-edu-gia-su-so_logo-dung-nen-toi-315.webp" alt="" aria-hidden="true" width="315" height="313" loading="lazy" decoding="async"></span>
-  <span>© 2026 KK-EDU GIA SƯ SỐ - Học liệu bổ trợ, mô hình thí điểm. <a href="#goi" style="color:inherit">Gói học</a> · <a href="/kich-hoat/" style="color:inherit">Kích hoạt gói</a> · Không thay thế sách giáo khoa được phê duyệt. <a href="#about" style="color:inherit">Giới thiệu & pháp lý</a> · <a href="/hoi-dap/" style="color:inherit">Hỏi đáp</a> · <a href="/luyen-thi-ielts/" style="color:inherit">Luyện thi IELTS</a> · <a href="/hoc-tieng-trung/" style="color:inherit">Học tiếng Trung</a> · <a href="/huong-dan/" style="color:inherit">Hướng dẫn</a> · <a href="/thi-thu/" style="color:inherit">Thi thử</a> · <a href="/chinh-sach-rieng-tu/" style="color:inherit">Quyền riêng tư</a><!-- KK-V57 --></span>
+  <span>© 2026 KK-EDU GIA SƯ SỐ - Học liệu bổ trợ, mô hình thí điểm. <a href="#goi" style="color:inherit">Gói học</a> · <a href="/kich-hoat/" style="color:inherit">Kích hoạt gói</a> · Không thay thế sách giáo khoa được phê duyệt. <a href="#about" style="color:inherit">Giới thiệu & pháp lý</a> · <a href="/hoi-dap/" style="color:inherit">Hỏi đáp</a> · <a href="/luyen-thi-ielts/" style="color:inherit">Luyện thi IELTS</a> · <a href="/hoc-tieng-trung/" style="color:inherit">Học tiếng Trung</a> · <a href="/huong-dan/" style="color:inherit">Hướng dẫn</a> · <a href="/thi-thu/" style="color:inherit">Thi thử</a> · <a href="/luyen-tap/" style="color:inherit">Luyện tập</a> · <a href="/chinh-sach-rieng-tu/" style="color:inherit">Quyền riêng tư</a><!-- KK-V57 --></span>
   <span id="ftContact"></span>
   <span>Tác giả : Nguyễn Duy Điển</span>
 </div><div class="wrap ftv" id="ftVisits" aria-live="polite"></div></footer>
@@ -1173,6 +1189,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 <div id="toastHost"></div>
 <div id="consentHost"></div>
 
+<script defer src="/luyen-tap/kk-khung.js?v=20261218"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 "use strict";
@@ -1275,8 +1292,11 @@ function applyFbUser(u){
   S.uid = u ? u.uid : null;
   S.name = u ? (u.displayName || (u.email||"Thành viên").split("@")[0]) : "Khách";
   S.isAdmin = !!(u && u.email && ADMIN_EMAILS.includes(u.email) && u.emailVerified);
+  kk5050Flag();
   renderUserBox();
 }
+/* 18/12/2026 (bản 4.0): chỉ tài khoản Quản trị mới thấy bảng dẫn chứng của mô hình 50/50 ở Phòng luyện (/luyen-tap/). Cờ này chỉ điều khiển phần hiển thị trên máy đang dùng. */
+function kk5050Flag(){ try{ if(S.isAdmin) localStorage.setItem("kk5050_qt","1"); else localStorage.removeItem("kk5050_qt"); }catch(e){} }
 async function reloadUserData(){
   S.profile=null; S.myReq=null; S.grants={}; S.enroll={}; S.myRegs={}; S.progress={}; S.reviewCloud=null; if(typeof KR!=="undefined") KR.data=null;
   S.goiCache={}; S.packLoading={};   // quyền đọc gói phụ thuộc người dùng - tải lại sau khi đổi tài khoản
@@ -1336,6 +1356,7 @@ async function initCaps(){
         S.me = await S.caps.user.me();
         S.uid = await S.caps.user.id();
         S.isAdmin = !!(S.caps.user.canEdit && S.caps.user.canEdit());
+        kk5050Flag();
         if(S.me){ const ps = await S.caps.user.profiles([S.me.id||S.uid].filter(Boolean)).catch(()=>null);
           const p = ps && ps[S.me.id||S.uid]; S.name = (p&&p.name)||"Học viên"; }
       }catch(e){}
@@ -2751,8 +2772,8 @@ function viewHome(v){
   <section class="board"><div class="wrap hero">
     <div>
       <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
-      <a class="examcta" id="hNcq" href="#video" onclick="catalogFilter.type='NCQ';catalogFilter.level='';catalogFilter.grade='';catalogFilter.q='';"><b>Mới</b><em><i>12 bộ Nâng cao quốc tế</i><s> · </s><i>Lớp&nbsp;1 đến Lớp&nbsp;12</i></em><span aria-hidden="true">→</span></a>
-      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 3.2</div>
+      <a class="examcta" id="hLuyen" href="/luyen-tap/"><b>Mới</b><em><i>Phòng luyện 50/50</i><s> · </s><i>Bài&nbsp;tập có trợ&nbsp;lý gợi&nbsp;ý</i></em><span aria-hidden="true">→</span></a>
+      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 4.0</div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">${nBooks} đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
@@ -2932,6 +2953,10 @@ function bookCard(b){
 }
 
 /* ================= TRANG SÁCH ================= */
+/* 18/12/2026 (bản 4.0): Khung bài học 50/50 của một bộ sách. Dữ liệu mô hình nằm ở /luyen-tap/kk-khung.js (nạp kiểu defer);
+   nếu tệp về chậm hơn lần vẽ đầu thì kk5050Ready() điền vào sau. */
+function kk5050HTML(b){ try{ return (window.KK5050 && b) ? KK5050.htmlKhung(b) : ""; }catch(e){ return ""; } }
+window.kk5050Ready = function(){ try{ const x=document.getElementById("kk5050Box"); if(x && !x.innerHTML){ const b=CATALOG.find(y=>y.code===x.dataset.code); if(b) x.innerHTML=kk5050HTML(b); } const y=document.getElementById("kk55Admin"); if(y && !y.innerHTML) y.innerHTML=KK5050.htmlDanChung(); }catch(e){} };
 async function viewBook(v, code){
   const b = CATALOG.find(x=>x.code===code);
   if(!b){ v.innerHTML=kkNotFound("Không tìm thấy sách", "Mã sách trong địa chỉ không có trong danh mục. Có thể liên kết đã cũ hoặc bị gõ thiếu ký tự."); return; }
@@ -2962,6 +2987,7 @@ async function viewBook(v, code){
       <div style="margin-top:12px" id="bkProg"></div>
     </div>
   </div>
+  <div id="kk5050Box" data-code="${esc(code)}">${kk5050HTML(b)}</div>
   <div class="sec"><h2>Danh sách bài học</h2><span class="note">🎁 ${trialN()} bài đầu học thử miễn phí (sách đúng lớp theo năm sinh), không cần đăng nhập</span>${b.level!=="Mầm non"?`<button class="more" id="bkExam">🎓 Kiểm tra sách này →</button>`:""}</div>
   <div id="lessBox" class="lesslist"><div class="note">Đang tải gói tương tác...</div></div>`;
   const bke=$("#bkExam"); if(bke) bke.onclick=()=>{ S.examBook=code; go({name:"thi"}); };
@@ -3256,6 +3282,7 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
+  {d:"18/12/2026", t:"all", h:"Bản 4.0: Phòng luyện 50/50, bài tập tương tác từ Mầm non đến sau đại học", p:"Mở Phòng luyện 50/50 từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 78 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung bài học 50/50."},
   {d:"15/12/2026", t:"all", h:"Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình", p:"Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ."},
   {d:"14/12/2026", t:"all", h:"Góc thư giãn: điểm ván đang chơi không còn bị mất", p:"Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau."},
   {d:"18/11/2026", t:"all", h:"Phụ huynh đặt giờ chơi Góc thư giãn cho con", p:"Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học."},
@@ -5207,6 +5234,7 @@ function viewExams(v){
     <b>Cách đánh giá của KK-EDU (khoa học đo lường giáo dục):</b> đề được rút tự động từ ngân hàng câu hỏi của chính các bài đã học theo <b>ma trận chuẩn</b> - phủ đều các chương, ~65% câu nhớ-hiểu và ~35% câu vận dụng (thang Bloom). Mỗi học sinh nhận một đề trộn riêng nhưng cùng độ khó. <b>Lần làm đầu là điểm chính thức</b>, các lần sau là luyện tập. Điều kiện dự thi: hoàn thành ≥70% số bài trong phạm vi. Nộp bài mới xem được đáp án, giải thích và gợi ý ôn lại đúng bài - đúng phút.<br>
     <b>Điểm năm học</b> = 30% quá trình + 20% trung bình cuối chương + 20% giữa năm + 30% cuối năm · Đạt ≥70 · Giỏi ≥80 · Xuất sắc ≥90. Tiểu học chỉ ghi nhận Hoàn thành / Hoàn thành tốt, không xếp hạng. Mầm non quan sát, không thi.
   </div></div>
+  <div class="alertbox" id="exLuyen">Muốn luyện trước khi kiểm tra? <b>Phòng luyện 50/50</b> có bài tập sinh mới mỗi lần, hình trực quan và trợ lý gợi ý từng bước, không cần đăng nhập. <a class="btn sm pri" href="/luyen-tap/" style="text-decoration:none;margin-left:6px">Mở Phòng luyện</a></div>
   <div class="controls"><select id="exBook" aria-label="Chọn sách để xem các kỳ kiểm tra"><option value="">- Chọn sách để xem các kỳ kiểm tra -</option>
     ${books.map(b=>`<option value="${esc(b.code)}" ${code===b.code?"selected":""}>${esc(b.subject)} · ${esc(b.grade||b.level)}</option>`).join("")}
   </select></div>
@@ -6096,6 +6124,7 @@ function viewAdmin(v){
     <button data-t="cc" class="${adminTab==="cc"?"on":""}">Chứng chỉ</button>
     <button data-t="tg" class="${adminTab==="tg"?"on":""}">Góc thư giãn</button>
     <button data-t="bm" class="${adminTab==="bm"?"on":""}">Bảo mật</button>
+    <button data-t="m5" class="${adminTab==="m5"?"on":""}">Mô hình 50/50</button>
     <button data-t="hd" class="${adminTab==="hd"?"on":""}">Hướng dẫn</button>
   </div>
   <div id="adminBody"></div>`;
@@ -6113,7 +6142,16 @@ function viewAdmin(v){
   else if(adminTab==="cc") adminCerts(body);
   else if(adminTab==="tg") adminRelax(body);
   else if(adminTab==="bm") adminSecurity(body);
+  else if(adminTab==="m5") adminM5050(body);
   else adminHelp(body);
+}
+/* 18/12/2026 (bản 4.0): thẻ Mô hình 50/50 - dẫn chứng 30 nền giáo dục, chỉ hiện trong tài khoản Quản trị */
+function adminM5050(el){
+  let dem={cd:0, the:0}; try{ dem.the=Object.keys(KK5050.LK).length; }catch(e){}
+  el.innerHTML = `<div class="card"><h3 style="margin-top:0">Mô hình giáo trình 50/50</h3>
+    <p class="note" style="font-size:.92rem;max-width:62em">Mỗi bộ sách và mỗi buổi luyện có hai nửa. <b>Nửa Gốc Việt</b> bám yêu cầu cần đạt của chương trình Việt Nam, nhưng lời văn, ví dụ, bài tập, hình vẽ đều do KK-EDU tự soạn. <b>Nửa Tầm thế giới</b> luyện cùng kĩ năng đó qua ${dem.the||23} lăng kính học tập mang tên riêng của KK-EDU, tổng hợp từ cách dạy của 30 nền giáo dục. Người học chỉ thấy tên lăng kính; bảng dẫn chứng dưới đây chỉ hiện trong tài khoản Quản trị.</p>
+    <div class="linkrow"><a class="btn pri" href="/luyen-tap/#dan-chung">Mở Phòng luyện 50/50 (có bảng dẫn chứng)</a><a class="btn" href="/luyen-tap/">Xem như người học</a></div></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Dẫn chứng: 30 nền giáo dục và các lăng kính</h3><div id="kk55Admin">${window.KK5050?KK5050.htmlDanChung():""}</div></div>`;
 }
 function adminSettings(el){
   const s=S.settings;
