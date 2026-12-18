@@ -1,4 +1,4 @@
-/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - HÌNH TRỰC QUAN của Phòng luyện 50/50.
+/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - HÌNH TRỰC QUAN của Phòng luyện GIA SƯ SỐ.
    Mọi hình vẽ bằng SVG hoặc bảng, tự dựng từ số liệu của bài. © 2026 Nguyễn Duy Điển. Bảo lưu mọi quyền. */
 (function (g) {
   "use strict";

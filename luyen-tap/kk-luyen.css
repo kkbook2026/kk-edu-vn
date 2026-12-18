@@ -1,4 +1,4 @@
-/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - Phòng luyện 50/50. © 2026 Nguyễn Duy Điển. */
+/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - Phòng luyện GIA SƯ SỐ. © 2026 Nguyễn Duy Điển. */
 :root{--bg:#f5f7fb;--bg2:#eaeff6;--card:#fff;--ink:#14213d;--mute:#4f5d73;--line:#d8e0ea;--navy:#0f2a4a;--gold:#d4af37;--gold2:#8a6d12;--chip:#e9eff8;
   --goc:#0f2a4a;--goc-chu:#fff;--the:#f3dc8f;--the-chu:#3a2c00;--tot:#0b6b3a;--tot-nen:#e4f5ec;--sai:#a32318;--sai-nen:#fdeceb;--goi-nen:#fff7dc;--net:#33486a;--to:#2f6fb5;--to2:#e9c75a;--goc-nhat:#c5d4ea;--the-nhat:#f3dc8f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1626;--bg2:#101f33;--card:#132540;--ink:#eef2f8;--mute:#a9b7ca;--line:#2a4262;--navy:#eef2f8;--gold:#e6c75f;--gold2:#e6c75f;--chip:#1a2f4b;

@@ -1,5 +1,5 @@
-/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026)
-   MÔ HÌNH GIÁO TRÌNH 50/50: nửa "Gốc Việt" + nửa "Tầm thế giới".
+/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026), đổi tên hiển thị ở bản 4.1 (18/12/2026)
+   MÔ HÌNH HỌC LIỆU GIA SƯ SỐ: nửa "Chương trình Việt Nam" + nửa "Phương pháp quốc tế".
    Tác giả mô hình, tên gọi, lời văn và cách sắp xếp: Nguyễn Duy Điển. © 2026 Nguyễn Duy Điển. Bảo lưu mọi quyền.
    Tệp này chỉ chứa dữ liệu khung và vài hàm dựng chữ; dùng chung cho Trang chủ (trang sách, trang Quản trị) và Phòng luyện. */
 (function (g) {
@@ -67,7 +67,7 @@
     { ma: "NZ", ten: "New Zealand", lay: "Chu trình tìm hiểu thống kê; năng lực then chốt; chương trình mầm non dệt từ nhiều sợi.", nguon: "Bộ Giáo dục New Zealand, The New Zealand Curriculum (2007); Te Whāriki (2017); Wild và Pfannkuch (1999)." }
   ];
 
-  /* 3. KHUNG THEO NHÓM MÔN: "goc" = nửa Gốc Việt, "the" = các lăng kính của nửa Tầm thế giới */
+  /* 3. KHUNG THEO NHÓM MÔN: "goc" = nửa Chương trình Việt Nam, "the" = các lăng kính của nửa Phương pháp quốc tế */
   var GOC_PT = "Mục tiêu từng bài bám yêu cầu cần đạt của Chương trình giáo dục phổ thông 2018; tên bài và thứ tự chủ đề đi theo chương trình.";
   var GOC_TU = "Lời giảng, ví dụ, hình vẽ và bài tập do KK-EDU tự soạn, không chép sách giáo khoa.";
   var NHOM = {
@@ -124,9 +124,9 @@
   /* Khối hiện trên trang của từng bộ sách */
   function htmlKhung(b) {
     var k = khung(b);
-    return '<div class="kk55"><div class="kk55h"><b>Khung bài học 50/50</b><span>' + esc(k.tenNhom) + '</span></div>' +
-      '<div class="kk55g"><div class="kk55c"><h4>Nửa Gốc Việt</h4><ul>' + k.goc.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div>' +
-      '<div class="kk55c"><h4>Nửa Tầm thế giới</h4><ul>' + k.the.map(function (x) { return "<li><b>" + esc(x.ten) + ":</b> " + esc(x.y) + "</li>"; }).join("") + '</ul></div></div>' +
+    return '<div class="kk55"><div class="kk55h"><b>Khung học liệu GIA SƯ SỐ</b><span>' + esc(k.tenNhom) + '</span></div>' +
+      '<div class="kk55g"><div class="kk55c"><h4>Nửa Chương trình Việt Nam</h4><ul>' + k.goc.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></div>' +
+      '<div class="kk55c"><h4>Nửa Phương pháp quốc tế</h4><ul>' + k.the.map(function (x) { return "<li><b>" + esc(x.ten) + ":</b> " + esc(x.y) + "</li>"; }).join("") + '</ul></div></div>' +
       (k.luyen && k.cd.length ? '<p class="kk55t"><b>Chủ đề luyện tập (' + k.cd.length + '):</b> ' + esc(k.cd.slice(0, 8).join("; ")) + (k.cd.length > 8 ? " và " + (k.cd.length - 8) + " chủ đề khác" : "") + '.</p>' : "") +
       (k.luyen ? '<a class="btn pri kk55b" href="' + esc(k.luyen) + '">Luyện tập tương tác cho bộ sách này</a>' : '<div class="note">Bài tập tương tác của nhóm môn này đang được soạn; hiện đã có cho các môn có tính toán.</div>') + '</div>';
   }
@@ -139,11 +139,11 @@
       '<div class="tablewrap" tabindex="0" role="region" aria-label="Bảng 30 nền giáo dục, cuộn ngang được"><table class="tbl"><thead><tr><th>#</th><th>Nền giáo dục</th><th>Ý tưởng tham khảo</th><th>KK-EDU chuyển thành</th><th>Dẫn chứng</th></tr></thead><tbody>' +
       NEN.map(function (n, i) { return "<tr><td>" + (i + 1) + "</td><td>" + esc(n.ten) + "</td><td>" + esc(n.lay) + "</td><td>" + esc((dung[n.ma] || ["Khung chung của mô hình"]).join("; ")) + "</td><td>" + esc(n.nguon) + "</td></tr>"; }).join("") +
       '</tbody></table></div>' +
-      '<p><b>Căn cứ của nửa Gốc Việt.</b> Chương trình giáo dục phổ thông ban hành kèm Thông tư 32/2018/TT-BGDĐT và các văn bản sửa đổi; Chương trình giáo dục mầm non; Khung trình độ quốc gia Việt Nam (Quyết định 1982/QĐ-TTg). Văn bản quy phạm pháp luật không thuộc đối tượng bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ); sách giáo khoa thì có, nên KK-EDU không chép sách giáo khoa.</p>' +
-      '<p><b>Về tác quyền.</b> Quyền tác giả bảo hộ hình thức thể hiện (lời văn, hình vẽ, mã nguồn, video), không bảo hộ ý tưởng hay phương pháp dạy. Với sản phẩm có dùng trí tuệ nhân tạo, Điều 5a Nghị định 17/2023/NĐ-CP (bổ sung bởi Nghị định 134/2026/NĐ-CP, hiệu lực 9/4/2026) nêu ba điều kiện để quyền tác giả phát sinh: con người có đóng góp đáng kể và mang tính quyết định (đưa dữ liệu đầu vào, đặt yêu cầu, đánh giá, chỉnh sửa, quyết định sản phẩm cuối); con người chịu trách nhiệm về nội dung và tính hợp pháp; việc dùng AI không xâm phạm quyền đối với dữ liệu đầu vào. Sản phẩm do AI tạo hoàn toàn thì không phát sinh quyền. Vì vậy mỗi đợt nội dung cần được tác giả rà soát, chỉnh sửa, phê duyệt, và phải lưu lại yêu cầu, bản thảo, các lần sửa (xem Hồ sơ quá trình sáng tạo của bản 4.0).</p></div>';
+      '<p><b>Căn cứ của nửa Chương trình Việt Nam.</b> Chương trình giáo dục phổ thông ban hành kèm Thông tư 32/2018/TT-BGDĐT và các văn bản sửa đổi; Chương trình giáo dục mầm non; Khung trình độ quốc gia Việt Nam (Quyết định 1982/QĐ-TTg). Văn bản quy phạm pháp luật không thuộc đối tượng bảo hộ quyền tác giả (Điều 15 Luật Sở hữu trí tuệ); sách giáo khoa thì có, nên KK-EDU không chép sách giáo khoa.</p>' +
+      '<p><b>Về tác quyền.</b> Quyền tác giả bảo hộ hình thức thể hiện (lời văn, hình vẽ, mã nguồn, video), không bảo hộ ý tưởng hay phương pháp dạy. Với sản phẩm có dùng trí tuệ nhân tạo, Điều 5a Nghị định 17/2023/NĐ-CP (bổ sung bởi Nghị định 134/2026/NĐ-CP, hiệu lực 9/4/2026) nêu ba điều kiện để quyền tác giả phát sinh: con người có đóng góp đáng kể và mang tính quyết định (đưa dữ liệu đầu vào, đặt yêu cầu, đánh giá, chỉnh sửa, quyết định sản phẩm cuối); con người chịu trách nhiệm về nội dung và tính hợp pháp; việc dùng AI không xâm phạm quyền đối với dữ liệu đầu vào. Sản phẩm do AI tạo hoàn toàn thì không phát sinh quyền. Vì vậy mỗi đợt nội dung cần được tác giả rà soát, chỉnh sửa, phê duyệt, và phải lưu lại yêu cầu, bản thảo, các lần sửa (xem Hồ sơ quá trình sáng tạo của bản 4.0 và Quy tắc bản quyền học liệu GIA SƯ SỐ của bản 4.1: mỗi lô có bản nháp, biên bản duyệt và các lần sửa lưu trong kho).</p></div>';
   }
 
-  g.KK5050 = { BAN: "4.0", NGAY: "18/12/2026", LK: LK, NEN: NEN, NHOM: NHOM, CAP: CAP, TEN_CAP: TEN_CAP, CO_BAI: CO_BAI,
+  g.KK5050 = { BAN: "4.1", NGAY: "18/12/2026", LK: LK, NEN: NEN, NHOM: NHOM, CAP: CAP, TEN_CAP: TEN_CAP, CO_BAI: CO_BAI,
     nhomMon: nhomMon, lopCua: lopCua, khung: khung, htmlKhung: htmlKhung, htmlDanChung: htmlDanChung, esc: esc };
   try { if (typeof g.kk5050Ready === "function") g.kk5050Ready(); } catch (e) {}
 })(typeof window !== "undefined" ? window : globalThis);

@@ -11,6 +11,8 @@
 <meta name="description" content="KK-EDU GIA SƯ SỐ - gia sư số học bằng video tương tác từ Nhà trẻ đến Tiến sĩ: 248 đầu sách bám sát Chương trình GDPT 2018 và chuẩn quốc tế, 7.208 bài học, kiểm tra thành thạo, trợ giảng AI. Học thử 10 bài đầu và thi thử miễn phí.">
 <meta name="author" content="Nguyễn Duy Điển">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="copyright" content="© 2026 Nguyễn Duy Điển - KK-EDU GIA SƯ SỐ. Bảo lưu mọi quyền.">
+<meta name="tdm-reservation" content="1">
 <link rel="canonical" href="https://www.kk-edu.com/">
 <meta name="theme-color" content="#0d2f2a">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -952,6 +954,48 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 .kk55dc .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .kk55dc .tbl{border-collapse:collapse;font-size:.88rem;min-width:720px}
 .kk55dc .tbl th,.kk55dc .tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+/* 18/12/2026 (bản 4.1): khối Học liệu GIA SƯ SỐ trong bài giảng, mục Nguồn gốc học liệu, màn duyệt lô ở trang Quản trị */
+.gss{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;margin-top:18px}
+.gssh{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.gssh h3{margin:0;font-size:1.08rem}
+.gssh span{font-size:.86rem;color:var(--fg2)}
+.gssg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2px 28px}
+.gss h4{margin:14px 0 4px;font-size:.95rem}
+.gss ol{margin:0;padding-left:22px;font-size:.93rem;line-height:1.62}
+.gss ol li{margin:3px 0}
+.gss p{margin:4px 0;font-size:.93rem;line-height:1.62;max-width:64em}
+.gssq{border-top:1px solid var(--line);margin-top:14px}
+.gssq details{font-size:.92rem;line-height:1.6}
+.gssq summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--navy2);list-style:none}
+.gssq summary::-webkit-details-marker{display:none}
+.gssq summary::before{content:"";flex:none;width:0;height:0;border-left:6px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .15s}
+.gssq details[open]>summary::before{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.gssq summary::before{transition:none}}
+.gssq details p{margin:0 0 6px}
+.gss .gssng{font-size:.82rem;color:var(--fg2);margin-top:14px;border-top:1px solid var(--line);padding-top:10px;max-width:none}
+.gssad .gssbk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:10px}
+.gssad .gssbk button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:9px 12px;text-align:left;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.gssad .gssbk button.on{border-color:var(--navy);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
+.gssad .gssbk button b{font-size:.9rem}
+.gssad .gssbk button span{font-size:.8rem;color:var(--fg2)}
+.gssad .gssbk button span.ok{color:var(--ok,#157347);font-weight:600}
+.gssls{border:1px solid var(--line);border-radius:var(--r-m);margin-top:10px;background:var(--card)}
+.gssls>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 14px;font-weight:600}
+.gssls>summary small{font-weight:400;color:var(--fg2)}
+.gssls[open]>summary{border-bottom:1px solid var(--line)}
+.gssls .gssin{padding:4px 14px 14px}
+.gssls .gss{border:0;padding:0;margin-top:4px}
+.gssls.bo>summary{text-decoration:line-through;color:var(--fg2)}
+.gssed .fld{margin-top:8px}
+.gssed textarea{min-height:64px}
+.gssbar{position:sticky;bottom:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px;margin-top:14px;box-shadow:0 -6px 18px rgba(10,20,40,.08)}
+.gssbar label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;cursor:pointer}
+.gssbar input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px}
+@media (max-width:700px){.gssbar{position:static;box-shadow:none}}
+.gssng2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.gssng2>div{border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
+.gssng2 h4{margin:0 0 6px;font-size:.98rem}
+.gssng2 p{margin:0 0 6px;font-size:.92rem;line-height:1.6}
 </style>
 </head>
 <body>
@@ -996,8 +1040,8 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
   <section class="board"><div class="wrap hero">
     <div>
       <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
-      <a class="examcta" id="hLuyen" href="/luyen-tap/"><b>Mới</b><em><i>Phòng luyện 50/50</i><s> · </s><i>Bài&nbsp;tập có trợ&nbsp;lý gợi&nbsp;ý</i></em><span aria-hidden="true">→</span></a>
-      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 4.0</div>
+      <a class="examcta" id="hLuyen" href="/luyen-tap/"><b>Mới</b><em><i>Phòng luyện GIA&nbsp;SƯ&nbsp;SỐ</i><s> · </s><i>Bài&nbsp;tập có gợi&nbsp;ý</i></em><span aria-hidden="true">→</span></a>
+      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 4.1</div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">248 đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
@@ -1154,7 +1198,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 
   <section class="home-sec">
     <div class="sec"><h2>Có gì mới</h2></div>
-    <div class="newlist"><div class="newrow"><div class="nd"><b>18/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 4.0: Phòng luyện 50/50, bài tập tương tác từ Mầm non đến sau đại học</h4><p>Mở Phòng luyện 50/50 từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 80 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung bài học 50/50.</p></div></div><div class="newrow"><div class="nd"><b>15/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình</h4><p>Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ.</p></div></div><div class="newrow"><div class="nd"><b>14/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: điểm ván đang chơi không còn bị mất</h4><p>Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau.</p></div></div><div class="newrow"><div class="nd"><b>18/11/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Phụ huynh đặt giờ chơi Góc thư giãn cho con</h4><p>Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học.</p></div></div></div>
+    <div class="newlist"><div class="newrow"><div class="nd"><b>18/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô</h4><p>Mỗi bài giảng được soạn thêm một khối Học liệu GIA SƯ SỐ: ba ý cốt lõi, một hoạt động và hai bài tập, một bài theo Chương trình Việt Nam, một bài theo Phương pháp quốc tế. Khối này hiện dần theo từng lô sau khi tác giả đọc, sửa và duyệt; lô đầu gồm 12 bộ sách Mầm non. Phòng luyện có tên mới là Phòng luyện GIA SƯ SỐ. Trang Giới thiệu có thêm mục Nguồn gốc học liệu, ghi rõ căn cứ và cách biên soạn.</p></div></div><div class="newrow"><div class="nd"><b>18/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 4.0: Phòng luyện GIA SƯ SỐ, bài tập tương tác từ Mầm non đến sau đại học</h4><p>Mở Phòng luyện GIA SƯ SỐ từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 80 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung học liệu GIA SƯ SỐ.</p></div></div><div class="newrow"><div class="nd"><b>15/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình</h4><p>Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ.</p></div></div><div class="newrow"><div class="nd"><b>14/12/2026</b></div><div><h4 aria-level="3"><span class="ntag all">Toàn hệ thống</span>Góc thư giãn: điểm ván đang chơi không còn bị mất</h4><p>Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau.</p></div></div></div>
     <p style="margin:12px 0 0"><a href="#about_moi" id="hNewsAll" style="color:var(--navy2);font-weight:600">Xem toàn bộ nhật ký cập nhật →</a></p>
   </section>
 
@@ -1189,7 +1233,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 <div id="toastHost"></div>
 <div id="consentHost"></div>
 
-<script defer src="/luyen-tap/kk-khung.js?v=20261218b"></script>
+<script defer src="/luyen-tap/kk-khung.js?v=20261218c"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 "use strict";
@@ -2772,8 +2816,8 @@ function viewHome(v){
   <section class="board"><div class="wrap hero">
     <div>
       <a class="examcta" id="hExam" href="/thi-thu/"><b>Mới</b><em><i>Thi thử miễn phí</i><s> · </s><i>Chấm&nbsp;ngay · Rõ&nbsp;điểm&nbsp;mạnh,&nbsp;yếu</i></em><span aria-hidden="true">→</span></a>
-      <a class="examcta" id="hLuyen" href="/luyen-tap/"><b>Mới</b><em><i>Phòng luyện 50/50</i><s> · </s><i>Bài&nbsp;tập có trợ&nbsp;lý gợi&nbsp;ý</i></em><span aria-hidden="true">→</span></a>
-      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 4.0</div>
+      <a class="examcta" id="hLuyen" href="/luyen-tap/"><b>Mới</b><em><i>Phòng luyện GIA&nbsp;SƯ&nbsp;SỐ</i><s> · </s><i>Bài&nbsp;tập có gợi&nbsp;ý</i></em><span aria-hidden="true">→</span></a>
+      <div class="kicker">KK-EDU GIA SƯ SỐ · mô hình giáo dục số thử nghiệm · phiên bản 4.1</div>
       <h1 class="hero-title">Hệ sinh thái<br><span class="gold">giáo dục số</span> <br class="hbr"><span class="gold glow">trọn đời</span></h1>
       <p class="hero-sub">Gia sư số: học bằng Video tương tác và giáo trình số</p>
       <p class="lead">${nBooks} đầu sách bám sát Chương trình GDPT 2018 và các chương trình đào tạo hiện hành. Video dừng đúng giây để hỏi, sơ đồ chuẩn hiện đúng lúc, kiểm tra thành thạo cuối bài và trợ giảng AI theo từng bài.</p>
@@ -2956,7 +3000,32 @@ function bookCard(b){
 /* 18/12/2026 (bản 4.0): Khung bài học 50/50 của một bộ sách. Dữ liệu mô hình nằm ở /luyen-tap/kk-khung.js (nạp kiểu defer);
    nếu tệp về chậm hơn lần vẽ đầu thì kk5050Ready() điền vào sau. */
 function kk5050HTML(b){ try{ return (window.KK5050 && b) ? KK5050.htmlKhung(b) : ""; }catch(e){ return ""; } }
-window.kk5050Ready = function(){ try{ const x=document.getElementById("kk5050Box"); if(x && !x.innerHTML){ const b=CATALOG.find(y=>y.code===x.dataset.code); if(b) x.innerHTML=kk5050HTML(b); } const y=document.getElementById("kk55Admin"); if(y && !y.innerHTML) y.innerHTML=KK5050.htmlDanChung(); }catch(e){} };
+window.kk5050Ready = function(){ try{ const x=document.getElementById("kk5050Box"); if(x && !x.innerHTML){ const b=CATALOG.find(y=>y.code===x.dataset.code); if(b) x.innerHTML=kk5050HTML(b); } const y=document.getElementById("kk55Admin"); if(y && !y.innerHTML) y.innerHTML=KK5050.htmlDanChung(); const z=document.getElementById("gssBox"); if(z && typeof P!=="undefined" && P && P.L) z.innerHTML=gssHTML(P.L,P.b); }catch(e){} };
+/* 18/12/2026 (bản 4.1): khối Học liệu GIA SƯ SỐ của một bài (L.gss) = ba ý cốt lõi + một hoạt động + hai bài tập
+   (Chương trình Việt Nam, Phương pháp quốc tế). Khối chỉ có trong gói bài học sau khi tác giả duyệt và phát hành bộ sách đó;
+   bài chưa duyệt thì không hiện gì. Mọi chữ đều qua esc(). */
+function gssTenLK(m){ try{ return (window.KK5050&&KK5050.LK[m]&&KK5050.LK[m].ten)||""; }catch(e){ return ""; } }
+function gssNguon(b){
+  const lv=b&&b.level;
+  if(lv==="Mầm non") return "Chương trình giáo dục mầm non do Bộ Giáo dục và Đào tạo ban hành";
+  if(lv==="Tiểu học"||lv==="Trung học cơ sở"||lv==="Trung học phổ thông") return "Chương trình giáo dục phổ thông 2018 (Thông tư 32/2018/TT-BGDĐT và các văn bản sửa đổi)";
+  return "chuẩn chương trình đào tạo và Khung trình độ quốc gia Việt Nam";
+}
+function gssHTML(L, b, o){
+  const g=L&&L.gss; o=o||{};
+  if(!g||!Array.isArray(g.cot_loi)||!g.hd||!Array.isArray(g.bt)) return "";
+  const mn=!!(b&&b.level==="Mầm non"), lk=gssTenLK(g.hd.lk);
+  const bt=(t,i)=>{ const k=i?gssTenLK(t.lk):""; return `<div class="gssq"><h4>${i?"Phương pháp quốc tế"+(k?": "+esc(k):""):"Chương trình Việt Nam"}</h4><p>${esc(t.de)}</p><details><summary>${mn?"Cách hỗ trợ con":"Gợi ý"}</summary><p>${esc(t.goi)}</p></details><details><summary>${mn?"Con làm được khi":"Đáp án"}</summary><p>${esc(t.dap)}</p></details></div>`; };
+  return `<section class="gss" aria-label="Học liệu GIA SƯ SỐ">
+    <div class="gssh"><h3>Học liệu GIA SƯ SỐ</h3><span>${mn?"Dành cho người lớn làm cùng con · ":""}Chương trình Việt Nam và Phương pháp quốc tế</span></div>
+    <div class="gssg">
+      <div><h4>Ba ý cốt lõi</h4><ol>${g.cot_loi.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+      <div><h4>${mn?"Cùng con làm":"Hoạt động"}${lk?": "+esc(lk):""}</h4><p>${esc(g.hd.viec)}</p><p><b>Sản phẩm:</b> ${esc(g.hd.sp)}</p></div>
+    </div>
+    <div class="gssg">${g.bt.slice(0,2).map(bt).join("")}</div>
+    ${o.noNguon?"":`<p class="gssng">Nguồn gốc: yêu cầu cần đạt theo ${esc(gssNguon(b))}. Lời văn, hoạt động và bài tập do KK-EDU GIA SƯ SỐ tự biên soạn, tác giả Nguyễn Duy Điển duyệt. <a href="#about_gt">Xem mục Nguồn gốc học liệu</a>.</p>`}
+  </section>`;
+}
 async function viewBook(v, code){
   const b = CATALOG.find(x=>x.code===code);
   if(!b){ v.innerHTML=kkNotFound("Không tìm thấy sách", "Mã sách trong địa chỉ không có trong danh mục. Có thể liên kết đã cũ hoặc bị gõ thiếu ký tự."); return; }
@@ -3282,7 +3351,8 @@ const KK_LANG={
     cta:[["Học Tiếng Trung","/tieng-trung/"],["Tài liệu xem / in","/tieng-trung/#tai-lieu"],["Chứng chỉ HSK 3","/tieng-trung/#chung-chi"]]}
 };
 const KK_NEWS=[
-  {d:"18/12/2026", t:"all", h:"Bản 4.0: Phòng luyện 50/50, bài tập tương tác từ Mầm non đến sau đại học", p:"Mở Phòng luyện 50/50 từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 80 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung bài học 50/50."},
+  {d:"18/12/2026", t:"all", h:"Bản 4.1: Học liệu GIA SƯ SỐ đưa vào từng bài giảng theo lô", p:"Mỗi bài giảng được soạn thêm một khối Học liệu GIA SƯ SỐ: ba ý cốt lõi, một hoạt động và hai bài tập, một bài theo Chương trình Việt Nam, một bài theo Phương pháp quốc tế. Khối này hiện dần theo từng lô sau khi tác giả đọc, sửa và duyệt; lô đầu gồm 12 bộ sách Mầm non. Phòng luyện có tên mới là Phòng luyện GIA SƯ SỐ. Trang Giới thiệu có thêm mục Nguồn gốc học liệu, ghi rõ căn cứ và cách biên soạn."},
+  {d:"18/12/2026", t:"all", h:"Bản 4.0: Phòng luyện GIA SƯ SỐ, bài tập tương tác từ Mầm non đến sau đại học", p:"Mở Phòng luyện GIA SƯ SỐ từ Trang chủ hoặc trang Kiểm tra, làm bài không cần đăng ký: 80 chủ đề Toán, Khoa học tự nhiên, Vật lí, Hóa học, Xác suất - Thống kê, Tài chính, Tin học. Mỗi buổi 10 câu: một nửa bám yêu cầu của chương trình Việt Nam, một nửa luyện cùng kĩ năng đó theo cách học của 30 nền giáo dục. Đề sinh mới mỗi lần, có hình trực quan, trợ lý gợi ý từng nhịp và chỉ ra lỗi sai thường gặp. Trang của mỗi bộ sách có thêm Khung học liệu GIA SƯ SỐ."},
   {d:"15/12/2026", t:"all", h:"Bản 3.2: mở trang nhanh hơn, nút Quay lại và bàn phím dùng được ở mọi màn hình", p:"Trang chủ hiện nội dung ngay khi mở và không còn giật bố cục; phông chữ nằm sẵn trên KK-EDU nên chữ hiện sớm hơn. Bấm nút Quay lại của trình duyệt hoặc điện thoại là về màn hình trước, không còn bị rời khỏi trang. Thẻ sách, bài học, hộp thoại và trình đơn dùng được bằng bàn phím; chữ xanh và chữ vàng đậm hơn cho dễ đọc; mỗi màn hình có tên riêng trên thẻ trình duyệt. Trên điện thoại màn hình hẹp, tiêu đề Trang chủ không còn bị cắt và nút Trợ lý không che nút của thanh đồng ý dữ liệu. Ở chế độ tối, nút và bảng của phân hệ IELTS, Tiếng Trung đã đọc rõ; bản đồ 12 tuần của IELTS không còn đè chữ."},
   {d:"14/12/2026", t:"all", h:"Góc thư giãn: điểm ván đang chơi không còn bị mất", p:"Điểm của ván đang chơi được ghi vào Thành tích sau mỗi lượt, nên hết lượt hoặc Tạm rời giữa ván vẫn giữ điểm. Sửa 32 lỗi của ba trò chơi: cá chép tự nhảy khi mở hộp Thoát, thanh công cụ tràn màn hình trên điện thoại, hai thẻ cùng mở ghi đè thành tích của nhau."},
   {d:"18/11/2026", t:"all", h:"Phụ huynh đặt giờ chơi Góc thư giãn cho con", p:"Phụ huynh đã liên kết Gia đình đặt riêng cho con giờ đi ngủ, giờ tự học ở nhà, số lượt, số phút mỗi lượt, có thưởng khi học hay không, hoặc tạm khóa (chỉ chặt hơn quy định chung). Báo cáo tuần có thêm dòng Góc thư giãn: số lượt, thời gian chơi, lượt được mở sớm nhờ học."},
@@ -3343,6 +3413,14 @@ function viewAbout(v){
     <p><b>Học tuần tự:</b> hoàn thành bài trước thì bài sau và Sách PDF mới mở - kiến thức nối mạch, không hổng (Mầm non được miễn). IELTS và Tiếng Trung cũng mở thẳng bài tiếp theo của lộ trình.</p>
     <h3>Phương pháp sư phạm</h3>
     <p>Mã hóa kép (một khái niệm = một sơ đồ xuất hiện cả trong sách lẫn video) - thực hành truy xuất (video dừng để trả lời, không xem thụ động) - phản hồi có hướng dẫn (2 mức gợi ý rồi mới giải thích) - bộc lộ quan niệm sai (thăm dò trước khi học) - siêu nhận thức (câu suy ngẫm cuối bài) - học theo mức thành thạo (mastery learning: đạt mới đi tiếp) - lặp lại ngắt quãng (flashcard từ vựng IELTS, ôn chữ Hán).</p>
+    <h3 id="nguon-goc">Nguồn gốc học liệu</h3>
+    <p>Học liệu của KK-EDU GIA SƯ SỐ có hai phần, ghi rõ nguồn để phụ huynh, giáo viên và người học đối chiếu.</p>
+    <div class="gssng2">
+      <div><h4>Chương trình Việt Nam</h4><p><b>Căn cứ:</b> yêu cầu cần đạt của Chương trình giáo dục mầm non và Chương trình giáo dục phổ thông 2018 (Thông tư 32/2018/TT-BGDĐT và các văn bản sửa đổi) do Bộ Giáo dục và Đào tạo ban hành. Bậc đại học trở lên theo chuẩn chương trình đào tạo và Khung trình độ quốc gia Việt Nam.</p><p><b>KK-EDU làm gì:</b> lấy yêu cầu cần đạt làm đích, rồi tự viết lời giảng, ví dụ, câu hỏi, bài tập và hình vẽ. Không chép sách giáo khoa, sách bài tập hay đề thi của bất kì đơn vị nào.</p></div>
+      <div><h4>Phương pháp quốc tế</h4><p><b>Căn cứ:</b> cách dạy và học của 30 nền giáo dục, tìm hiểu qua tài liệu công khai của các cơ quan giáo dục và hai kì khảo sát PISA 2022, TIMSS 2023.</p><p><b>KK-EDU làm gì:</b> chỉ tham khảo ý tưởng và phương pháp, rồi đúc thành 23 cách học mang tên riêng của KK-EDU. Không dùng lời văn, bài tập, hình ảnh hay tên thương mại của chương trình nào.</p></div>
+      <div><h4>Cách biên soạn</h4><p>Tác giả Nguyễn Duy Điển đặt yêu cầu và quy tắc soạn. Bản nháp được soạn có hỗ trợ của công cụ trí tuệ nhân tạo, qua máy kiểm tra về cấu trúc và về việc không chép lại nguồn khác. Tác giả đọc, sửa, quyết định nội dung cuối cùng và duyệt từng bộ sách trước khi đưa lên. Hồ sơ của quá trình này được lưu lại.</p></div>
+    </div>
+    <p class="note">Khối <b>Học liệu GIA SƯ SỐ</b> trong mỗi bài giảng được đưa lên dần theo từng lô đã duyệt. Học liệu mang tính bổ trợ, không thay thế sách giáo khoa được phê duyệt. Nếu bạn cho rằng một nội dung trên KK-EDU trùng với tác phẩm của mình, hãy báo qua kênh liên hệ ở cuối trang: KK-EDU sẽ kiểm tra và gỡ nội dung có vấn đề.</p>
     <h3>Quy tắc chấm điểm bài học</h3>
     <p>Mỗi câu tối đa 2 lần làm (hệ số 1 và 0,8); xem gợi ý nhẹ trừ 10%, gợi ý rõ trừ tổng 25%; xem lại video không bị trừ. Tỉ trọng: Trong video 40% - Thành thạo 40% - Tự luận 20%. Ngưỡng Đạt 70%, Nâng cao 90%. Mầm non không chấm điểm (quan sát 3 mức); Tiểu học có điểm nhưng không xếp hạng. IELTS quy đổi band theo bảng chuẩn; Tiếng Trung chấm theo thang 100 mỗi bài và thang HSK cho bài thi thử.</p>
   </div>`;
@@ -3878,7 +3956,8 @@ async function viewPlayer(v, code, i){
       <div class="rowline" style="margin-top:8px"><button class="btn ghost sm" id="rpBtn">📊 Báo cáo học tập của em</button></div>
       ${i<pack.lessons.length-1?`<button class="btn ghost" id="nextLess">Bài tiếp theo →</button>`:""}
     </div>
-  </div>`;
+  </div>
+  <div id="gssBox">${gssHTML(L,b)}</div>`;
 
   $("#backBk").onclick=()=>go({name:"book", code});
   const nx=$("#nextLess"); if(nx) nx.onclick=()=>go({name:"hoc", code, i:i+1});
@@ -5234,7 +5313,7 @@ function viewExams(v){
     <b>Cách đánh giá của KK-EDU (khoa học đo lường giáo dục):</b> đề được rút tự động từ ngân hàng câu hỏi của chính các bài đã học theo <b>ma trận chuẩn</b> - phủ đều các chương, ~65% câu nhớ-hiểu và ~35% câu vận dụng (thang Bloom). Mỗi học sinh nhận một đề trộn riêng nhưng cùng độ khó. <b>Lần làm đầu là điểm chính thức</b>, các lần sau là luyện tập. Điều kiện dự thi: hoàn thành ≥70% số bài trong phạm vi. Nộp bài mới xem được đáp án, giải thích và gợi ý ôn lại đúng bài - đúng phút.<br>
     <b>Điểm năm học</b> = 30% quá trình + 20% trung bình cuối chương + 20% giữa năm + 30% cuối năm · Đạt ≥70 · Giỏi ≥80 · Xuất sắc ≥90. Tiểu học chỉ ghi nhận Hoàn thành / Hoàn thành tốt, không xếp hạng. Mầm non quan sát, không thi.
   </div></div>
-  <div class="alertbox" id="exLuyen">Muốn luyện trước khi kiểm tra? <b>Phòng luyện 50/50</b> có bài tập sinh mới mỗi lần, hình trực quan và trợ lý gợi ý từng bước, không cần đăng nhập. <a class="btn sm pri" href="/luyen-tap/" style="text-decoration:none;margin-left:6px">Mở Phòng luyện</a></div>
+  <div class="alertbox" id="exLuyen">Muốn luyện trước khi kiểm tra? <b>Phòng luyện GIA SƯ SỐ</b> có bài tập sinh mới mỗi lần, hình trực quan và trợ lý gợi ý từng bước, không cần đăng nhập. <a class="btn sm pri" href="/luyen-tap/" style="text-decoration:none;margin-left:6px">Mở Phòng luyện</a></div>
   <div class="controls"><select id="exBook" aria-label="Chọn sách để xem các kỳ kiểm tra"><option value="">- Chọn sách để xem các kỳ kiểm tra -</option>
     ${books.map(b=>`<option value="${esc(b.code)}" ${code===b.code?"selected":""}>${esc(b.subject)} · ${esc(b.grade||b.level)}</option>`).join("")}
   </select></div>
@@ -6124,7 +6203,7 @@ function viewAdmin(v){
     <button data-t="cc" class="${adminTab==="cc"?"on":""}">Chứng chỉ</button>
     <button data-t="tg" class="${adminTab==="tg"?"on":""}">Góc thư giãn</button>
     <button data-t="bm" class="${adminTab==="bm"?"on":""}">Bảo mật</button>
-    <button data-t="m5" class="${adminTab==="m5"?"on":""}">Mô hình 50/50</button>
+    <button data-t="m5" class="${adminTab==="m5"?"on":""}">Học liệu GIA SƯ SỐ</button>
     <button data-t="hd" class="${adminTab==="hd"?"on":""}">Hướng dẫn</button>
   </div>
   <div id="adminBody"></div>`;
@@ -6145,13 +6224,157 @@ function viewAdmin(v){
   else if(adminTab==="m5") adminM5050(body);
   else adminHelp(body);
 }
-/* 18/12/2026 (bản 4.0): thẻ Mô hình 50/50 - dẫn chứng 30 nền giáo dục, chỉ hiện trong tài khoản Quản trị */
+/* 18/12/2026 (bản 4.1): thẻ Học liệu GIA SƯ SỐ - tác giả xem, sửa, duyệt và phát hành từng bộ sách theo lô; bên dưới là bảng dẫn chứng 30 nền giáo dục.
+   Bản nháp nằm trong kho riêng, chỉ tài khoản Quản trị đọc được qua máy chủ (/api/admin/gss). Người học chỉ thấy khối học liệu sau khi tác giả bấm
+   "Duyệt và phát hành": máy chủ ghi biên bản duyệt vào kho (hồ sơ quá trình sáng tạo), rồi trình duyệt của tác giả đưa gói bài học mới lên Firestore. */
+const GSSA={lo:null, code:null, d:null, sua:new Set(), bo:new Set(), meta:{}, busy:false};
+const gssLuc=s=>{ try{ const d=new Date(s); return isNaN(d)?"":d.toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"}); }catch(e){ return ""; } };
+const gssNgay=s=>/^\d{4}-\d{2}-\d{2}/.test(s||"")?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4):"";
 function adminM5050(el){
-  let dem={cd:0, the:0}; try{ dem.the=Object.keys(KK5050.LK).length; }catch(e){}
-  el.innerHTML = `<div class="card"><h3 style="margin-top:0">Mô hình giáo trình 50/50</h3>
-    <p class="note" style="font-size:.92rem;max-width:62em">Mỗi bộ sách và mỗi buổi luyện có hai nửa. <b>Nửa Gốc Việt</b> bám yêu cầu cần đạt của chương trình Việt Nam, nhưng lời văn, ví dụ, bài tập, hình vẽ đều do KK-EDU tự soạn. <b>Nửa Tầm thế giới</b> luyện cùng kĩ năng đó qua ${dem.the||23} lăng kính học tập mang tên riêng của KK-EDU, tổng hợp từ cách dạy của 30 nền giáo dục. Người học chỉ thấy tên lăng kính; bảng dẫn chứng dưới đây chỉ hiện trong tài khoản Quản trị.</p>
-    <div class="linkrow"><a class="btn pri" href="/luyen-tap/#dan-chung">Mở Phòng luyện 50/50 (có bảng dẫn chứng)</a><a class="btn" href="/luyen-tap/">Xem như người học</a></div></div>
-    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Dẫn chứng: 30 nền giáo dục và các lăng kính</h3><div id="kk55Admin">${window.KK5050?KK5050.htmlDanChung():""}</div></div>`;
+  let the=23; try{ the=Object.keys(KK5050.LK).length; }catch(e){}
+  el.innerHTML = `<div class="gssad">
+    <div class="card"><h3 style="margin-top:0">Học liệu GIA SƯ SỐ: duyệt theo lô</h3>
+      <p class="note" style="font-size:.92rem;max-width:64em">Mỗi bài giảng được soạn thêm một khối học liệu gồm ba ý cốt lõi, một hoạt động và hai bài tập: một bài theo <b>Chương trình Việt Nam</b>, một bài theo <b>Phương pháp quốc tế</b>. Bản nháp chỉ tài khoản Quản trị thấy. Tác giả đọc, sửa chỗ cần sửa, bỏ khối không dùng, rồi bấm <b>Duyệt và phát hành</b>. Lúc đó người học mới thấy khối học liệu, và biên bản duyệt (thời điểm, các bài đã sửa, các bài đã bỏ) được ghi vào kho làm hồ sơ quá trình sáng tạo.</p>
+      <div id="gssLo" class="note" role="status">Đang tải danh sách lô...</div></div>
+    <div id="gssRv"></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Mô hình học liệu và dẫn chứng</h3>
+      <p class="note" style="font-size:.92rem;max-width:64em">Mỗi bộ sách và mỗi buổi luyện có hai nửa. <b>Nửa Chương trình Việt Nam</b> bám yêu cầu cần đạt của chương trình Việt Nam, nhưng lời văn, ví dụ, bài tập, hình vẽ đều do KK-EDU tự soạn. <b>Nửa Phương pháp quốc tế</b> luyện cùng kĩ năng đó qua ${the} cách học mang tên riêng của KK-EDU, tổng hợp từ cách dạy của 30 nền giáo dục. Người học chỉ thấy tên cách học; bảng dẫn chứng dưới đây chỉ hiện trong tài khoản Quản trị.</p>
+      <div class="linkrow"><a class="btn pri" href="/luyen-tap/#dan-chung">Mở Phòng luyện GIA SƯ SỐ (có bảng dẫn chứng)</a><a class="btn" href="/luyen-tap/">Xem như người học</a></div>
+      <div id="kk55Admin" style="margin-top:14px">${window.KK5050?KK5050.htmlDanChung():""}</div></div></div>`;
+  gssLoadLots();
+}
+async function gssLoadLots(){
+  const box=$("#gssLo"); if(!box) return;
+  let d=null, err="";
+  try{ const r=await adminAssistFetch("/admin/gss/lo"); d=await r.json().catch(()=>null); if(!r.ok) throw new Error(r.status===403?"Chỉ tài khoản Quản trị đọc được.":"Máy chủ trả lỗi "+r.status+"."); }catch(e){ err=e.message||"lỗi mạng"; }
+  if(!$("#gssLo")) return;
+  const lots=((d&&d.lo)||[]).filter(l=>l&&l.trang_thai!=="dang-soan"&&Array.isArray(l.sach));
+  if(err||!lots.length){
+    box.innerHTML=err?("Chưa tải được danh sách lô: "+esc(err)+' <button class="btn sm" id="gssRetry">Thử lại</button>'):"Chưa có lô nào chờ duyệt.";
+    const b=$("#gssRetry"); if(b) b.onclick=()=>{ box.textContent="Đang tải danh sách lô..."; gssLoadLots(); }; return;
+  }
+  GSSA.lo=lots;
+  /* trạng thái phát hành của từng bộ: trường gss trong packs/<mã> */
+  const db=S.caps&&S.caps.db;
+  if(db) await Promise.all([...new Set(lots.flatMap(l=>l.sach))].map(async c=>{ try{ const m=await withTimeout(db.doc("packs/"+c).get(),8000); GSSA.meta[c]=(m.exists&&m.data().gss)||null; }catch(e){ if(!(c in GSSA.meta)) GSSA.meta[c]=null; } }));
+  gssDrawLots();
+}
+function gssDrawLots(){
+  const box=$("#gssLo"); if(!box||!GSSA.lo) return;
+  box.className=""; box.removeAttribute("role");
+  box.innerHTML=GSSA.lo.map(l=>{
+    const n=l.sach.reduce((a,c)=>a+((CATALOG.find(x=>x.code===c)||{}).lessons||0),0), ok=l.sach.filter(c=>GSSA.meta[c]).length;
+    return `<h4 style="margin:14px 0 0">Lô ${esc(l.id)} <span class="note" style="font-weight:400">soạn ngày ${esc(gssNgay(l.ngay))} · ${l.sach.length} bộ sách · ${n} bài · đã duyệt ${ok}/${l.sach.length}</span></h4>
+    <div class="gssbk">${l.sach.map(c=>{ const b=CATALOG.find(x=>x.code===c)||{}, m=GSSA.meta[c];
+      return `<button type="button" data-code="${esc(c)}" data-lo="${esc(l.id)}" class="${GSSA.code===c?"on":""}" aria-pressed="${GSSA.code===c}"><b>${esc(c)}</b><span>${esc((b.subject||"")+" · "+(b.grade||b.level||""))} · ${b.lessons||0} bài</span><span class="${m?"ok":""}">${m?("Đã duyệt "+esc(gssLuc(m.at))):"Chờ duyệt"}</span></button>`; }).join("")}</div>`;
+  }).join("");
+  box.querySelectorAll("button[data-code]").forEach(b=>b.onclick=()=>gssOpen(b.dataset.code,b.dataset.lo));
+}
+async function gssOpen(code, lo){
+  const rv=$("#gssRv"); if(!rv||GSSA.busy) return;
+  if(GSSA.d&&GSSA.d.code!==code&&GSSA.d.dirty&&!(await kkConfirm("Bộ <b>"+esc(GSSA.d.code)+"</b> có chỗ đã sửa nhưng chưa duyệt. Chuyển sang bộ khác thì các chỗ sửa đó mất.","Vẫn chuyển",true))) return;
+  GSSA.code=code; GSSA.d=null; gssDrawLots();
+  rv.innerHTML=`<div class="card" style="margin-top:14px"><div class="note" role="status">Đang tải bản nháp ${esc(code)}...</div></div>`;
+  let j=null, pack=null, err="";
+  try{
+    const r=await adminAssistFetch("/admin/gss/"+encodeURIComponent(code)); j=await r.json().catch(()=>null);
+    if(!r.ok) throw new Error(r.status===404?"Chưa có bản nháp cho bộ này.":"Máy chủ trả lỗi "+r.status+".");
+    pack=await loadPack(code); if(!pack||!pack.lessons||pack._partial) throw new Error("Chưa tải được gói bài học của bộ này.");
+  }catch(e){ err=e.message||"lỗi mạng"; }
+  if(GSSA.code!==code||!$("#gssRv")) return;
+  if(err){ rv.innerHTML=`<div class="card" style="margin-top:14px"><div class="note">${esc(err)} <button class="btn sm" id="gssRe2">Thử lại</button></div></div>`; $("#gssRe2").onclick=()=>gssOpen(code,lo); return; }
+  const dv=(j.duyet&&j.duyet.duyet)||null, src=(j.duyet&&j.duyet.bai)||{}, nhap=(j.nhap&&j.nhap.bai)||{};
+  GSSA.d={code, lo, pack, nhap, bai:{}, duyet:dv, dirty:false, luuY:(j.nhap&&j.nhap.luu_y)||{}};
+  GSSA.sua=new Set((dv&&dv.sua)||[]); GSSA.bo=new Set((dv&&dv.bo)||[]);
+  pack.lessons.forEach(L=>{ const g=src[L.ma]||nhap[L.ma]; if(g) GSSA.d.bai[L.ma]=JSON.parse(JSON.stringify(g)); });
+  gssDrawReview();
+}
+function gssRowHTML(L,i,b){
+  const D=GSSA.d, g=D.bai[L.ma];
+  if(!g) return `<details class="gssls"><summary>${i+1}. ${esc(L.bai)} <small>chưa có bản nháp</small></summary></details>`;
+  const bo=GSSA.bo.has(L.ma), sua=GSSA.sua.has(L.ma), ly=D.luuY&&D.luuY[L.ma];
+  return `<details class="gssls${bo?" bo":""}" data-ma="${esc(L.ma)}"><summary>${i+1}. ${esc(L.bai)} <small>${esc(L.ma)}${ly?" · cần xem kĩ":""}${sua?" · đã sửa":""}${bo?" · không dùng":""}</small></summary>
+    <div class="gssin">${ly?`<div class="alertbox" style="margin:10px 0 4px"><b>Người soạn đề nghị xem kĩ:</b> ${esc(ly)}</div>`:""}<p class="note" style="margin:8px 0"><b>Mục tiêu của bài:</b> ${(L.muc_tieu||[]).map(esc).join(" · ")}</p>
+      <div class="gssview">${gssHTML({gss:g}, b, {noNguon:true})}</div>
+      <div class="mrow" style="margin-top:10px"><button class="btn sm" data-act="sua">Sửa</button><label class="note" style="display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" data-act="dung" ${bo?"":"checked"} style="width:20px;height:20px"> Dùng khối này</label></div></div></details>`;
+}
+function gssEditHTML(ma){
+  const g=GSSA.d.bai[ma]; let LK={}; try{ LK=KK5050.LK; }catch(e){}
+  const ta=(k,lb,v,rows)=>`<div class="fld"><label>${lb}<textarea data-k="${k}" rows="${rows||2}" maxlength="${/de$|viec$|dap$/.test(k)?880:380}">${esc(v)}</textarea></label></div>`;
+  const sel=(k,v)=>`<div class="fld"><label>Cách học<select data-k="${k}">${Object.keys(LK).map(m=>`<option value="${esc(m)}" ${m===v?"selected":""}>${esc(LK[m].ten)}</option>`).join("")||`<option value="${esc(v)}" selected>${esc(v)}</option>`}</select></label></div>`;
+  return `<div class="gssed">${g.cot_loi.map((x,i)=>ta("cot_loi."+i,"Ý cốt lõi "+(i+1),x)).join("")}
+    ${sel("hd.lk",g.hd.lk)}${ta("hd.viec","Hoạt động: việc cần làm",g.hd.viec,4)}${ta("hd.sp","Hoạt động: sản phẩm",g.hd.sp)}
+    ${ta("bt.0.de","Bài tập Chương trình Việt Nam: đề bài",g.bt[0].de,3)}${ta("bt.0.goi","Gợi ý",g.bt[0].goi)}${ta("bt.0.dap","Đáp án",g.bt[0].dap)}
+    ${sel("bt.1.lk",g.bt[1].lk)}${ta("bt.1.de","Bài tập Phương pháp quốc tế: đề bài",g.bt[1].de,3)}${ta("bt.1.goi","Gợi ý",g.bt[1].goi)}${ta("bt.1.dap","Đáp án",g.bt[1].dap)}
+    <div class="mrow" style="margin-top:10px"><button class="btn pri sm" data-act="luu">Xong</button><button class="btn ghost sm" data-act="huy">Hủy</button><button class="btn ghost sm" data-act="goc">Lấy lại bản nháp gốc</button></div></div>`;
+}
+function gssDrawReview(){
+  const rv=$("#gssRv"), D=GSSA.d; if(!rv||!D) return;
+  const b=CATALOG.find(x=>x.code===D.code)||{}, Ls=D.pack.lessons, co=Ls.filter(L=>D.bai[L.ma]).length;
+  rv.innerHTML=`<div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">${esc(D.code)} · ${esc(D.pack.ten||b.subject||"")}</h3>
+    <p class="note" style="max-width:64em">${co}/${Ls.length} bài có bản nháp${Object.keys(D.luuY||{}).length?`, trong đó <b>${Object.keys(D.luuY).length} bài người soạn đề nghị xem kĩ</b> (có nhãn "cần xem kĩ")`:""}. ${D.duyet?("Lần duyệt gần nhất: "+esc(gssLuc(D.duyet.luc))+"."):"Bộ này chưa duyệt lần nào."} Mở từng bài để đọc đúng như người học sẽ thấy. Bấm <b>Sửa</b> nếu cần chỉnh lời, bỏ dấu tích <b>Dùng khối này</b> nếu không muốn đưa khối đó lên.</p>
+    <div id="gssList">${Ls.map((L,i)=>gssRowHTML(L,i,b)).join("")}</div>
+    <div class="gssbar">
+      <label><input type="checkbox" id="gssCk"><span>Tôi là tác giả Nguyễn Duy Điển. Tôi đã đọc các khối học liệu của bộ này, sửa những chỗ cần sửa, quyết định nội dung cuối cùng và chịu trách nhiệm về nội dung cũng như tính hợp pháp của chúng.</span></label>
+      <div class="mrow" style="margin-top:10px;align-items:center"><button class="btn pri" id="gssGo" disabled>Duyệt và phát hành bộ này</button><button class="btn ghost" id="gssDl">Tải biên bản về máy</button><span class="note" id="gssMsg" role="status"></span></div>
+    </div></div>`;
+  const list=$("#gssList");
+  const redraw=ma=>{ const el=list.querySelector('details[data-ma="'+ma+'"]'); if(!el) return; const i=Ls.findIndex(L=>L.ma===ma); const t=document.createElement("div"); t.innerHTML=gssRowHTML(Ls[i],i,b); const nu=t.firstElementChild; nu.open=true; el.replaceWith(nu); };
+  list.addEventListener("change",e=>{ const c=e.target; if(c.dataset&&c.dataset.act==="dung"){ const ma=c.closest("details").dataset.ma; if(c.checked) GSSA.bo.delete(ma); else GSSA.bo.add(ma); D.dirty=true; redraw(ma); } });
+  list.addEventListener("click",e=>{ const bt=e.target.closest("button[data-act]"); if(!bt) return; const el=bt.closest("details"), ma=el.dataset.ma, act=bt.dataset.act;
+    if(act==="sua"){ el.querySelector(".gssview").outerHTML=gssEditHTML(ma); bt.parentElement.hidden=true; const f=el.querySelector("textarea"); if(f) f.focus(); return; }
+    if(act==="huy"){ redraw(ma); return; }
+    if(act==="goc"){ if(D.nhap[ma]){ D.bai[ma]=JSON.parse(JSON.stringify(D.nhap[ma])); GSSA.sua.delete(ma); D.dirty=true; } redraw(ma); return; }
+    if(act==="luu"){ const g=JSON.parse(JSON.stringify(D.bai[ma])); let thieu=false;
+      el.querySelectorAll(".gssed [data-k]").forEach(f=>{ const v=f.tagName==="SELECT"?f.value:f.value.replace(/\s+/g," ").trim(); if(!v) thieu=true; const p=f.dataset.k.split("."); let o=g; for(let k=0;k<p.length-1;k++) o=o[p[k]]; o[p[p.length-1]]=v; });
+      if(thieu){ toast("Còn ô để trống. Điền đủ rồi bấm Xong."); return; }
+      D.bai[ma]=g; const same=D.nhap[ma]&&["cot_loi","hd","bt"].every(k=>JSON.stringify(g[k])===JSON.stringify(D.nhap[ma][k])); if(same) GSSA.sua.delete(ma); else GSSA.sua.add(ma); D.dirty=true; redraw(ma); }
+  });
+  $("#gssCk").onchange=()=>{ $("#gssGo").disabled=!$("#gssCk").checked||GSSA.busy; };
+  $("#gssGo").onclick=gssApprove;
+  $("#gssDl").onclick=()=>{ const bai={}; Ls.forEach(L=>{ if(D.bai[L.ma]&&!GSSA.bo.has(L.ma)) bai[L.ma]=D.bai[L.ma]; }); const goc={}; GSSA.sua.forEach(m=>{ if(D.nhap[m]) goc[m]=D.nhap[m]; });
+    const rec={book:D.code, lo:D.lo, tai_luc:new Date().toISOString(), lan_duyet_gan_nhat:D.duyet?D.duyet.luc:null, sua:[...GSSA.sua], bo:[...GSSA.bo], bai, nhap_goc_cua_bai_da_sua:goc};
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(rec,null,1)],{type:"application/json"})); a.download="GSS-bien-ban-"+D.code+".json"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); };
+}
+/* Đưa gói bài học (đã gắn khối học liệu được duyệt) lên Firestore: packs/<mã> (mục lục + bài học thử) và packs/<mã>/c/<k> (toàn bộ gói, nén gzip). */
+async function gssPublish(code, P, gm){
+  const db=S.caps.db, raw=JSON.stringify(P);
+  const m=((await db.doc("packs/"+code).get()).data())||{};
+  const KS=["ma","cap","mon","lop","bai","thoi_luong_phut","_dur","muc_tieu"];
+  const oldS=m.s?JSON.parse(m.s):null, keys=oldS&&oldS[0]?Object.keys(oldS[0]):KS;
+  const s=JSON.stringify(P.lessons.map(L=>Object.fromEntries(keys.map(k=>[k,L[k]===undefined?null:L[k]]))));
+  const enc=new TextEncoder().encode(raw);
+  const gz=new Uint8Array(await new Response(new Blob([enc]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+  const CH=900000, nc=Math.ceil(gz.length/CH);
+  for(let k=0;k<nc;k++) await db.doc("packs/"+code+"/c/"+k).set({k, z:firebase.firestore.Blob.fromUint8Array(gz.slice(k*CH,(k+1)*CH))});
+  for(let k=nc;k<(m.nc||0);k++) await db.doc("packs/"+code+"/c/"+k).delete();
+  await db.doc("packs/"+code).set({schema:P.schema||m.schema||null, book:P.book||code, ten:P.ten||m.ten||"", s, t:JSON.stringify(P.lessons[0]), tt:JSON.stringify(P.lessons.slice(0,m.trialN||10)), n:P.lessons.length, nc, gzBytes:gz.length, rawBytes:enc.length, at:new Date().toISOString(), v:(m.v||1)+1, gss:gm},{merge:true});
+}
+async function gssApprove(){
+  const D=GSSA.d, ck=$("#gssCk"), go=$("#gssGo"), msg=$("#gssMsg"); if(!D||GSSA.busy||!ck||!ck.checked) return;
+  if(document.querySelector("#gssList .gssed")){ toast("Còn bài đang sửa dở. Bấm Xong hoặc Hủy trước khi duyệt."); return; }
+  const bai={}; D.pack.lessons.forEach(L=>{ if(D.bai[L.ma]&&!GSSA.bo.has(L.ma)) bai[L.ma]=D.bai[L.ma]; });
+  const n=Object.keys(bai).length; if(!n){ toast("Chưa có khối nào được chọn dùng."); return; }
+  const sua=[...GSSA.sua].filter(m=>bai[m]), bo=[...GSSA.bo];
+  if(!(await kkConfirm("Duyệt và phát hành <b>"+n+" bài</b> của bộ <b>"+esc(D.code)+"</b>"+(sua.length?", trong đó "+sua.length+" bài đã sửa":"")+(bo.length?", bỏ "+bo.length+" bài":"")+"? Người học của bộ này sẽ thấy khối học liệu ngay sau khi phát hành.","Duyệt và phát hành"))) return;
+  GSSA.busy=true; go.disabled=true; const say=t=>{ if(msg) msg.textContent=t; };
+  try{
+    say("Bước 1/3: ghi biên bản duyệt vào kho...");
+    const r=await adminAssistFetch("/admin/gss/"+encodeURIComponent(D.code),{method:"POST", body:JSON.stringify({cam_ket:true, lo:D.lo, sua, bo, bai})});
+    const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw new Error("Máy chủ chưa ghi được biên bản ("+(j.detail||j.error||r.status)+").");
+    say("Bước 2/3: lấy gói bài học từ kho...");
+    const tok=await S.fb.auth().currentUser.getIdToken();
+    const pr=await fetch(window.KK_API+"/pack/"+encodeURIComponent(D.code),{headers:{authorization:"Bearer "+tok}}); if(!pr.ok) throw new Error("Chưa lấy được gói bài học từ kho ("+pr.status+").");
+    const P=await pr.json(); if(!P||!Array.isArray(P.lessons)||!P.lessons.length) throw new Error("Gói bài học từ kho không hợp lệ.");
+    P.lessons.forEach(L=>{ delete L.gss_nhap; if(bai[L.ma]) L.gss=Object.assign({},bai[L.ma],{v:1}); else delete L.gss; });
+    P.gss={lo:D.lo, at:j.luc, n};
+    say("Bước 3/3: phát hành cho người học...");
+    await gssPublish(D.code, P, {lo:D.lo, at:j.luc, n, sua:sua.length, bo:bo.length});
+    GSSA.meta[D.code]={lo:D.lo, at:j.luc, n}; delete S.goiCache[D.code]; D.duyet={luc:j.luc, sua, bo}; D.dirty=false;
+    say("Đã duyệt và phát hành "+n+" bài lúc "+gssLuc(j.luc)+"."); toast("Đã phát hành "+D.code); gssDrawLots();
+  }catch(e){ say("Chưa xong: "+((e&&e.message)||e)+" Bấm lại để thử lần nữa."); }
+  GSSA.busy=false; if($("#gssGo")) $("#gssGo").disabled=!($("#gssCk")&&$("#gssCk").checked);
 }
 function adminSettings(el){
   const s=S.settings;

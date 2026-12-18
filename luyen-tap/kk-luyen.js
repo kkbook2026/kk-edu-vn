@@ -1,4 +1,4 @@
-/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - PHÒNG LUYỆN 50/50: giao diện, phiên luyện, trợ lý gia sư số.
+/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - PHÒNG LUYỆN GIA SƯ SỐ: giao diện, phiên luyện, trợ lý gia sư số.
    Trợ lý chạy ngay trên máy người học (không gọi dịch vụ AI bên ngoài, không gửi dữ liệu đi đâu). Tiến bộ lưu trong trình duyệt.
    © 2026 Nguyễn Duy Điển. Bảo lưu mọi quyền. */
 (function (g) {
@@ -11,7 +11,7 @@
   kho.kn = kho.kn || {}; kho.ph = kho.ph || [];
   function luu() { try { localStorage.setItem(KHO, JSON.stringify(kho)); } catch (e) {} }
   var CAP = ["MN", "TH", "CS", "PT", "DH", "SD"], NHIP = ["Hiểu đề", "Lập kế hoạch", "Thực hiện"];
-  /* Chủ đề vận dụng (soạn sẵn theo một lăng kính) -> chủ đề kĩ năng nền theo chương trình, dùng làm nửa Gốc Việt của buổi luyện. */
+  /* Chủ đề vận dụng (soạn sẵn theo một lăng kính) -> chủ đề kĩ năng nền theo chương trình, dùng làm nửa Chương trình Việt Nam của buổi luyện. */
   var NEN_CD = { "th-gap-lan": ["th-bang-nhan"], "th-phan-con-lai": ["th-phan-so"], "th-mua-hang": ["th-cong-tru", "th-bang-nhan"], "th-bieu-do": ["th-trung-binh", "th-cong-tru"],
     "cs-luong-giac": ["cs-pythagore", "cs-ti-le-thuc"], "cs-thong-ke": ["cs-so-nguyen", "cs-ti-le-thuc"], "cs-giam-gia": ["cs-ti-le-thuc", "cs-pt-bac-nhat"],
     "dh-bayes": ["dh-ky-vong"], "dh-lai-kep": ["pt-cap-so"], "dh-npv": ["pt-cap-so"], "dh-nhi-phan": ["cs-luy-thua"], "dh-vong-lap": ["pt-cap-so"], "sd-hoi-quy": ["sd-cohen-d"], "sd-chi2": ["sd-z-test"] };
@@ -52,7 +52,7 @@
     var mau2 = 1; while (Math.abs(x * mau2 - Math.round(x * mau2)) > 1e-9 && mau2 < 1e6) mau2 *= 10; return { tu: Math.round(x * mau2), mau: mau2 };
   }
 
-  /* ---------- nửa "Tầm thế giới": các cách bọc một bài gốc ---------- */
+  /* ---------- nửa "Phương pháp quốc tế": các cách bọc một bài gốc ---------- */
   function saiHopLe(it) { return (it.sai || []).filter(function (x) { return typeof x.v === "number" && isFinite(x.v) && !ganBang(x.v, it.dap, it.lt); }); }
   function bocUoc(it) {
     var a = it.dap, dv = it.dv ? " " + it.dv : "", c = [a * 0.4, a, a * 2.5].map(function (v) { return Number(v.toPrecision(1)); });
@@ -93,11 +93,11 @@
 
   /* sinh một bài và kèm hình trực quan (hình của bộ sinh, nếu chưa có thì dựng từ tham số của bài) */
   function tao(id, s) { var it = D.tao(id, s); if (!it.hinh) { var h = HV.tuTs(id, it.ts); if (h) it.hinh = h; } return it; }
-  /* ---------- dựng một phiên luyện: nửa Gốc Việt, nửa Tầm thế giới ---------- */
+  /* ---------- dựng một phiên luyện: nửa Chương trình Việt Nam, nửa Phương pháp quốc tế ---------- */
   function taoPhien(ids, ten) {
     var t0 = D.THEO_ID[ids[0]], n = t0.cap === "MN" ? 6 : 10, seed = (Date.now() % 100000000) | 0, ds = [], bac = /^(DH|SD)$/.test(t0.cap),
       thuong = ids.filter(function (i) { return !D.THEO_ID[i].lk; }), rieng = ids.filter(function (i) { return D.THEO_ID[i].lk; }), nen = [];
-    /* Chỉ chọn chủ đề vận dụng: nửa Gốc Việt là kĩ năng nền của chính chủ đề đó. */
+    /* Chỉ chọn chủ đề vận dụng: nửa Chương trình Việt Nam là kĩ năng nền của chính chủ đề đó. */
     if (!thuong.length) rieng.forEach(function (i) { cdNen(i).forEach(function (x) { if (nen.indexOf(x) < 0) nen.push(x); }); });
     var gocTu = thuong.length ? thuong : nen.length ? nen : ids, coRieng = rieng.length && gocTu !== ids, vong = ["uoc", "loi", "mau", "loi", "mau"];
     for (var i = 0; i < n; i++) {
@@ -119,7 +119,7 @@
     P = null;
     var lops = st.cap ? dsLop(st.cap) : [], pms = st.cap ? dsPm(st.cap, st.lop, st.mon) : [], ds = st.cap ? chuDe(st.cap, st.lop, st.pm, st.mon) : [], tong = 0, daLuyen = 0;
     Object.keys(kho.kn).forEach(function (k) { tong += kho.kn[k].n || 0; daLuyen++; });
-    var h = '<section class="lt-hero"><p class="lt-kicker">Phòng luyện 50/50, bản ' + K.BAN + '</p><h1>Mỗi buổi luyện có hai nửa: <span>Gốc Việt</span> và <span>Tầm thế giới</span></h1>' +
+    var h = '<section class="lt-hero"><p class="lt-kicker">Phòng luyện GIA SƯ SỐ, bản ' + K.BAN + '</p><h1>Mỗi buổi luyện có hai nửa: <span>Chương trình Việt Nam</span> và <span>Phương pháp quốc tế</span></h1>' +
       '<p class="lt-mo">Nửa thứ nhất bám yêu cầu của chương trình Việt Nam. Nửa thứ hai luyện cùng kĩ năng đó theo những cách học tốt của 30 nền giáo dục: ước lượng trước, soi lỗi, xem mẫu rồi tự làm, vẽ thanh số, toán đời thật. Bài tập sinh mới mỗi lần, có hình trực quan và trợ lý gợi ý từng bước.</p></section>';
     h += '<section class="lt-khoi"><h2>Chọn cấp học</h2><div class="chips" role="group" aria-label="Cấp học">' + CAP.map(function (c) { return chip(K.TEN_CAP[c], st.cap === c, 'data-cap="' + c + '"'); }).join("") + '</div>';
     if (lops.length) h += '<h2>Chọn lớp</h2><div class="chips" role="group" aria-label="Lớp">' + chip("Tất cả", !st.lop, 'data-lop="0"') + lops.map(function (l) { return chip("Lớp " + l, st.lop === l, 'data-lop="' + l + '"'); }).join("") + '</div>';
@@ -132,12 +132,12 @@
         : '<p class="lt-trong">Chưa có chủ đề cho lựa chọn này. Hãy chọn "Tất cả" ở lớp hoặc môn.</p>';
     } else h += '<p class="lt-trong">Chọn một cấp học để xem các chủ đề luyện tập.</p>';
     h += '</section>';
-    h += '<section class="lt-khoi lt-ba"><div><h3>Hai nửa trong một buổi</h3><p>Mỗi buổi 10 câu: 5 câu Gốc Việt và 5 câu Tầm thế giới xen kẽ nhau. Chủ đề vận dụng thì câu Gốc Việt là kĩ năng nền của nó. Với Mầm non là 6 câu, luôn làm cùng người lớn.</p></div>' +
+    h += '<section class="lt-khoi lt-ba"><div><h3>Hai nửa trong một buổi</h3><p>Mỗi buổi 10 câu: 5 câu Chương trình Việt Nam và 5 câu Phương pháp quốc tế xen kẽ nhau. Chủ đề vận dụng thì câu Chương trình Việt Nam là kĩ năng nền của nó. Với Mầm non là 6 câu, luôn làm cùng người lớn.</p></div>' +
       '<div><h3>Trợ lý gợi ý theo bốn nhịp</h3><p>Hiểu đề, lập kế hoạch, thực hiện, nhìn lại. Trợ lý nhận ra các lỗi sai thường gặp và nói rõ sai ở đâu, không đưa ngay đáp án. Hình minh họa hiện sẵn khi chủ đề còn mới, lùi dần khi đã vững.</p></div>' +
       '<div><h3>Tiến bộ lưu ngay trên máy này</h3><p>' + (tong ? "Đã làm " + tong + " câu ở " + daLuyen + " chủ đề. " : "") + 'Kết quả chỉ lưu trong trình duyệt này, không gửi đi đâu.' + (tong ? ' <button type="button" class="lk" id="btXoa">Xóa tiến bộ trên máy này</button>' : "") + '</p></div></section>';
     if (kho.ph.length) h += '<section class="lt-khoi"><h2>Buổi luyện gần đây</h2><ul class="lt-ls">' + kho.ph.slice(0, 5).map(function (p) { var d = new Date(p.t);
       return '<li><span>' + ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + '</span><b>' + esc(p.ten) + '</b><span>' + p.dung + '/' + p.n + ' câu đúng ngay' + (p.giup ? ', ' + p.giup + ' câu cần gợi ý' : '') + '</span></li>'; }).join("") + '</ul></section>';
-    if (QT) h += '<section class="lt-khoi" id="dan-chung"><h2>Dẫn chứng của mô hình 50/50 (chỉ Quản trị thấy)</h2>' + K.htmlDanChung() + '</section>';
+    if (QT) h += '<section class="lt-khoi" id="dan-chung"><h2>Dẫn chứng của mô hình học liệu GIA SƯ SỐ (chỉ Quản trị thấy)</h2>' + K.htmlDanChung() + '</section>';
     $("#lt").innerHTML = h;
     if (QT && location.hash === "#dan-chung") { var e = $("#dan-chung"); if (e) e.scrollIntoView(); }
   }
@@ -192,8 +192,8 @@
     P.cau = { lan: 0, goi: 0, giai: 0, giup: false, xong: false, chon: -1 };
     var cham = P.ds.map(function (x, i) { var r = P.kq[i]; return '<i class="' + (i === P.i ? "dang" : r ? r : "") + '"></i>'; }).join("");
     var nguon = QT && lk ? '<span class="lt-nguon">Ý tưởng tham khảo: ' + lk.goc.map(function (m) { var e = K.NEN.filter(function (x) { return x.ma === m; })[0]; return esc(e ? e.ten : m); }).join(", ") + '</span>' : "";
-    $("#lt").innerHTML = '<h1 class="lt-ten">Phòng luyện 50/50: ' + esc(P.ten) + '</h1><div class="lt-dau"><button type="button" class="nut nho" id="btThoat">Chọn chủ đề khác</button><div class="lt-tien" role="img" aria-label="Câu ' + (P.i + 1) + ' trên ' + n + '">' + cham + '</div><span class="lt-stt">Câu ' + (P.i + 1) + '/' + n + '</span></div>' +
-      '<div class="lt-san"><article class="lt-cau"><div class="lt-nhan"><span class="nhan ' + (it.nua === "goc" ? "goc" : "the") + '">' + (it.nua === "goc" ? "Gốc Việt" : "Tầm thế giới: " + esc(lk ? lk.ten : "")) + '</span><span class="lt-cd">' + (it.laNen ? "Kĩ năng nền: " : "") + esc(it.cdTen) + '</span>' + nguon + '</div>' +
+    $("#lt").innerHTML = '<h1 class="lt-ten">Phòng luyện GIA SƯ SỐ: ' + esc(P.ten) + '</h1><div class="lt-dau"><button type="button" class="nut nho" id="btThoat">Chọn chủ đề khác</button><div class="lt-tien" role="img" aria-label="Câu ' + (P.i + 1) + ' trên ' + n + '">' + cham + '</div><span class="lt-stt">Câu ' + (P.i + 1) + '/' + n + '</span></div>' +
+      '<div class="lt-san"><article class="lt-cau"><div class="lt-nhan"><span class="nhan ' + (it.nua === "goc" ? "goc" : "the") + '">' + (it.nua === "goc" ? "Chương trình Việt Nam" : "Phương pháp quốc tế: " + esc(lk ? lk.ten : "")) + '</span><span class="lt-cd">' + (it.laNen ? "Kĩ năng nền: " : "") + esc(it.cdTen) + '</span>' + nguon + '</div>' +
       (lk && it.nua !== "goc" ? '<p class="lt-lky">' + esc(lk.y) + '</p>' : "") +
       '<div class="lt-de" id="ltDe">' + xh(it.de) + '</div><div class="lt-hinh" id="ltHinh"></div>' +
       '<form class="lt-tl" id="ltForm" novalidate>' + oNhap(it) + '<button type="submit" class="nut chinh" id="btKiem">Kiểm tra</button></form>' +
@@ -271,7 +271,7 @@
     var loiKhuyen = sai >= n / 2 ? "Chủ đề này còn mới với em. Buổi sau nên dùng Gợi ý sớm hơn và đọc kĩ lời giải từng bước." : dung >= n * 0.8 ? "Em làm chắc tay. Có thể chuyển sang chủ đề kế tiếp hoặc luyện trộn nhiều chủ đề." : "Em đang tiến bộ. Luyện lại chủ đề này một buổi nữa sau một hai ngày để nhớ lâu hơn.";
     $("#lt").innerHTML = '<section class="lt-khoi lt-kq"><p class="lt-kicker">Kết quả buổi luyện</p><h1>' + esc(P.ten) + '</h1>' +
       '<div class="lt-so"><div><b>' + dung + '</b><span>đúng ngay lần đầu</span></div><div><b>' + giup + '</b><span>đúng sau khi được gợi ý</span></div><div><b>' + sai + '</b><span>chưa tự làm được</span></div></div>' +
-      '<div class="lt-nua"><div><span class="nhan goc">Gốc Việt</span> làm được ' + goc[0] + '/' + goc[1] + ' câu</div><div><span class="nhan the">Tầm thế giới</span> làm được ' + the[0] + '/' + the[1] + ' câu</div></div>' +
+      '<div class="lt-nua"><div><span class="nhan goc">Chương trình Việt Nam</span> làm được ' + goc[0] + '/' + goc[1] + ' câu</div><div><span class="nhan the">Phương pháp quốc tế</span> làm được ' + the[0] + '/' + the[1] + ' câu</div></div>' +
       '<p class="lt-mo">' + xh(loiKhuyen) + '</p>' + loi +
       '<div class="lt-nut"><button type="button" class="nut chinh" id="btLai">Luyện lại chủ đề này</button><button type="button" class="nut nho" id="btVe">Chọn chủ đề khác</button></div></section>';
     g.scrollTo(0, 0);

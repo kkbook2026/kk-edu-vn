@@ -1,4 +1,4 @@
-/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - BỘ SINH BÀI TẬP của Phòng luyện 50/50.
+/* KK-EDU GIA SƯ SỐ - bản 4.0 (18/12/2026) - BỘ SINH BÀI TẬP của Phòng luyện GIA SƯ SỐ.
    Mọi đề bài, gợi ý, lời giải và lời chẩn đoán lỗi trong tệp này do KK-EDU tự soạn. © 2026 Nguyễn Duy Điển. Bảo lưu mọi quyền.
    Mỗi chủ đề: id, cap (MN TH CS PT DH SD), lop, mon (nhóm môn), pm (phân môn), ten, yc (điều cần làm được), lk (lăng kính riêng nếu có), tao(r) trả về một bài. */
 (function (g) {
