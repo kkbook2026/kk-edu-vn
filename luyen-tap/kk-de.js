@@ -87,7 +87,26 @@
   } });
 
   /* =================== TIỂU HỌC =================== */
-  T({ id: "th-cong-tru", cap: "TH", lop: [1, 2], mon: "toan", pm: "Toán", ten: "Cộng, trừ có nhớ trong phạm vi 100", yc: "Thực hiện được phép cộng, phép trừ có nhớ.", tao: function (r) {
+  T({ id: "th-cong-tru-10", cap: "TH", lop: [1], mon: "toan", pm: "Toán", ten: "Cộng, trừ trong phạm vi 10", yc: "Thực hiện được phép cộng, phép trừ trong phạm vi 10.", tao: function (r) {
+    var cong = r.bool(), a, b, kq, dem = [], i;
+    if (cong) { a = r.int(1, 8); b = r.int(1, 9 - a); kq = a + b; for (i = a + 1; i <= kq; i++) dem.push(i); }
+    else { a = r.int(3, 10); b = r.int(1, a - 1); kq = a - b; for (i = a - 1; i >= kq; i--) dem.push(i); }
+    return { de: "Tính: " + a + (cong ? " + " : " - ") + b, kieu: "so", dap: kq, ts: { a: a, b: b, cong: cong }, hinh: cong ? { loai: "cham", n: a, them: b } : { loai: "cham", n: a, bot: b },
+      goi: [cong ? "Có " + a + " chấm xanh, thêm " + b + " chấm vàng." : "Có " + a + " chấm, gạch đi " + b + " chấm.", cong ? "Đếm tiếp từ " + a + ", mỗi chấm vàng đếm thêm một số." : "Đếm lùi từ " + a + ", mỗi chấm bị gạch lùi một số.", (cong ? "Đếm tiếp: " : "Đếm lùi: ") + dem.join(", ") + "."],
+      giai: [(cong ? "Đếm tiếp từ " + a + ": " : "Đếm lùi từ " + a + ": ") + dem.join(", ") + ".", a + (cong ? " + " : " - ") + b + " = " + kq + "."],
+      sai: cong ? (a !== b ? [{ v: Math.abs(a - b), vi: "Em đã làm phép trừ. Dấu + nghĩa là thêm vào." }] : []) : [{ v: a + b, vi: "Em đã làm phép cộng. Dấu - nghĩa là bớt đi." }] };
+  } });
+  T({ id: "th-cong-tru-khong-nho", cap: "TH", lop: [1], mon: "toan", pm: "Toán", ten: "Cộng, trừ không nhớ trong phạm vi 100", yc: "Cộng, trừ hai số có hai chữ số, không nhớ.", tao: function (r) {
+    var cong = r.bool(), c1, c2, d1, d2, a, b, kq;
+    if (cong) { c1 = r.int(1, 7); c2 = r.int(1, 8 - c1); d1 = r.int(0, 8); d2 = r.int(1, 9 - d1); } else { c1 = r.int(2, 9); c2 = r.int(1, c1 - 1); d1 = r.int(1, 9); d2 = r.int(0, d1); }
+    a = c1 * 10 + d1; b = c2 * 10 + d2; kq = cong ? a + b : a - b;
+    var pt = cong ? " + " : " - ", dvi = cong ? d1 + d2 : d1 - d2, chuc = cong ? c1 + c2 : c1 - c2;
+    return { de: "Tính: " + a + pt + b, kieu: "so", dap: kq, ts: { a: a, b: b, cong: cong }, hinh: { loai: "tia-so", tu: a, buoc: cong ? [c2 * 10, d2] : [-c2 * 10, -d2] },
+      goi: ["Tách mỗi số thành chục và đơn vị: " + a + " gồm " + c1 + " chục " + d1 + " đơn vị; " + b + " gồm " + c2 + " chục " + d2 + " đơn vị.", "Tính hàng đơn vị trước: " + d1 + pt + d2 + " = " + dvi + ".", "Tính hàng chục: " + c1 + pt + c2 + " = " + chuc + ". Ghép chục và đơn vị lại."],
+      giai: ["Hàng đơn vị: " + d1 + pt + d2 + " = " + dvi + ".", "Hàng chục: " + c1 + pt + c2 + " = " + chuc + ".", a + pt + b + " = " + kq + "."],
+      sai: cong ? (a - b > 0 ? [{ v: a - b, vi: "Em đã làm phép trừ. Dấu + nghĩa là gộp hai số lại." }] : []) : [{ v: a + b, vi: "Em đã làm phép cộng. Dấu - nghĩa là bớt đi." }] };
+  } });
+  T({ id: "th-cong-tru", cap: "TH", lop: [2], mon: "toan", pm: "Toán", ten: "Cộng, trừ có nhớ trong phạm vi 100", yc: "Thực hiện được phép cộng, phép trừ có nhớ.", tao: function (r) {
     var a, b;
     if (r.bool()) {
       do { a = r.int(15, 68); b = r.int(13, 29); } while (a % 10 + b % 10 < 10 || a + b > 99);

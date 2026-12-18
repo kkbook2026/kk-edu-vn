@@ -24,7 +24,7 @@
   /* ---------- chủ đề ---------- */
   function chuDe(cap, lop, pm, mon) { return D.DS.filter(function (t) { return t.cap === cap && (!lop || !t.lop || t.lop.indexOf(lop) >= 0) && (!pm || t.pm === pm) && (!mon || t.mon === mon); }); }
   function dsLop(cap) { var s = {}; D.DS.forEach(function (t) { if (t.cap === cap && t.lop) t.lop.forEach(function (l) { s[l] = 1; }); }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
-  function dsPm(cap, lop) { var r = []; chuDe(cap, lop).forEach(function (t) { if (r.indexOf(t.pm) < 0) r.push(t.pm); }); return r; }
+  function dsPm(cap, lop, mon) { var r = []; chuDe(cap, lop, "", mon).forEach(function (t) { if (r.indexOf(t.pm) < 0) r.push(t.pm); }); return r; }
   function mucVung(id) { var k = kho.kn[id]; if (!k || !k.n) return { ma: 0, ten: "Chưa luyện" }; var tl = k.d / k.n; return k.n >= 10 && tl >= 0.8 ? { ma: 3, ten: "Vững" } : k.n >= 5 && tl >= 0.6 ? { ma: 2, ten: "Khá" } : { ma: 1, ten: "Đang luyện" }; }
 
   /* ---------- đọc số người học nhập ---------- */
@@ -117,7 +117,7 @@
   function chip(ten, bat, dl) { return '<button type="button" class="chip' + (bat ? " on" : "") + '" aria-pressed="' + (bat ? "true" : "false") + '" ' + dl + '>' + esc(ten) + '</button>'; }
   function veChon() {
     P = null;
-    var lops = st.cap ? dsLop(st.cap) : [], pms = st.cap ? dsPm(st.cap, st.lop) : [], ds = st.cap ? chuDe(st.cap, st.lop, st.pm, st.mon) : [], tong = 0, daLuyen = 0;
+    var lops = st.cap ? dsLop(st.cap) : [], pms = st.cap ? dsPm(st.cap, st.lop, st.mon) : [], ds = st.cap ? chuDe(st.cap, st.lop, st.pm, st.mon) : [], tong = 0, daLuyen = 0;
     Object.keys(kho.kn).forEach(function (k) { tong += kho.kn[k].n || 0; daLuyen++; });
     var h = '<section class="lt-hero"><p class="lt-kicker">Phòng luyện 50/50, bản ' + K.BAN + '</p><h1>Mỗi buổi luyện có hai nửa: <span>Gốc Việt</span> và <span>Tầm thế giới</span></h1>' +
       '<p class="lt-mo">Nửa thứ nhất bám yêu cầu của chương trình Việt Nam. Nửa thứ hai luyện cùng kĩ năng đó theo những cách học tốt của 30 nền giáo dục: ước lượng trước, soi lỗi, xem mẫu rồi tự làm, vẽ thanh số, toán đời thật. Bài tập sinh mới mỗi lần, có hình trực quan và trợ lý gợi ý từng bước.</p></section>';
@@ -306,7 +306,9 @@
   /* ---------- khởi động: đọc lựa chọn từ địa chỉ trang (liên kết từ trang sách) ---------- */
   (function () {
     var q = {}; (location.search || "").replace(/^\?/, "").split("&").forEach(function (p) { var kv = p.split("="); if (kv[0]) q[kv[0]] = decodeURIComponent(kv[1] || ""); });
-    if (CAP.indexOf(q.cap) >= 0) { st.cap = q.cap; var l = parseInt(q.lop, 10); if (l && dsLop(st.cap).indexOf(l) >= 0) st.lop = l; if (q.mon && chuDe(st.cap, st.lop, "", q.mon).length) st.mon = q.mon; if (q.pm && chuDe(st.cap, st.lop, q.pm, st.mon).length) st.pm = q.pm; }
+    if (CAP.indexOf(q.cap) >= 0) { st.cap = q.cap; var l = parseInt(q.lop, 10); if (l && dsLop(st.cap).indexOf(l) >= 0) st.lop = l; if (q.mon && chuDe(st.cap, st.lop, "", q.mon).length) st.mon = q.mon; if (q.pm && chuDe(st.cap, st.lop, q.pm, st.mon).length) st.pm = q.pm;
+      /* nhóm môn chỉ có một phân môn (ví dụ Toán phổ thông): chuyển thành lựa chọn trên hàng "Chọn môn" để người học đổi môn được */
+      if (st.mon && !st.pm) { var ps = dsPm(st.cap, st.lop, st.mon); if (ps.length === 1) { st.pm = ps[0]; st.mon = ""; } } }
     veChon();
   })();
   g.KKLUYEN = { docSo: docSo, docPS: docPS, ganBang: ganBang, taoPhien: taoPhien, chanDoan: chanDoan, tao: tao, cdNen: cdNen, phien: function () { return P; } };
