@@ -1209,6 +1209,7 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 .tb-doc .lv-gh.le5 em{display:inline}.tb-doc .lv-gh.le5 .lv-all{display:none}
 .tb-doc .rowline{gap:6px}
 .pg-ctl+.tbwrap{margin-top:10px}
+.pg-ctl+.grid,.pg-ctl+.note{margin-top:14px}
 @media(min-width:701px){.tb-doc td:nth-child(3){white-space:nowrap}.tb-doc td:nth-child(4){width:1%}.tb-doc td:nth-child(4) .rowline{flex-wrap:nowrap}}
 
 .tb-doc .btn{display:inline-flex;align-items:center;white-space:nowrap}
@@ -3208,7 +3209,7 @@ function viewCatalog(v){
   const dem=k=>CATALOG.filter(b=>(!k||b.level===k)&&typeOK(b)&&qOK(b)).length;
   const gon=!f.level&&!f.q&&!f.mine&&!f.type, nh=nhomSach(list);
   v.innerHTML = `
-  ${pgHead("video","Phân hệ 2 · Video Online",`${f.level?esc(f.level):"Toàn bộ"} · ${list.length} sách video tương tác`,`<button class="btn sm ghost pg-act" id="fQR" title="Quét mã QR in trong sách để mở đúng bài">${icoBtn("qr","Quét mã QR")}</button>`)}
+  ${pgHead("video","Phân hệ 2 · Video Online",`${f.level?esc(f.level):(f.mine&&!S.isAdmin&&myGrade()?esc(myGrade().label):"Toàn bộ")} · ${list.length} sách video tương tác`,`<button class="btn sm ghost pg-act" id="fQR" title="Quét mã QR in trong sách để mở đúng bài">${icoBtn("qr","Quét mã QR")}</button>`)}
   ${f.type!=="NCQ"?`<div class="alertbox pg-tip"><span class="bi">${ICO.star}</span><span><b>Mới:</b> 12 bộ Nâng cao quốc tế (Toán - Khoa học - Tư duy liên môn), mỗi lớp 1 bộ từ Lớp 1 đến Lớp 12, đối chiếu 30 nền giáo dục.</span><button class="btn sm" id="fNcq">Xem 12 bộ</button></div>`:""}
   ${lvStripHTML(f,dem)}
   <div class="controls pg-ctl">
