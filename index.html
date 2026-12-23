@@ -1137,6 +1137,95 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
    Đặt cuối khối để thắng các khai báo phẳng phía trên. */
 @supports (color:color-mix(in srgb,#000,#fff)){.hm-ic,.hm-fi{--pbg:color-mix(in srgb,var(--jade) 11%,var(--card))}.hm-md{--pbg:color-mix(in srgb,var(--lc) 15%,var(--card))}}
 </style>
+<style id="kkTrang">
+/* ===== 23/12/2026 (đợt 2): các màn hình trong trang chính dùng chung một bố cục với Trang chủ =====
+   Đầu trang có ô hình (pgHead), dải 8 ô bậc học (lvStripHTML), nhóm sách theo bậc hoặc theo lớp (nhomSach), biểu tượng nét thay emoji (icoBtn). */
+.bi{display:inline-block;flex:none;width:1.15em;height:1.15em;margin-right:.42em;vertical-align:-.22em}
+.bi svg{display:block;width:100%;height:100%}
+.bi-e{margin:0 0 0 .32em}
+.bi:empty{display:none}
+.badge .bi{width:1em;height:1em;margin-right:.3em;vertical-align:-.16em}
+/* Đầu trang */
+.sec.pg-hd{align-items:center;gap:16px;margin:26px 0 14px}
+.pg-ic{--pbg:var(--chip);box-sizing:border-box;flex:none;width:64px;height:64px;padding:10px;border-radius:20px;background:var(--pbg)}
+.pg-tt{flex:1 1 240px;min-width:0}
+.sec.pg-hd h2{margin:0;padding-left:0;text-wrap:balance}
+.sec.pg-hd h2::before{content:none}
+.pg-hd .pg-act{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.pg-hd .more{min-height:44px}
+.pg-lead{max-width:62em;margin:0 0 14px}
+.alertbox.pg-tip{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin:0 0 14px}
+.pg-tip>.bi{width:22px;height:22px;margin:0;color:var(--gold)}
+.pg-tip>span:not(.bi){flex:1 1 260px;min-width:0}
+.pg-tip .btn{margin-left:auto;min-height:40px;white-space:nowrap}
+/* Dải bậc học: 8 ô đều nhau, một hàng trên máy tính, hai hàng 4 ô trên máy bảng và điện thoại */
+.lv-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.lv-b{--lc:var(--hm3);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:12px 4px 10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--fg);font-family:var(--font-b);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.lv-m{--pbg:var(--card);box-sizing:border-box;flex:none;width:48px;height:48px;margin-bottom:6px;padding:8px;border:2.5px solid var(--lc);border-radius:50%;background:var(--pbg)}
+.lv-b:first-child .lv-m{--pbg:var(--chip);padding:9px;border-color:transparent;border-radius:15px}
+.lv-b b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;font-weight:700;line-height:1.25}
+.lv-b em{font-style:normal;font-size:.8rem;color:var(--fg2);font-variant-numeric:tabular-nums;line-height:1.3}
+.lv-b:hover{border-color:var(--lc)}
+.lv-b.on{border-color:var(--lc);background:var(--chip);box-shadow:inset 0 -4px 0 var(--lc)}
+.lv-b.on em{color:var(--fg);font-weight:600}
+.lv-b:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px}
+.controls.pg-ctl{margin:0 0 4px}
+.pg-ctl select{flex:0 1 auto;max-width:min(100%,19.5em)}
+.pg-ctl input[type=search]{flex:1 1 220px}
+.pg-ctl .btn{display:inline-flex;align-items:center;min-height:42px}
+/* Đầu nhóm sách */
+.lv-gh{--lc:var(--hm3);display:flex;align-items:center;gap:10px;min-height:44px;margin:26px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lv-gm{--pbg:var(--card);box-sizing:border-box;flex:none;width:42px;height:42px;padding:6.5px;border:2.5px solid var(--lc);border-radius:50%;background:var(--pbg)}
+.lv-gd{flex:none;width:6px;height:26px;border-radius:3px;background:var(--lc)}
+.lv-gh h3,.lv-gh>b{margin:0;font-family:var(--font-d);font-size:1.25rem;font-weight:700;line-height:1.25;color:var(--navy)}
+.lv-gh em{font-style:normal;font-size:.88rem;color:var(--fg2);white-space:nowrap}
+.lv-gh .lv-all{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:0 2px;border:0;background:none;color:var(--lapis);font-family:var(--font-b);font-size:.9rem;font-weight:650;white-space:nowrap;cursor:pointer}
+.lv-all::after{content:"";flex:none;width:.5em;height:.5em;margin-left:.5em;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.lv-all:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.lv-all:focus-visible{outline:3px solid var(--gold-hi);outline-offset:2px;border-radius:6px}
+/* Trang tổng: mỗi bậc một dãy đủ 2 hàng (4, 3, 2 cột) hoặc 3 thẻ trên điện thoại; nút "Xem cả" chỉ hiện khi còn thẻ ẩn */
+.grid.bk.lv-cap{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lv-cap>.bkcard:nth-child(n+9){display:none}
+.lv-gh:has(.lv-all) em{display:none}
+.lv-gh.le8 em{display:inline}.lv-gh.le8 .lv-all{display:none}
+@media(max-width:1059px){.grid.bk.lv-cap{grid-template-columns:repeat(3,minmax(0,1fr))}.lv-cap>.bkcard:nth-child(n+7){display:none}
+  .lv-gh.le8 em{display:none}.lv-gh.le8 .lv-all{display:inline-flex}.lv-gh.le6 em{display:inline}.lv-gh.le6 .lv-all{display:none}}
+@media(max-width:860px){.lv-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:739px){.grid.bk.lv-cap{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-cap>.bkcard:nth-child(n+5){display:none}
+  .lv-gh.le6 em{display:none}.lv-gh.le6 .lv-all{display:inline-flex}.lv-gh.le4 em{display:inline}.lv-gh.le4 .lv-all{display:none}}
+@media(max-width:560px){.sec.pg-hd{gap:12px;margin-top:20px}.pg-ic{width:52px;height:52px;padding:8px;border-radius:16px}.sec.pg-hd h2{font-size:1.4rem;line-height:1.2}
+  .pg-hd .pg-act,.pg-hd .more{margin-left:0}.pg-ctl select,.pg-ctl .btn{flex:1 1 100%;max-width:100%;justify-content:center}.pg-tip .btn{margin-left:0}
+  .lv-strip{gap:6px}.lv-b{padding:10px 2px 8px}.lv-m{width:42px;height:42px;padding:6.5px;margin-bottom:5px}.lv-b b{font-size:.84rem}
+  .lv-gh{margin-top:22px}.lv-gh h3,.lv-gh>b{font-size:1.12rem}}
+@media(max-width:479px){.grid.bk.lv-cap{grid-template-columns:minmax(0,1fr)}.lv-cap>.bkcard:nth-child(n+4){display:none}
+  .lv-gh.le4 em{display:none}.lv-gh.le4 .lv-all{display:inline-flex}.lv-gh.le3 em{display:inline}.lv-gh.le3 .lv-all{display:none}}
+/* Kho tài liệu: bảng chia nhóm; trang tổng bày 5 dòng đầu mỗi bậc; màn hình hẹp thì mỗi dòng là một thẻ */
+.tb-doc .tb-g th{padding:8px 12px;border-bottom:1px solid var(--line);font-size:1rem;font-weight:400}
+.tb-doc .lv-gh{min-height:0;margin:0;padding:0;border:0}
+.tb-doc .lv-gh>b{font-size:1.08rem}
+.tb-doc .lv-gm{width:36px;height:36px;padding:5px;border-width:2px}
+.tb-doc .lv-gh .lv-all{min-height:36px}
+.tb-cap tr:nth-child(n+7){display:none}
+.tb-doc .lv-gh.le5 em{display:inline}.tb-doc .lv-gh.le5 .lv-all{display:none}
+.tb-doc .rowline{gap:6px}
+.pg-ctl+.tbwrap{margin-top:10px}
+@media(min-width:701px){.tb-doc td:nth-child(3){white-space:nowrap}.tb-doc td:nth-child(4){width:1%}.tb-doc td:nth-child(4) .rowline{flex-wrap:nowrap}}
+
+.tb-doc .btn{display:inline-flex;align-items:center;white-space:nowrap}
+.lv-meta{display:flex;flex-wrap:wrap;gap:4px 16px}
+@media(max-width:700px){
+  .tb-doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tb-doc,.tb-doc tbody,.tb-doc tr.tb-g,.tb-doc .tb-g th{display:block}
+  .tb-doc tr:not(.tb-g){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;border-bottom:1px solid var(--line)}
+  .tb-cap tr:not(.tb-g):nth-child(n+7){display:none}
+  table.tb.tb-doc td{display:block;padding:0;border:0}
+  .tb-doc td:nth-child(1),.tb-doc td:nth-child(4){grid-column:1/-1}
+  .tb-doc td:nth-child(4){margin-top:6px}
+  .tb-doc tbody:has(.tb-g) .tb-lv{display:none}.tb-doc .tb-lv br{display:none}.tb-doc .tb-lv::after{content:" · "}
+  .tb-doc .btn.sm{min-height:40px;padding:8px 12px}}
+@media print{.lv-cap>.bkcard{display:flex!important}.tb-cap tr{display:table-row!important}.lv-all,.lv-strip,.pg-ctl,.pg-act{display:none!important}}
+@supports (color:color-mix(in srgb,#000,#fff)){.pg-ic{--pbg:color-mix(in srgb,var(--jade) 11%,var(--card))}.lv-m,.lv-gm{--pbg:color-mix(in srgb,var(--lc) 15%,var(--card))}.lv-b:first-child .lv-m{--pbg:color-mix(in srgb,var(--jade) 11%,var(--card))}.lv-b.on{background:color-mix(in srgb,var(--lc) 13%,var(--card))}}
+</style>
 </head>
 <body>
 <a class="kkskip" href="#view">Bỏ qua, tới nội dung chính</a>
@@ -2387,7 +2476,7 @@ function viewNgoaiNgu(v){
     {id:"ja", name:"Tiếng Nhật", ico:"compass", desc:"Lộ trình JLPT N5 → N3: bảng chữ, ngữ pháp, nghe hiểu và luyện đề.", soon:true}
   ];
   v.innerHTML=`
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 5 · Ngoại ngữ</div><h2 style="margin:0">Ngoại ngữ trên KK-EDU</h2></div></div>
+  ${pgHead("lang","Phân hệ 5 · Ngoại ngữ","Ngoại ngữ trên KK-EDU")}
   <p class="note" style="max-width:52em">Cùng phương pháp 2.0: tài liệu chuẩn, video dừng để hỏi, thi thử đề ngẫu nhiên và chấm tự động. Đã mở Tiếng Anh (phân hệ IELTS) và Tiếng Trung (140 bài giao tiếp tương tác, học tuần tự); Tiếng Nhật đang biên soạn.</p>
   <div class="lang2" style="margin-top:14px">${kkLangCard("en")}${kkLangCard("zh")}</div>
   <p style="margin:14px 0 0"><a href="#about_nn" style="color:var(--navy2);font-weight:600" onclick="event.preventDefault();go({name:'about',code:'nn'})">So sánh hai chương trình và câu hỏi thường gặp →</a></p>
@@ -2797,6 +2886,13 @@ const ICO = (() => {
     okc:   w('<circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8 5.2-5.6"/>'),
     target:w('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'),
     chev:  w('<path d="m9 6 6 6-6 6"/>'),
+    // 23/12/2026 (đợt 2): biểu tượng nét thay cho hình emoji ở nút và nhãn
+    qr:    w('<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/>'),
+    lock:  w('<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>'),
+    film:  w('<rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M7.5 4.5v15M16.5 4.5v15M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/>'),
+    user:  w('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>'),
+    clock: w('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+    star:  w('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="currentColor"/>'),
   };
 })();
 /* ---------- Hình dẫn đường 48x48 của Trang chủ (23/12/2026): nét mực, mảng màu nhạt, điểm nhấn vàng.
@@ -2824,7 +2920,12 @@ const PIC = (() => {
     dual: w('<rect class="t" x="5" y="8" width="22" height="27" rx="3.5"/><rect x="5" y="8" width="22" height="27" rx="3.5"/><path d="M10 15.5h12M10 21h7M10 26.5h7"/><rect class="bg" x="21" y="18" width="22" height="23" rx="3.5"/><rect x="21" y="18" width="22" height="23" rx="3.5"/><path d="M30.7 27.6l-2.8 5.3M33.3 27.6l2.8 5.3"/><circle class="af" cx="32" cy="25" r="3"/><circle cx="27" cy="35" r="2.2"/><circle cx="37" cy="35" r="2.2"/>'),
     ask: w('<path class="t" d="M9 7h30a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-8 7v-7H9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z"/><path d="M9 7h30a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H22l-8 7v-7H9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4zM19.5 15a4.5 4.5 0 1 1 6.6 4c-1.3.7-2.1 1.5-2.1 3"/><circle class="f" cx="24" cy="25.6" r="1.4"/><circle class="afr" cx="38" cy="36" r="7"/><path class="k" d="M35.8 33v6M40.2 33v6"/>'),
     steps: w('<path class="t" d="M6 41v-9h11v-9h11v-9h12v27z"/><path d="M6 41v-9h11v-9h11v-9h12v27M4 41h40"/><path class="a" d="M7 24c2.5-8.5 9-14.5 18.5-16.5M20.7 4.6l5.3 2.7-2.9 5"/>'),
-    gauge: w('<path class="t" d="M7 35a17 17 0 0 1 34 0z"/><path d="M7 35a17 17 0 0 1 34 0M4 35h40M24 18v3.5M12 23l2.3 2.3"/><path class="a" d="M34 21.25A17 17 0 0 1 41 35" stroke-width="3.4"/><path d="M24 35l8.6-8.4" stroke-width="2.6"/><circle class="f" cx="24" cy="35" r="2.8"/>')
+    gauge: w('<path class="t" d="M7 35a17 17 0 0 1 34 0z"/><path d="M7 35a17 17 0 0 1 34 0M4 35h40M24 18v3.5M12 23l2.3 2.3"/><path class="a" d="M34 21.25A17 17 0 0 1 41 35" stroke-width="3.4"/><path d="M24 35l8.6-8.4" stroke-width="2.6"/><circle class="f" cx="24" cy="35" r="2.8"/>'),
+    // 23/12/2026 (đợt 2): đầu trang Ngoại ngữ, Gói học, Giới thiệu và ô "Tất cả" của dải bậc học
+    lang: w('<path class="t" d="M9 6h17a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H16l-6 5v-5H9a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M9 6h17a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H16l-6 5v-5H9a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4zM12.5 21l5-11.5 5 11.5M14.3 17h6.4"/><path class="bg" d="M24 19h15a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4h-1v5l-6-5h-8a4 4 0 0 1-4-4V23a4 4 0 0 1 4-4z"/><path d="M24 19h15a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4h-1v5l-6-5h-8a4 4 0 0 1-4-4V23a4 4 0 0 1 4-4z"/><path class="a" d="M26 25.5h11M31.5 22.5v3M27 34.5c4.5-1.6 7-4.6 8-9M36 34.5c-3-1.2-5.2-3.4-6.4-6"/>'),
+    key: w('<circle class="t" cx="15" cy="24" r="10"/><circle cx="15" cy="24" r="10"/><path d="M25 24h18M36.5 24v6.5M42.5 24v4.5"/><circle class="af" cx="15" cy="24" r="3.4"/><path class="a" d="M34 8v3M39.5 10.5l-2 2M41.5 16h-3"/>'),
+    compass: w('<circle class="t" cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="18"/><path class="af" d="M24 10.5l5 13.5H19z"/><path d="M24 10.5l5 13.5-5 13.5-5-13.5zM19 24h10"/><circle class="f" cx="24" cy="24" r="1.6"/><path d="M24 3v3M24 42v3M3 24h3M42 24h3"/>'),
+    all: w('<rect class="t" x="6" y="6" width="15" height="15" rx="4"/><rect x="6" y="6" width="15" height="15" rx="4"/><rect x="27" y="6" width="15" height="15" rx="4"/><rect x="6" y="27" width="15" height="15" rx="4"/><rect class="af" x="27" y="27" width="15" height="15" rx="4"/>')
   };
 })();
 /* Đường học 7 bậc ở Trang chủ. o = trạm thấp hơn trạm cao nhất bao nhiêu (px, nhân với --u trong CSS); s = phạm vi của bậc.
@@ -3048,15 +3149,44 @@ function gradeSelectHTML(f,id){
   const groups=LEVELS.filter(L=>!lv||L.key===lv).map(L=>{
     const gs=[...new Set(CATALOG.filter(b=>b.level===L.key).map(b=>b.grade).filter(Boolean))].sort((a,b)=>gradeOrder(a)-gradeOrder(b)||a.localeCompare(b,"vi"));
     const opts=gs.map(g=>`<option ${f.grade===g?"selected":""} value="${esc(g)}">${esc(g)}</option>`).join("");
-    return lv?opts:`<optgroup label="${esc(L.icon+" "+L.short)}">${opts}</optgroup>`;
+    return lv?opts:`<optgroup label="${esc(L.short)}">${opts}</optgroup>`;
   }).join("");
   return `<select id="${id}" aria-label="Lọc theo lớp / độ tuổi / chương trình"><option value="">${head}</option>${groups}</select>`;
 }
 function mineBtnHTML(f,id){
   if(S.isAdmin) return "";
   const g=myGrade();
-  return g?`<button class="btn sm ${f.mine?"pri":"ghost"}" id="${id}" title="Chỉ hiện sách đúng lớp theo năm sinh">🎯 Lớp của tôi (${esc(g.label)})</button>`
-          :`<button class="btn sm ghost" id="${id}">🎯 Khai năm sinh để lọc đúng lớp</button>`;
+  return g?`<button class="btn sm ${f.mine?"pri":"ghost"}" id="${id}" aria-pressed="${f.mine?"true":"false"}" title="Chỉ hiện sách đúng lớp theo năm sinh">${icoBtn("target","Lớp của tôi ("+esc(g.label)+")")}</button>`
+          :`<button class="btn sm ghost" id="${id}">${icoBtn("target","Khai năm sinh để lọc đúng lớp")}</button>`;
+}
+/* ---------- 23/12/2026 (đợt 2): đầu trang, dải bậc học và nhóm sách dùng chung; cùng bộ hình PIC với Trang chủ ---------- */
+const icoBtn=(k,t)=>`<span class="bi">${ICO[k]||""}</span>${t}`;
+function pgHead(pic, eb, h, right){
+  return `<div class="sec pg-hd"><span class="pg-ic">${PIC[pic]||""}</span><div class="pg-tt"><div class="eyebrow">${eb}</div><h2>${h}</h2></div>${right||""}</div>`;
+}
+/* Dải 8 ô: Tất cả + 7 bậc. dem(k) = số sách của bậc k theo các bộ lọc còn lại. */
+function lvStripHTML(f, dem){
+  const on=k=>f.level===k&&!f.mine;
+  const o=(k,pic,ten,i)=>`<button type="button" class="lv-b${on(k)?" on":""}" data-lv="${esc(k)}" aria-pressed="${on(k)?"true":"false"}" style="--lc:var(${i?"--hm"+i:"--lapis"})"><span class="lv-m">${PIC[pic]}</span><b>${esc(ten)}</b><em>${dem(k)}</em></button>`;
+  return `<div class="lv-strip" role="group" aria-label="Lọc theo cấp học">${o("","all","Tất cả",0)}${LEVELS.map((L,i)=>o(L.key,L.slug,L.short,i+1)).join("")}</div>`;
+}
+function bindLvStrip(v, f, rerender){
+  const pick=lv=>{ kkTrack("loc_bac_hoc", {bac:lv||"Tất cả", trang:f===catalogFilter?"video":"tailieu"}); f.level=lv; f.grade=""; f.mine=false; rerender(); const x=[...v.querySelectorAll(".lv-b")].find(b=>b.dataset.lv===lv); if(x) x.focus({preventScroll:true}); };
+  v.querySelectorAll(".lv-b, .lv-all").forEach(b=>b.onclick=()=>pick(b.dataset.lv));
+}
+/* Chia danh sách đã sắp xếp thành nhóm: nhiều bậc thì theo bậc, một bậc nhiều lớp thì theo lớp. */
+function nhomSach(list){
+  const lvs=[...new Set(list.map(b=>b.level))];
+  if(lvs.length>1) return LEVELS.filter(L=>lvs.includes(L.key)).map((L)=>({ten:L.key, pic:L.slug, lv:L.key, i:LEVELS.indexOf(L)+1, ds:list.filter(b=>b.level===L.key)}));
+  const gs=[...new Set(list.map(b=>b.grade||""))];
+  const i=LEVELS.findIndex(L=>L.key===lvs[0])+1;
+  if(gs.length>1) return gs.map(g=>({ten:g||"Khác", pic:"", lv:"", i, ds:list.filter(b=>(b.grade||"")===g)}));
+  return [{ten:"", pic:"", lv:"", i, ds:list}];
+}
+/* Đầu nhóm. gon = trang tổng (mỗi bậc một dãy ngắn, có nút xem cả bậc); dv = "sách" hoặc "đầu sách". */
+function nhomHeadHTML(g, gon, dv, tag, caps){
+  const n=g.ds.length, le=gon?(caps||[8,6,4,3]).filter(c=>n<=c).map(c=>" le"+c).join(""):"";
+  return `<div class="lv-gh${le}" style="--lc:var(--hm${g.i||3})">${g.pic?`<span class="lv-gm">${PIC[g.pic]}</span>`:'<span class="lv-gd"></span>'}<${tag||"h3"}>${esc(g.ten)}</${tag||"h3"}><em>${n} ${dv}</em>${gon?`<button type="button" class="lv-all" data-lv="${esc(g.lv)}">Xem cả ${n} ${dv}</button>`:""}</div>`;
 }
 function bindMineBtn(f,id,rerender){
   const b=$("#"+id); if(!b) return;
@@ -3071,19 +3201,24 @@ function viewCatalog(v){
     (!f.level||b.level===f.level) && (!f.grade||b.grade===f.grade) && (!f.type||(f.type==="NCQ"?/^NCQ-/.test(b.code):f.type==="NC"?(b.type==="NC"&&!/^NCQ-/.test(b.code)):b.type===f.type)) &&
     (!f.q || (b.subject+" "+b.code+" "+(b.grade||"")).toLowerCase().includes(f.q.toLowerCase())));
   list = list.slice().sort((a,b)=> (LEVELS.findIndex(l=>l.key===a.level)-LEVELS.findIndex(l=>l.key===b.level)) || (gradeOrder(a.grade)-gradeOrder(b.grade)) || a.subject.localeCompare(b.subject,"vi"));
+  /* 23/12/2026 (đợt 2): đầu trang có hình, dải 8 ô bậc học thay ô chọn cấp, sách chia nhóm theo bậc hoặc theo lớp.
+     Trang tổng (chưa lọc gì) chỉ bày một dãy ngắn cho mỗi bậc; thẻ vẫn đủ trong trang, CSS ẩn phần sau (.lv-cap). */
+  const typeOK=b=>!f.type||(f.type==="NCQ"?/^NCQ-/.test(b.code):f.type==="NC"?(b.type==="NC"&&!/^NCQ-/.test(b.code)):b.type===f.type);
+  const qOK=b=>!f.q||(b.subject+" "+b.code+" "+(b.grade||"")).toLowerCase().includes(f.q.toLowerCase());
+  const dem=k=>CATALOG.filter(b=>(!k||b.level===k)&&typeOK(b)&&qOK(b)).length;
+  const gon=!f.level&&!f.q&&!f.mine&&!f.type, nh=nhomSach(list);
   v.innerHTML = `
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 2 · Video Online</div><h2 style="margin:0">${f.level?esc(f.level):"Toàn bộ"} · ${list.length} sách video tương tác</h2></div></div>
-  ${f.type!=="NCQ"?`<div class="alertbox" style="margin:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>Mới:</b> 12 bộ Nâng cao quốc tế (Toán - Khoa học - Tư duy liên môn), mỗi lớp 1 bộ từ Lớp 1 đến Lớp 12, đối chiếu 30 nền giáo dục hàng đầu.</span><button class="btn sm" id="fNcq">Xem 12 bộ</button></div>`:""}
-  <div class="controls">
-    <select id="fLevel" aria-label="Lọc theo cấp học"><option value="">Mọi cấp học</option>${LEVELS.map(L=>`<option ${f.level===L.key?"selected":""} value="${esc(L.key)}">${esc(L.short)}</option>`).join("")}</select>
+  ${pgHead("video","Phân hệ 2 · Video Online",`${f.level?esc(f.level):"Toàn bộ"} · ${list.length} sách video tương tác`,`<button class="btn sm ghost pg-act" id="fQR" title="Quét mã QR in trong sách để mở đúng bài">${icoBtn("qr","Quét mã QR")}</button>`)}
+  ${f.type!=="NCQ"?`<div class="alertbox pg-tip"><span class="bi">${ICO.star}</span><span><b>Mới:</b> 12 bộ Nâng cao quốc tế (Toán - Khoa học - Tư duy liên môn), mỗi lớp 1 bộ từ Lớp 1 đến Lớp 12, đối chiếu 30 nền giáo dục.</span><button class="btn sm" id="fNcq">Xem 12 bộ</button></div>`:""}
+  ${lvStripHTML(f,dem)}
+  <div class="controls pg-ctl">
     ${gradeSelectHTML(f,"fGrade")}
     <select id="fType" aria-label="Lọc theo bộ sách"><option value="">Tất cả bộ sách</option><option ${f.type==="Chuẩn"?"selected":""} value="Chuẩn">Bộ chuẩn</option><option ${f.type==="NC"?"selected":""} value="NC">Bộ Nâng cao</option><option ${f.type==="NCQ"?"selected":""} value="NCQ">Bộ Nâng cao quốc tế (mới)</option><option ${f.type==="QT"?"selected":""} value="QT">Bộ Chuẩn quốc tế</option></select>
     <input type="search" id="fQ" placeholder="Tìm môn học, mã sách..." value="${esc(f.q)}">
     ${mineBtnHTML(f,"fMine")}
-    <button class="btn sm ghost" id="fQR" title="Quét mã QR in trong sách để mở đúng bài">📷 Quét mã QR</button>
   </div>
-  <div class="grid bk">${list.map(bookCard).join("")||`<div class="note">Không tìm thấy sách phù hợp.</div>`}</div>`;
-  $("#fLevel").onchange=e=>{f.level=e.target.value; f.grade=""; f.mine=false; viewCatalog(v);};
+  ${list.length?nh.map(g=>`${g.ten?nhomHeadHTML(g,gon,"sách"):""}<div class="grid bk${gon?" lv-cap":""}">${g.ds.map(bookCard).join("")}</div>`).join(""):`<div class="note">Không tìm thấy sách phù hợp.</div>`}`;
+  bindLvStrip(v,f,()=>viewCatalog(v));
   $("#fGrade").onchange=e=>{f.grade=e.target.value; f.mine=false; if(f.grade&&!f.level){ const b0=CATALOG.find(b=>b.grade===f.grade); if(b0) f.level=b0.level; } viewCatalog(v);};
   bindMineBtn(f,"fMine",()=>viewCatalog(v));
   $("#fQR").onclick=openQRScan;
@@ -3098,7 +3233,7 @@ function bookCard(b){
   const al = (!S.isAdmin&&myGrade())?bookAllowed(b):null;
   return `<div class="card click bkcard" data-code="${esc(b.code)}" role="link" tabindex="0" data-kkkey="1">
     <div class="rowline"><span class="badge">${esc(levelOf(b)?levelOf(b).short:b.level)}</span>${/^NCQ-/.test(b.code)?'<span class="badge gold">Nâng cao quốc tế</span><span class="badge ok">Mới</span>':b.type==="NC"?'<span class="badge gold">Nâng cao</span>':b.type==="QT"?'<span class="badge qt">Chuẩn quốc tế</span>':""}
-    ${al?(al.ok?`<span class="badge ok">${al.granted?"Đã được duyệt":"Đúng lớp của bạn"}</span>`:(al.why==="hed"?'<span class="badge">🎓 Cần khai báo trình độ</span>':'<span class="badge">🔒 Cần ADMIN duyệt</span>')):""}
+    ${al?(al.ok?`<span class="badge ok">${al.granted?"Đã được duyệt":"Đúng lớp của bạn"}</span>`:(al.why==="hed"?`<span class="badge">${icoBtn("cap","Cần khai báo trình độ")}</span>`:`<span class="badge">${icoBtn("lock","Cần ADMIN duyệt")}</span>`)):""}
     ${unlocked?(pr? '<span class="badge ok">Trọn bộ</span>':'<span class="badge free">Miễn phí</span>'):`<span class="badge lock">Gói ${esc(KKP.tierShort(b))}</span>`}</div>
     <div class="sub">${esc(b.subject)}</div>
     <div class="code">${esc(b.grade||"")} · ${esc(b.code)}</div>
@@ -3277,8 +3412,7 @@ function viewDash(v){
   const totalDone = entries.reduce((a,x)=>a+Object.values(x.p.lessons||{}).filter(l=>l.done).length,0);
   const avg = (()=>{ const sc=[]; entries.forEach(x=>Object.values(x.p.lessons||{}).forEach(l=>{if(l.total!=null)sc.push(l.total);})); return sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*100):null; })();
   v.innerHTML = `
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Hồ sơ học tập</div><h2 style="margin:0">${esc((S.profile&&S.profile.name)||S.name)}</h2></div>
-    <button class="more" id="pfEdit">${S.profile?"Sửa hồ sơ":"Đăng ký hồ sơ học viên"}</button></div>
+  ${pgHead("gauge","Hồ sơ học tập",esc((S.profile&&S.profile.name)||S.name),`<button class="more" id="pfEdit">${S.profile?"Sửa hồ sơ":"Đăng ký hồ sơ học viên"}</button>`)}
   <div class="statrow" style="margin-bottom:20px">
     <div class="stat"><b>${myGrade()?esc(myGrade().label):"-"}</b><span>lớp theo năm sinh${S.profile?" ("+esc(S.profile.namSinh)+")":""}</span></div>
     <div class="stat"><b>${S.profile?(isVerified()?"✓ Đã xác thực":"Chưa xác thực"):"-"}</b><span>độ tuổi ${S.profile&&!isVerified()?'<a href="#" onclick="event.preventDefault();openVerifyGate()">xác thực ngay</a>':""}</span></div>
@@ -3350,29 +3484,35 @@ function viewTaiLieu(v){
   let list=CATALOG.filter(b=>passMine(f,b)&&(!f.level||b.level===f.level)&&(!f.grade||b.grade===f.grade)&&(!f.q||(b.subject+" "+b.code+" "+(b.grade||"")).toLowerCase().includes(f.q.toLowerCase())));
   list=list.slice().sort((a,b)=>(LEVELS.findIndex(l=>l.key===a.level)-LEVELS.findIndex(l=>l.key===b.level))||(gradeOrder(a.grade)-gradeOrder(b.grade))||a.subject.localeCompare(b.subject,"vi"));
   const nLinked=CATALOG.filter(b=>{const c=S.content[b.code]||{};return sachIdOf(b.code)||c.sachUrl||c.scriptUrl;}).length;
+  /* 23/12/2026 (đợt 2): cùng đầu trang và dải bậc học với Video Online; bảng chia nhóm theo bậc hoặc theo lớp,
+     trang tổng chỉ bày 5 dòng đầu của mỗi bậc (CSS .tb-cap); màn hình hẹp thì mỗi dòng xếp thành một thẻ. */
+  const qOK=b=>!f.q||(b.subject+" "+b.code+" "+(b.grade||"")).toLowerCase().includes(f.q.toLowerCase());
+  const dem=k=>CATALOG.filter(b=>(!k||b.level===k)&&qOK(b)).length;
+  const gon=!f.level&&!f.q&&!f.mine, nh=nhomSach(list);
+  const lockI=`<span class="bi bi-e" role="img" aria-label="cần duyệt">${ICO.lock}</span>`;
+  const row=b=>{const c=S.content[b.code]||{}; const lk=!S.isAdmin&&myGrade()&&!bookAllowed(b).ok;
+    const btns=[
+      sachIdOf(b.code)?`<button class="btn sm" data-pdf="${esc(b.code)}">${icoBtn("book","Sách PDF")}${lk?lockI:""}</button>`:"",
+      c.scriptUrl?`<button class="btn sm" data-kb="${esc(b.code)}">${icoBtn("film","Kịch bản")}${lk?lockI:""}</button>`:"",
+      `<button class="btn sm ghost" data-code="${esc(b.code)}">Trang sách<span class="bi bi-e">${ICO.chev}</span></button>`
+    ].filter(Boolean).join(" ");
+    return `<tr><td><b>${esc(b.subject)}</b>${/^NCQ-/.test(b.code)?' <span class="badge gold">NCQ</span>':b.type==="NC"?' <span class="badge gold">NC</span>':b.type==="QT"?' <span class="badge qt">QT</span>':""}<br><span class="note">${esc(b.code)}</span></td>
+    <td class="note"><span class="tb-lv">${esc(levelOf(b)?levelOf(b).short:b.level)}<br></span>${esc(b.grade||"")}</td>
+    <td class="note">${b.lessons} bài · ${b.diagrams} sơ đồ</td>
+    <td><div class="rowline">${btns}</div></td></tr>`;};
   v.innerHTML=`
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 1 · Kho tài liệu</div><h2 style="margin:0">Sách và kịch bản video · ${list.length} đầu sách</h2></div></div>
-  <p class="note" style="max-width:46em">Mỗi đầu sách gồm <b>Sách PDF (Bộ A)</b> và <b>Kịch bản video có minh họa (Bộ B)</b>. Sách PDF mở ngay trong trình đọc bảo vệ (chỉ xem, không tải); mỗi học viên xem tài liệu <b>đúng lớp theo năm sinh</b>, lớp khác bấm để gửi yêu cầu Quản trị viên.${nLinked?"":" <b>Quản trị viên chưa gắn link</b> - vào Quản trị → Nội dung để dán link chia sẻ."}</p>
-  <div class="controls">
-    <select id="tlLevel" aria-label="Lọc theo cấp học"><option value="">Mọi cấp học</option>${LEVELS.map(L=>`<option ${f.level===L.key?"selected":""} value="${esc(L.key)}">${esc(L.short)}</option>`).join("")}</select>
+  ${pgHead("books","Phân hệ 1 · Kho tài liệu",`Sách và kịch bản video · ${list.length} đầu sách`,`<button class="btn sm ghost pg-act" id="tlQR" title="Quét mã QR in trong sách để mở đúng bài">${icoBtn("qr","Quét mã QR")}</button>`)}
+  <p class="note pg-lead">Mỗi đầu sách có <b>Sách PDF (Bộ A)</b> và <b>Kịch bản video có minh họa (Bộ B)</b>. Sách mở trong trình đọc bảo vệ (chỉ xem, không tải), <b>đúng lớp theo năm sinh</b>; lớp khác bấm để gửi yêu cầu Quản trị viên.${nLinked?"":" <b>Quản trị viên chưa gắn link</b> - vào Quản trị → Nội dung để dán link chia sẻ."}</p>
+  ${lvStripHTML(f,dem)}
+  <div class="controls pg-ctl">
     ${gradeSelectHTML(f,"tlGrade")}
     <input type="search" id="tlQ" placeholder="Tìm môn học, mã sách..." value="${esc(f.q)}">
     ${mineBtnHTML(f,"tlMine")}
-    <button class="btn sm ghost" id="tlQR" title="Quét mã QR in trong sách để mở đúng bài">📷 Quét mã QR</button>
   </div>
-  <div class="tbwrap"><table class="tb"><thead><tr><th>Tài liệu</th><th>Cấp / Lớp</th><th>Quy mô</th><th>Mở tài liệu</th></tr></thead><tbody>
-  ${list.map(b=>{const c=S.content[b.code]||{}; const lk=!S.isAdmin&&myGrade()&&!bookAllowed(b).ok;
-    const btns=[
-      sachIdOf(b.code)?`<button class="btn sm" data-pdf="${esc(b.code)}">📖 Sách PDF${lk?" 🔒":""}</button>`:"",
-      c.scriptUrl?`<button class="btn sm" data-kb="${esc(b.code)}">🎬 Kịch bản${lk?" 🔒":""}</button>`:"",
-      `<button class="btn sm ghost" data-code="${esc(b.code)}">Trang sách →</button>`
-    ].filter(Boolean).join(" ");
-    return `<tr><td><b>${esc(b.subject)}</b>${/^NCQ-/.test(b.code)?' <span class="badge gold">NCQ</span>':b.type==="NC"?' <span class="badge gold">NC</span>':b.type==="QT"?' <span class="badge qt">QT</span>':""}<br><span class="note">${esc(b.code)}</span></td>
-    <td class="note">${esc(levelOf(b)?levelOf(b).short:b.level)}<br>${esc(b.grade||"")}</td>
-    <td class="note">${b.lessons} bài · ${b.diagrams} sơ đồ</td>
-    <td><div class="rowline">${btns}</div></td></tr>`;}).join("")}
-  </tbody></table></div>`;
-  $("#tlLevel").onchange=e=>{f.level=e.target.value; f.grade=""; f.mine=false; viewTaiLieu(v);};
+  ${list.length?`<div class="tbwrap"><table class="tb tb-doc"><thead><tr><th scope="col">Tài liệu</th><th scope="col">Cấp / Lớp</th><th scope="col">Quy mô</th><th scope="col">Mở tài liệu</th></tr></thead>
+  ${nh.map(g=>`<tbody${gon?' class="tb-cap"':""}>${g.ten?`<tr class="tb-g"><th colspan="4" scope="colgroup">${nhomHeadHTML(g,gon,"đầu sách","b",[5])}</th></tr>`:""}${g.ds.map(row).join("")}</tbody>`).join("")}
+  </table></div>`:`<div class="note">Không tìm thấy tài liệu phù hợp.</div>`}`;
+  bindLvStrip(v,f,()=>viewTaiLieu(v));
   $("#tlGrade").onchange=e=>{f.grade=e.target.value; f.mine=false; if(f.grade&&!f.level){ const b0=CATALOG.find(b=>b.grade===f.grade); if(b0) f.level=b0.level; } viewTaiLieu(v);};
   bindMineBtn(f,"tlMine",()=>viewTaiLieu(v));
   $("#tlQR").onclick=openQRScan;
@@ -3417,16 +3557,16 @@ function viewLive(v){
     return `<div class="card">
       <div class="rowline"><span class="badge">${esc(c.cap||"Mọi cấp")}</span><span class="badge gold">${esc(c.mon||"")}</span>${soon?'<span class="badge ok">Sắp vào lớp</span>':""}</div>
       <h3 style="margin:.4em 0 .2em">${esc(c.ten)}</h3>
-      <div class="meta">👨‍🏫 ${esc(c.gv||"Giáo viên KK-EDU")} · 🕐 ${c.start?fmtClassTime(c.start,c.phut):"Lịch linh hoạt"}</div>
+      <div class="meta lv-meta"><span>${icoBtn("user",esc(c.gv||"Giáo viên KK-EDU"))}</span><span>${icoBtn("clock",c.start?fmtClassTime(c.start,c.phut):"Lịch linh hoạt")}</span></div>
       ${c.mota?`<div class="note" style="margin-top:6px">${esc(c.mota)}</div>`:""}
       <div class="rowline" style="margin-top:12px">
-        ${reg?'<span class="badge ok">✓ Đã đăng ký</span>':`<button class="btn pri sm regBtn" data-id="${esc(c.id)}">Đăng ký chỗ</button>`}
-        ${c.link?`<a class="btn ${soon?"gold":"ghost"} sm" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(c.link)}">▶ Vào lớp (${c.link.includes("meet.google")?"Google Meet":c.link.includes("zoom")?"Zoom":"trực tuyến"})</a>`:'<span class="note">Link lớp sẽ hiện trước giờ học</span>'}
+        ${reg?'<span class="badge ok">${icoBtn("okc","Đã đăng ký")}</span>':`<button class="btn pri sm regBtn" data-id="${esc(c.id)}">Đăng ký chỗ</button>`}
+        ${c.link?`<a class="btn ${soon?"gold":"ghost"} sm" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(c.link)}">${icoBtn("playf","")}Vào lớp (${c.link.includes("meet.google")?"Google Meet":c.link.includes("zoom")?"Zoom":"trực tuyến"})</a>`:'<span class="note">Link lớp sẽ hiện trước giờ học</span>'}
       </div>
     </div>`;
   };
   v.innerHTML=`
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 3 · Giáo viên dạy Online</div><h2 style="margin:0">Lớp học trực tuyến</h2></div></div>
+  ${pgHead("teach","Phân hệ 3 · Giáo viên dạy Online","Lớp học trực tuyến")}
   <p class="note" style="max-width:46em">Học trực tiếp với giáo viên qua Google Meet / Zoom. Đăng ký chỗ để giữ suất và nhận nhắc lịch; đến giờ học bấm "Vào lớp". Kết hợp với Video Online: xem bài giảng tương tác trước, vào lớp để được chữa bài và hỏi đáp sâu.</p>
   ${kkPhotoStrip("live")}
   ${up.length?`<div class="grid lv" style="grid-template-columns:repeat(auto-fill,minmax(310px,1fr))">${up.map(card).join("")}</div>`
@@ -3618,7 +3758,7 @@ function viewAbout(v){
     <p class="note">KK-EDU đang chạy ở giai đoạn thử nghiệm (pilot). Học liệu mang tính bổ trợ, không thay thế sách giáo khoa được phê duyệt; kết quả chấm điểm mang tính tham khảo tự học.</p>
   </div>`;
   v.innerHTML=`
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Mô hình giáo dục số thử nghiệm</div><h2 style="margin:0">Giới thiệu & Hướng dẫn KK-EDU</h2></div></div>
+  ${pgHead("compass","Mô hình giáo dục số thử nghiệm","Giới thiệu & Hướng dẫn KK-EDU")}
   <div class="tabbar">${TABS.map(([id,lb])=>`<button data-t="${id}" class="${aboutTab===id?"on":""}">${lb}</button>`).join("")}</div>
   <div id="aboutBody" class="abwrap">${C[aboutTab]||C.gt}</div>`;
   v.querySelectorAll(".tabbar button").forEach(b=>b.onclick=()=>{ aboutTab=b.dataset.t; try{ history.replaceState(null,"","#about"+(aboutTab==="gt"?"":"_"+aboutTab)); }catch(e){} viewAbout(v); const tb=v.querySelector(".tabbar"); if(tb) tb.scrollIntoView({block:"nearest"}); });
@@ -5429,7 +5569,7 @@ function viewExams(v){
   const code=S.examBook||null;
   const books=CATALOG.filter(b=>b.level!=="Mầm non").filter(b=>S.isAdmin||!myGrade()||bookAllowed(b).ok);
   v.innerHTML=`
-  <div class="sec" style="margin-top:26px"><div><div class="eyebrow">Phân hệ 4 · Kiểm tra - Đánh giá</div><h2 style="margin:0">Trung tâm Kiểm tra</h2></div></div>
+  ${pgHead("exam","Phân hệ 4 · Kiểm tra - Đánh giá","Trung tâm Kiểm tra")}
   <div class="card" style="margin-bottom:16px"><div class="note" style="line-height:1.8">
     <b>Cách đánh giá của KK-EDU (khoa học đo lường giáo dục):</b> đề được rút tự động từ ngân hàng câu hỏi của chính các bài đã học theo <b>ma trận chuẩn</b> - phủ đều các chương, ~65% câu nhớ-hiểu và ~35% câu vận dụng (thang Bloom). Mỗi học sinh nhận một đề trộn riêng nhưng cùng độ khó. <b>Lần làm đầu là điểm chính thức</b>, các lần sau là luyện tập. Điều kiện dự thi: hoàn thành ≥70% số bài trong phạm vi. Nộp bài mới xem được đáp án, giải thích và gợi ý ôn lại đúng bài - đúng phút.<br>
     <b>Điểm năm học</b> = 30% quá trình + 20% trung bình cuối chương + 20% giữa năm + 30% cuối năm · Đạt ≥70 · Giỏi ≥80 · Xuất sắc ≥90. Tiểu học chỉ ghi nhận Hoàn thành / Hoàn thành tốt, không xếp hạng. Mầm non quan sát, không thi.
@@ -7370,7 +7510,7 @@ function viewPlans(v){
     <div class="note" style="min-height:3.2em">${desc}</div>
     <ul class="qtlist"><li>${n(t)} đầu sách${t==="pt"?" (mở đúng lớp theo năm sinh)":""}, học trọn bộ mọi bài</li><li>Video tương tác, kiểm tra thành thạo, Sổ ôn tập, Báo cáo tuần</li><li>Sách PDF kèm theo (chỉ xem)</li><li>${who}</li></ul>
     ${act?`<div class="feedback good">Đang dùng - còn ${x.days} ngày (đến ${esc(KKP.fmtDay(x.exp))})</div><button class="btn ghost" data-buy="${t}">Gia hạn thêm 1 năm</button>`:btn(t)}</div>`; };
-  v.innerHTML=`<div class="sec" style="margin-top:26px"><div><div class="eyebrow">KK-EDU GIA SƯ SỐ</div><h2 style="margin:0">${KKP.SALE_OFF?"Gói học":"Gói học và bảng giá"}</h2></div><button class="more" id="plCode">Tôi có mã kích hoạt →</button></div>
+  v.innerHTML=`${pgHead("key","KK-EDU GIA SƯ SỐ",KKP.SALE_OFF?"Gói học":"Gói học và bảng giá",`<button class="more" id="plCode">Tôi có mã kích hoạt →</button>`)}
   <p class="note" style="max-width:60em">Mọi người đều <b>học thử miễn phí ${trialN()} bài đầu</b> của từng sách đúng lớp và <b>Thi thử miễn phí</b> không giới hạn. Gói 1 năm mở trọn bộ mọi sách của bậc${KKP.SALE_OFF?`. <b>Thanh toán trực tuyến đang tạm ngưng</b>, bảng giá sẽ công bố lại sau; gói được mở bằng mã kích hoạt do Quản trị viên cấp.`:`; thanh toán VietQR, kích hoạt tự động trong vài giây, mã kích hoạt gửi về email.`}</p>
   <div class="grid plans">
     ${card("pt","Từ Nhà trẻ đến lớp 12: toàn bộ sách Chuẩn và Nâng cao đúng lớp của người học; tự chuyển lớp khi lên năm học mới (cần gia hạn).","Xếp lớp theo năm sinh, dưới 16 tuổi cần phụ huynh đồng ý")}
