@@ -43,12 +43,20 @@ từng thành phần. Các thành phần này thuộc về chủ sở hữu củ
      Transformers.js, Apache License 2.0): ĐANG TẮT. Trang không nạp mô hình
      và thư viện này.
 
-6. DỊCH VỤ HẠ TẦNG (dùng theo điều khoản dịch vụ của nhà cung cấp)
+6. MÔ HÌNH AI
+   - Trợ giảng AI và các tính năng AI ở phần Ngoại ngữ (tạo bài luyện, gợi ý
+     chấm bài viết, bài nói) dùng mô hình Llama của Meta (hiện là Llama 3.3),
+     chạy trên Cloudflare Workers AI, theo Llama 3.3 Community License
+     Agreement và chính sách sử dụng của Meta:
+     https://developer.meta.com/ai/llama3_3/license/
+     Built with Llama.
+
+7. DỊCH VỤ HẠ TẦNG (dùng theo điều khoản dịch vụ của nhà cung cấp)
    - Google Firebase (Authentication, Cloud Firestore)
    - Cloudflare (mạng phân phối, Workers, Workers AI)
    - GitHub Pages
 
-7. TÊN RIÊNG VÀ NHÃN HIỆU
+8. TÊN RIÊNG VÀ NHÃN HIỆU
    Tên kì thi, tên sản phẩm, tên tổ chức được nhắc trong bài học (ví dụ IELTS,
    HSK) thuộc về chủ sở hữu của chúng, chỉ được nhắc để người học nhận biết.
    KK-EDU không liên kết với và không được các tổ chức này bảo trợ.
