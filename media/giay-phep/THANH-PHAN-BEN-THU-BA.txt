@@ -1,0 +1,56 @@
+KK-EDU GIA SƯ SỐ - THÀNH PHẦN CỦA BÊN THỨ BA VÀ GHI NHẬN GIẤY PHÉP
+Cập nhật: 23/12/2026
+
+Phần mềm, giao diện, học liệu, kịch bản, sơ đồ, câu hỏi và video của KK-EDU do
+tác giả Nguyễn Duy Điển xây dựng và giữ quyền tác giả. Tệp này liệt kê những
+thành phần KHÔNG thuộc quyền của KK-EDU mà trang có dùng, kèm giấy phép của
+từng thành phần. Các thành phần này thuộc về chủ sở hữu của chúng.
+
+1. PHÔNG CHỮ (đặt tại /media/fonts/, kèm nguyên văn giấy phép)
+   - Be Vietnam Pro      SIL Open Font License 1.1   LICENSE-be-vietnam-pro.txt
+   - Noto Serif          SIL Open Font License 1.1   LICENSE-noto-serif.txt
+   - Playfair Display    SIL Open Font License 1.1   LICENSE-playfair-display.txt
+
+2. THƯ VIỆN NHÚNG TRONG TRANG
+   - Hanzi Writer 3.7.0 (trang Tiếng Trung: vẽ và luyện nét chữ Hán)
+     Tác giả: David Chanin (chanind) và những người đóng góp. Giấy phép MIT.
+     Nguồn: https://github.com/chanind/hanzi-writer
+     Dòng tiêu đề của thư viện được giữ nguyên trong mã nhúng.
+
+3. THƯ VIỆN NẠP TỪ MẠNG PHÂN PHỐI (không sửa đổi, tệp gốc giữ nguyên ghi chú bản quyền)
+   - Firebase JavaScript SDK 10.14.1 (đăng nhập, lưu tiến độ)      Apache License 2.0
+   - PDF.js 3.11.174 (đọc sách PDF ngay trên trang)                 Apache License 2.0
+   - jsQR 1.4.0 (quét mã QR)                                        Apache License 2.0
+   - pako 2.1.0 (giải nén gói bài học)                              MIT và Zlib
+   - qrcode-generator 1.4.4 (tạo mã QR)                             MIT
+   - QRCode.js 1.0.0 (tạo mã QR)                                    MIT
+
+4. DỮ LIỆU NẠP TỪ MẠNG PHÂN PHỐI
+   - hanzi-writer-data 2.0: dữ liệu nét chữ Hán, lấy từ dự án Make Me a Hanzi,
+     dựng từ phông Arphic PL KaitiM GB và Arphic PL UKai.
+     Copyright 1999 Arphic Technology Co., Ltd., copyright 2016 Shaunak Kishore.
+     Giấy phép: Arphic Public License.
+     Nguồn: https://github.com/chanind/hanzi-writer-data
+
+5. GIỌNG ĐỌC
+   - Giọng đọc trong bài học là giọng tiếng Việt có sẵn của trình duyệt và hệ
+     điều hành trên máy người học (ví dụ Microsoft Nam Minh, Hoài My, Google,
+     Linh). KK-EDU không phân phối các giọng này.
+   - Giọng Đám mây (chỉ khi Quản trị viên bật): Microsoft Azure Speech, dùng
+     theo điều khoản dịch vụ của Microsoft.
+   - Giọng AI chạy trong trình duyệt (mô hình Meta MMS-TTS tiếng Việt, giấy
+     phép CC BY-NC 4.0, chỉ cho mục đích phi thương mại; thư viện
+     Transformers.js, Apache License 2.0): ĐANG TẮT. Trang không nạp mô hình
+     và thư viện này.
+
+6. DỊCH VỤ HẠ TẦNG (dùng theo điều khoản dịch vụ của nhà cung cấp)
+   - Google Firebase (Authentication, Cloud Firestore)
+   - Cloudflare (mạng phân phối, Workers, Workers AI)
+   - GitHub Pages
+
+7. TÊN RIÊNG VÀ NHÃN HIỆU
+   Tên kì thi, tên sản phẩm, tên tổ chức được nhắc trong bài học (ví dụ IELTS,
+   HSK) thuộc về chủ sở hữu của chúng, chỉ được nhắc để người học nhận biết.
+   KK-EDU không liên kết với và không được các tổ chức này bảo trợ.
+
+Liên hệ về bản quyền: xem mục Pháp lý trên www.kk-edu.com.
