@@ -1966,7 +1966,7 @@ function openRegister(){
   </div>
   <div id="rgGrade" class="note" style="margin-bottom:6px"></div>
   <div id="rgGuard"></div>
-  <label class="cbox" id="rgConsentBox"><input type="checkbox" id="rgConsent"><span>Tôi đồng ý để KK-EDU xử lý các dữ liệu tối thiểu (họ tên, năm sinh, email, tiến độ học) cho đúng mục đích học tập, theo Nghị định 13/2023/NĐ-CP. Dữ liệu không chia sẻ cho bên thứ ba; có thể tự xóa toàn bộ trong mục Học tập. <a href="#about" onclick="closeModal()">Xem chính sách</a>.</span></label>
+  <label class="cbox" id="rgConsentBox"><input type="checkbox" id="rgConsent"><span>Tôi đồng ý để KK-EDU xử lý các dữ liệu tối thiểu (họ tên, năm sinh, email, tiến độ học) cho đúng mục đích học tập, theo Luật Bảo vệ dữ liệu cá nhân năm 2025. Dữ liệu không chia sẻ cho bên thứ ba; có thể tự xóa toàn bộ trong mục Học tập. <a href="#about" onclick="closeModal()">Xem chính sách</a>.</span></label>
   <div class="note" style="margin-bottom:8px">Sang năm học mới, tài khoản <b>tự lên lớp theo năm sinh</b> - toàn bộ hồ sơ, xác thực và tiến độ được kế thừa, không phải đăng ký lại.</div>
   <div class="mrow"><button class="btn pri" id="rgOk">Tạo tài khoản</button><button class="btn" id="rgGg">Đăng ký nhanh với Google</button><button class="btn ghost" id="rgNo">Đóng</button></div>
   <div id="rgFb"></div>`,{lock:true});
@@ -1974,7 +1974,7 @@ function openRegister(){
     const y=Number($("#rgYear").value); const g=y?gradeFromBirthYear(y):null;
     $("#rgGrade").innerHTML=g?`→ Lớp được xếp (năm học ${AY}-${AY+1}): <b>${esc(g.label)}</b>`:"";
     const minor=y&&(AY-y)<16;
-    $("#rgGuard").innerHTML=minor?`<label class="cbox" id="rgGdBox"><input type="checkbox" id="rgGd"><span>Tôi là cha mẹ / người giám hộ của người học, trực tiếp đăng ký và đồng ý cho con sử dụng KK-EDU (Điều 20, NĐ 13/2023/NĐ-CP về dữ liệu cá nhân của trẻ em).</span></label>`:"";
+    $("#rgGuard").innerHTML=minor?`<label class="cbox" id="rgGdBox"><input type="checkbox" id="rgGd"><span>Tôi là cha mẹ / người giám hộ của người học, trực tiếp đăng ký và đồng ý cho con sử dụng KK-EDU (Điều 24 Luật Bảo vệ dữ liệu cá nhân năm 2025 về dữ liệu cá nhân của trẻ em).</span></label>`:"";
   };
   $("#rgYear").onchange=upd; upd();
   $("#rgNo").onclick=closeModal;
@@ -1989,7 +1989,7 @@ function openRegister(){
     if(!g){ formErr("rgYear","Hãy chọn năm sinh hợp lệ."); return; }
     if(pw.length<8){ formErr("rgPass","Mật khẩu cần tối thiểu 8 ký tự."); return; }
     const gd=$("#rgGd"); if(gd&&!gd.checked){ needTick("rgGd","Người học dưới 16 tuổi: cha mẹ / người giám hộ cần tích ô xác nhận này trước khi tạo tài khoản."); return; }
-    if(!$("#rgConsent").checked){ needTick("rgConsent","Bạn cần đọc và tích ô đồng ý xử lý dữ liệu (NĐ 13/2023) trước khi tạo tài khoản."); return; }
+    if(!$("#rgConsent").checked){ needTick("rgConsent","Bạn cần đọc và tích ô đồng ý xử lý dữ liệu (Luật Bảo vệ dữ liệu cá nhân 2025) trước khi tạo tài khoản."); return; }
     try{
       const cred=await S.fb.auth().createUserWithEmailAndPassword(em, pw);
       kkTrack("dang_ky_thanh_cong", {lop:(g&&g.label)||""});
@@ -2007,7 +2007,7 @@ function openRegister(){
     const g=y?gradeFromBirthYear(y):null;
     if(!g){ formErr("rgYear","Chọn năm sinh trước khi đăng ký với Google."); return; }
     const gd=$("#rgGd"); if(gd&&!gd.checked){ needTick("rgGd","Người học dưới 16 tuổi: cha mẹ / người giám hộ cần tích ô xác nhận này trước khi tạo tài khoản."); return; }
-    if(!$("#rgConsent").checked){ needTick("rgConsent","Bạn cần đọc và tích ô đồng ý xử lý dữ liệu (NĐ 13/2023) trước khi đăng ký với Google."); return; }
+    if(!$("#rgConsent").checked){ needTick("rgConsent","Bạn cần đọc và tích ô đồng ý xử lý dữ liệu (Luật Bảo vệ dữ liệu cá nhân 2025) trước khi đăng ký với Google."); return; }
     try{
       const cred=await S.fb.auth().signInWithPopup(new S.fb.auth.GoogleAuthProvider());
       applyFbUser(S.fb.auth().currentUser);
@@ -2022,7 +2022,7 @@ async function doLogout(){
 }
 async function deleteAccount(){
   modal(`<h3>Xóa tài khoản & toàn bộ dữ liệu?</h3>
-  <p class="note">Theo quyền của bạn trong Nghị định 13/2023/NĐ-CP, thao tác này xóa vĩnh viễn: hồ sơ học viên, tiến độ học, đăng ký lớp, yêu cầu mở lớp và tài khoản đăng nhập. Không thể hoàn tác.</p>
+  <p class="note">Theo quyền của bạn trong Luật Bảo vệ dữ liệu cá nhân năm 2025, thao tác này xóa vĩnh viễn: hồ sơ học viên, tiến độ học, đăng ký lớp, yêu cầu mở lớp và tài khoản đăng nhập. Không thể hoàn tác.</p>
   <div class="mrow"><button class="btn pri" id="daYes" style="background:#a33">Xóa vĩnh viễn</button><button class="btn ghost" id="daNo">Hủy</button></div><div id="daFb"></div>`);
   $("#daNo").onclick=closeModal;
   $("#daYes").onclick=async()=>{
@@ -2044,11 +2044,11 @@ function renderFooterContact(){
   $("#ftContact").innerHTML = bits.join(" · ");
 }
 
-/* ---------- Đồng ý xử lý dữ liệu (NĐ 13/2023/NĐ-CP) ---------- */
+/* ---------- Đồng ý xử lý dữ liệu (Luật Bảo vệ dữ liệu cá nhân 2025) ---------- */
 function maybeConsent(){
   if(S.consent) return;
   $("#consentHost").innerHTML = `<div class="consent" role="region" aria-label="Thông báo về dữ liệu cá nhân"><div class="in">
-    <div style="flex:1;min-width:240px"><b>Bảo vệ dữ liệu cá nhân.</b> KK-EDU lưu tiến độ học và kết quả bài làm của bạn để phục vụ chính việc học (Nghị định 13/2023/NĐ-CP). Dữ liệu không chia sẻ cho bên thứ ba. Bạn có thể xóa bất cứ lúc nào trong mục Học tập.</div>
+    <div style="flex:1;min-width:240px"><b>Bảo vệ dữ liệu cá nhân.</b> KK-EDU lưu tiến độ học và kết quả bài làm của bạn để phục vụ chính việc học (Luật Bảo vệ dữ liệu cá nhân năm 2025). Dữ liệu không chia sẻ cho bên thứ ba. Bạn có thể xóa bất cứ lúc nào trong mục Học tập.</div>
     <button class="btn pri" id="csOk">Đồng ý lưu tiến độ</button>
     <button class="btn ghost" id="csNo">Chỉ duyệt xem</button>
   </div></div>`;
@@ -2107,7 +2107,7 @@ function openProfileForm(onDone){
     const y=Number($("#pfYear").value); const g=y?gradeFromBirthYear(y):null;
     $("#pfGrade").innerHTML=g?`→ Lớp được xếp: <b>${esc(g.label)}</b>`:"";
     const minor=y&&(AY-y)<16;
-    $("#pfGuard").innerHTML=minor?`<label class="cbox" id="pfGdBox"><input type="checkbox" id="pfGd" ${p.guardian?"checked":""}><span>Tôi là cha mẹ / người giám hộ của người học và đồng ý cho con sử dụng KK-EDU, bao gồm việc lưu tiến độ học tập (Điều 20, Nghị định 13/2023/NĐ-CP về dữ liệu cá nhân của trẻ em).</span></label>`:"";
+    $("#pfGuard").innerHTML=minor?`<label class="cbox" id="pfGdBox"><input type="checkbox" id="pfGd" ${p.guardian?"checked":""}><span>Tôi là cha mẹ / người giám hộ của người học và đồng ý cho con sử dụng KK-EDU, bao gồm việc lưu tiến độ học tập (Điều 24 Luật Bảo vệ dữ liệu cá nhân năm 2025 về dữ liệu cá nhân của trẻ em).</span></label>`:"";
   };
   $("#pfYear").onchange=upd; upd();
   $("#pfNo").onclick=closeModal;
@@ -2152,7 +2152,7 @@ function openAgeGate(b){
 }
 /* ---------- Xác thực độ tuổi 3 lớp ----------
    Lớp 1: tự khai năm sinh (khóa sau khi được xác thực - đổi là mất xác thực)
-   Lớp 2: dưới 16 tuổi bắt buộc cha mẹ/người giám hộ xác nhận (NĐ 13/2023)
+   Lớp 2: dưới 16 tuổi bắt buộc cha mẹ/người giám hộ xác nhận (Luật Bảo vệ dữ liệu cá nhân 2025)
    Lớp 3: xác thực danh tính - admin đối chiếu giấy tờ rồi bấm Xác thực (thành viên)
            hoặc cấp Mã xác thực 1 lần gắn đúng năm sinh (khách) */
 function verifyState(){
@@ -3448,7 +3448,7 @@ function viewDash(v){
     <button class="btn" id="expBtn">Tải xuống dữ liệu (JSON)</button>
     <button class="btn ghost" id="delBtn">Xóa toàn bộ tiến độ</button>
     ${(S.mode==="firebase"&&S.uid)?`<button class="btn ghost" id="delAcct" style="color:var(--bad);border-color:var(--bad)">Xóa tài khoản & toàn bộ dữ liệu</button>`:""}
-  </div><div class="note" style="margin-top:8px">Theo Nghị định 13/2023/NĐ-CP, bạn có quyền truy cập, chỉnh sửa và xóa dữ liệu cá nhân của mình bất cứ lúc nào.</div></div>`;
+  </div><div class="note" style="margin-top:8px">Theo Luật Bảo vệ dữ liệu cá nhân năm 2025, bạn có quyền xem, chỉnh sửa và yêu cầu xóa dữ liệu cá nhân của mình bất cứ lúc nào.</div></div>`;
   kkDashLang($("#dashLang"));
   v.querySelectorAll(".bkcard").forEach(c=> c.onclick=()=>go({name:"book", code:c.dataset.code}));
   $("#pfEdit").onclick=()=>openProfileForm(()=>viewDash(v));
@@ -3680,7 +3680,7 @@ function viewAbout(v){
       <div><h4>Chương trình Việt Nam</h4><p><b>Căn cứ:</b> yêu cầu cần đạt của Chương trình giáo dục mầm non và Chương trình giáo dục phổ thông 2018 (Thông tư 32/2018/TT-BGDĐT và các văn bản sửa đổi) do Bộ Giáo dục và Đào tạo ban hành. Bậc đại học trở lên theo chuẩn chương trình đào tạo và Khung trình độ quốc gia Việt Nam.</p><p><b>KK-EDU làm gì:</b> lấy yêu cầu cần đạt làm đích, rồi tự viết lời giảng, ví dụ, câu hỏi, bài tập và hình vẽ. Không chép sách giáo khoa, sách bài tập hay đề thi của bất kì đơn vị nào.</p></div>
       <div><h4>Phương pháp quốc tế</h4><p><b>Căn cứ:</b> cách dạy và học của 30 nền giáo dục, tìm hiểu qua tài liệu công khai của các cơ quan giáo dục và hai kì khảo sát PISA 2022, TIMSS 2023.</p><p><b>KK-EDU làm gì:</b> chỉ tham khảo ý tưởng và phương pháp, rồi đúc thành 23 cách học mang tên riêng của KK-EDU. Không dùng lời văn, bài tập, hình ảnh hay tên thương mại của chương trình nào.</p></div>
       <div><h4>Cách biên soạn</h4><p>Tác giả Nguyễn Duy Điển đặt yêu cầu và quy tắc soạn. Bản nháp được soạn có hỗ trợ của công cụ trí tuệ nhân tạo, qua máy kiểm tra về cấu trúc và về việc không chép lại nguồn khác. Tác giả đọc, sửa, quyết định nội dung cuối cùng và duyệt từng bộ sách trước khi đưa lên. Hồ sơ của quá trình này được lưu lại.</p></div>
-      <div><h4>Thơ, truyện, bài hát trong bài</h4><p><b>Nguyên tắc:</b> bài nào dạy hoặc nhắc một bài thơ, truyện, bài hát thì ghi rõ tên tác phẩm và tên tác giả ở dòng <b>Tác phẩm trong bài</b>. Tác phẩm dân gian ghi là dân gian.</p><p><b>KK-EDU làm gì:</b> chỉ nêu tên, giới thiệu và tóm ý bằng lời của mình để người học tìm đọc, tìm nghe bản chính thức. Không chép lại lời thơ, lời truyện, lời bài hát của tác giả khác.</p></div>
+      <div><h4>Thơ, truyện, bài hát trong bài</h4><p><b>Nguyên tắc:</b> bài nào dạy hoặc nhắc một bài thơ, truyện, bài hát thì ghi rõ tên tác phẩm và tên tác giả ở dòng <b>Tác phẩm trong bài</b>. Tác phẩm dân gian ghi là dân gian.</p><p><b>KK-EDU làm gì:</b> nêu tên, giới thiệu và tóm ý bằng lời của mình để người học tìm đọc, tìm nghe bản chính thức. Không chép lại cả bài, cả đoạn hay lời bài hát của tác giả khác. Khi bài học cần phân tích một câu thơ, câu văn thì chỉ dẫn câu ngắn đó, có ghi tên tác phẩm và tác giả (trích dẫn hợp lí theo Điều 25 Luật Sở hữu trí tuệ).</p></div>
     </div>
     <p class="note">Khối <b>Học liệu GIA SƯ SỐ</b> trong mỗi bài giảng được đưa lên dần theo từng lô đã duyệt. Học liệu mang tính bổ trợ, không thay thế sách giáo khoa được phê duyệt. Nếu bạn cho rằng một nội dung trên KK-EDU trùng với tác phẩm của mình, hãy báo qua kênh liên hệ ở cuối trang: KK-EDU sẽ kiểm tra và gỡ nội dung có vấn đề.</p>
     <h3>Quy tắc chấm điểm bài học</h3>
@@ -3734,7 +3734,7 @@ function viewAbout(v){
     <h3 style="margin-top:0">Vì sao phải xác thực?</h3>
     <p>KK-EDU áp dụng nguyên tắc <b>"tuổi nào lớp đó"</b>: nội dung, cách hỏi và cách chấm được thiết kế riêng cho từng độ tuổi, nên hệ thống cần biết đúng năm sinh của người học. Xác thực gồm 3 lớp, từ đơn giản đến chặt chẽ:</p>
     <p><b>Lớp 1 - Khai báo năm sinh.</b> Bắt buộc trước khi vào học; hệ thống tự xếp lớp. Sau khi được xác thực, ô năm sinh bị <b>khóa</b> - đổi năm sinh đồng nghĩa mất trạng thái xác thực và phải xác thực lại, nên không thể "đổi tuổi để nhảy lớp".</p>
-    <p><b>Lớp 2 - Xác nhận của cha mẹ/người giám hộ.</b> Người học dưới 16 tuổi bắt buộc có người lớn tích ô đồng ý theo Điều 20, Nghị định 13/2023/NĐ-CP về dữ liệu cá nhân của trẻ em.</p>
+    <p><b>Lớp 2 - Xác nhận của cha mẹ/người giám hộ.</b> Người học dưới 16 tuổi bắt buộc có người lớn tích ô đồng ý theo Điều 24 Luật Bảo vệ dữ liệu cá nhân năm 2025 về dữ liệu cá nhân của trẻ em.</p>
     <p><b>Lớp 3 - Xác thực danh tính (khi Quản trị bật chế độ bắt buộc).</b> Hai cách, chọn một:</p>
     <p style="padding-left:14px">• <b>Gửi giấy tờ:</b> chụp giấy khai sinh / thẻ học sinh / CCCD (che dãy số) gửi Quản trị viên qua ${esc(S.settings.contactZalo?("Zalo "+S.settings.contactZalo):(S.settings.contactEmail||"kênh liên hệ ở cuối trang"))}. Quản trị viên đối chiếu và bấm Xác thực - nhãn "✓ Đã xác thực" gắn vào tài khoản, chỉ Quản trị viên gỡ được.</p>
     <p style="padding-left:14px">• <b>Mã xác thực một lần:</b> Quản trị viên cấp mã dạng <b>KX-năm sinh-6 ký tự</b> gắn cố định với năm sinh của bạn. Nhập mã sai năm sinh là bị từ chối; mã lưu trên hệ thống dưới dạng băm SHA-256 nên không ai đọc trộm được.</p>
@@ -3752,9 +3752,11 @@ function viewAbout(v){
   C.pl=`
   <div class="card">
     <h3 style="margin-top:0">Bản quyền</h3>
-    <p>Toàn bộ nội dung (sách, kịch bản, sơ đồ, câu hỏi, video) thuộc bản quyền của tác giả <b>Nguyễn Duy Điển</b>, hợp pháp trên toàn thế giới. Mọi hình thức sao chép, phát tán khi chưa được phép đều vi phạm pháp luật về sở hữu trí tuệ. <b>Sách PDF được mã hóa, đóng dấu bản quyền và chỉ đọc trong trình đọc bảo vệ</b> (không tải - không sao chép - không bôi đen, watermark mang tên người đang xem). Video có watermark động mang định danh người xem để truy vết phát tán.</p>
-    <h3>Dữ liệu cá nhân - Nghị định 13/2023/NĐ-CP</h3>
-    <p>Nền tảng chỉ xử lý dữ liệu tối thiểu: tên hiển thị, năm sinh (để xếp lớp), email đăng nhập (với thành viên), tiến độ - kết quả học và thi, lựa chọn khảo sát - nhằm phục vụ chính việc học. Không chia sẻ cho bên thứ ba. Người học dưới 16 tuổi phải có sự đồng ý của cha mẹ/người giám hộ (Điều 20). Bạn có quyền xem, tải xuống và <b>xóa toàn bộ dữ liệu kèm tài khoản</b> bất cứ lúc nào trong mục Học tập. Giấy tờ gửi để xác thực chỉ dùng đối chiếu, không lưu trên hệ thống. Câu hỏi gửi Trợ lý KK-EDU mà kho hướng dẫn chưa có câu trả lời được lưu <b>ẩn danh</b> (không kèm tài khoản, địa chỉ IP hay thiết bị; email và số điện thoại trong câu được che) để bổ sung hướng dẫn. Dữ liệu thành viên lưu trên hạ tầng đám mây với luật truy cập máy chủ: mỗi người chỉ đọc - ghi được dữ liệu của chính mình.</p>
+    <p>Toàn bộ nội dung do KK-EDU biên soạn (sách, kịch bản, sơ đồ, câu hỏi, video) thuộc bản quyền của tác giả <b>Nguyễn Duy Điển</b>, hợp pháp trên toàn thế giới: quyền tác giả phát sinh từ khi tác phẩm được sáng tạo và thể hiện dưới hình thức vật chất nhất định (Điều 6 Luật Sở hữu trí tuệ), được bảo hộ tại Việt Nam và các nước thành viên Công ước Berne. Câu trích ngắn từ tác phẩm của tác giả khác (có ghi tên ở dòng Tác phẩm trong bài) và các thành phần mã nguồn mở thuộc về chủ sở hữu của chúng. Mọi hình thức sao chép, phát tán khi chưa được phép đều vi phạm pháp luật về sở hữu trí tuệ.<b>Sách PDF được mã hóa, đóng dấu bản quyền và chỉ đọc trong trình đọc bảo vệ</b> (không tải - không sao chép - không bôi đen, watermark mang tên người đang xem). Video có watermark động mang định danh người xem để truy vết phát tán.</p>
+    <h3>Dữ liệu cá nhân - Luật Bảo vệ dữ liệu cá nhân năm 2025</h3>
+    <p>Nền tảng chỉ xử lý dữ liệu tối thiểu: tên hiển thị, năm sinh (để xếp lớp), email đăng nhập (với thành viên), tiến độ - kết quả học và thi, lựa chọn khảo sát - nhằm phục vụ chính việc học. Không chia sẻ cho bên thứ ba. Người học dưới 16 tuổi phải có sự đồng ý của cha mẹ/người giám hộ (Điều 24 của Luật).Bạn có quyền xem, tải xuống và <b>xóa toàn bộ dữ liệu kèm tài khoản</b> bất cứ lúc nào trong mục Học tập. Giấy tờ gửi để xác thực chỉ dùng đối chiếu, không lưu trên hệ thống. Câu hỏi gửi Trợ lý KK-EDU mà kho hướng dẫn chưa có câu trả lời được lưu <b>ẩn danh</b> (không kèm tài khoản, địa chỉ IP hay thiết bị; email và số điện thoại trong câu được che) để bổ sung hướng dẫn. Dữ liệu thành viên lưu trên hạ tầng đám mây với luật truy cập máy chủ: mỗi người chỉ đọc - ghi được dữ liệu của chính mình. Căn cứ: Luật số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP, có hiệu lực từ 01/01/2026. Xem đầy đủ ở <a href="/chinh-sach-rieng-tu/">Chính sách quyền riêng tư</a>.</p>
+    <h3>Trí tuệ nhân tạo trên KK-EDU</h3>
+    <p>KK-EDU nói rõ những chỗ có dùng trí tuệ nhân tạo (AI), theo yêu cầu minh bạch của Luật Trí tuệ nhân tạo năm 2025: Trợ giảng AI và Trợ lý trả lời câu hỏi; giọng đọc AI; AI gợi ý chấm bài viết, bài nói ở phần Ngoại ngữ; bản nháp học liệu được soạn có hỗ trợ của công cụ AI rồi do tác giả đọc, sửa và duyệt. Kết quả do AI gợi ý chỉ để tham khảo khi tự học, không phải kết quả đánh giá chính thức của nhà trường; quyết định cuối cùng thuộc về con người. KK-EDU không dùng AI để theo dõi khuôn mặt, cảm xúc hay hành vi của người học.</p>
     <h3>Tính chất thử nghiệm</h3>
     <p class="note">KK-EDU đang chạy ở giai đoạn thử nghiệm (pilot). Học liệu mang tính bổ trợ, không thay thế sách giáo khoa được phê duyệt; kết quả chấm điểm mang tính tham khảo tự học.</p>
   </div>`;
@@ -5806,7 +5808,7 @@ const SURVEY_QS=[
 function openCourseSurvey(b){
   const old=LS.get("survey_"+b.code, null);
   modal(`<div class="eyebrow">Khảo sát chất lượng · ${esc(b.subject)} ${esc(b.grade||b.level)}</div><h3>Ý kiến của bạn</h3>
-  <div class="note" style="margin-bottom:10px">1 = Hoàn toàn không đồng ý · 5 = Hoàn toàn đồng ý. Kết quả chỉ tác giả xem được, phục vụ cải tiến nội dung (NĐ 13/2023).</div>
+  <div class="note" style="margin-bottom:10px">1 = Hoàn toàn không đồng ý · 5 = Hoàn toàn đồng ý. Kết quả chỉ tác giả xem được, phục vụ cải tiến nội dung (Luật Bảo vệ dữ liệu cá nhân 2025).</div>
   ${SURVEY_QS.map((q,i)=>`<div style="margin:10px 0"><div style="font-size:.92rem;margin-bottom:5px">${i+1}. ${esc(q)}</div>
     <div class="rowline" data-sq="${i}">${[1,2,3,4,5].map(v=>`<button class="btn sm ${old&&old.a&&old.a[i]===v?"pri":"ghost"}" data-v="${v}" style="min-width:40px">${v}</button>`).join("")}</div></div>`).join("")}
   <div class="fld"><label for="svTxt">Góp ý thêm (không bắt buộc)</label><textarea id="svTxt" maxlength="600">${old?esc(old.gopY||""):""}</textarea></div>
@@ -6049,7 +6051,7 @@ function cbKB(){
    a:`Sau khi đăng ký, hệ thống gửi email xác minh - mở hộp thư và bấm liên kết. Chưa nhận được? Vào mục <b>Học tập</b> có nút "Gửi lại email".`,
    acts:[{l:"Mở Học tập", go:"dash"}]},
   {id:"xoatk", k:"xoa tai khoan xoa du lieu quyen rieng tu huy tai khoan",
-   a:`Vào <b>Học tập</b> → nút <b>"Xóa tài khoản & toàn bộ dữ liệu"</b> - xóa vĩnh viễn hồ sơ, tiến độ, điểm thi và tài khoản đăng nhập, đúng quyền của bạn theo Nghị định 13/2023/NĐ-CP. Không thể hoàn tác.`,
+   a:`Vào <b>Học tập</b> → nút <b>"Xóa tài khoản & toàn bộ dữ liệu"</b> - xóa vĩnh viễn hồ sơ, tiến độ, điểm thi và tài khoản đăng nhập, đúng quyền của bạn theo Luật Bảo vệ dữ liệu cá nhân năm 2025. Không thể hoàn tác.`,
    acts:[{l:"Mở Học tập", go:"dash"}]},
   {id:"khach", k:"khach khong dang ky hoc khong can tai khoan guest",
    a:`Không đăng ký vẫn học được: tiến độ lưu trên trình duyệt đang dùng. Hạn chế của Khách: không đồng bộ thiết bị khác, không gửi được yêu cầu mở lớp trực tuyến. Hiện bạn đang là <b>${cbRole()}</b>.`,
@@ -6138,7 +6140,7 @@ function cbKB(){
   {id:"mamnon", chip:"Mầm non & Tiểu học", k:"mam non tre nho khong cham diem quan sat tieu hoc xep hang con toi be",
    a:`<b>Mầm non</b>: chế độ "người lớn hỗ trợ" - câu hỏi chạm tranh, không chấm điểm, không thi; sau bài có Bảng quan sát 3 mức cho cha mẹ, và được miễn học tuần tự. <b>Tiểu học</b>: có điểm để tự theo dõi nhưng không xếp hạng; học bạ ghi Hoàn thành/Hoàn thành tốt.`},
   {id:"nd13", k:"du lieu ca nhan nghi dinh 13 an toan bao mat thong tin tre em duoi 16 quyen xoa",
-   a:`KK-EDU chỉ xử lý dữ liệu tối thiểu (tên, năm sinh, email, tiến độ học) cho đúng việc học - không chia sẻ bên thứ ba. Dưới 16 tuổi bắt buộc cha mẹ xác nhận (Điều 20, NĐ 13/2023/NĐ-CP). Bạn xem - tải xuống - xóa toàn bộ dữ liệu bất cứ lúc nào trong mục Học tập. Câu hỏi Trợ lý chưa trả lời được lưu ẩn danh để bổ sung hướng dẫn. Chi tiết ở tab "Pháp lý & bản quyền".`,
+   a:`KK-EDU chỉ xử lý dữ liệu tối thiểu (tên, năm sinh, email, tiến độ học) cho đúng việc học - không chia sẻ bên thứ ba. Dưới 16 tuổi bắt buộc cha mẹ xác nhận (Điều 24 Luật Bảo vệ dữ liệu cá nhân 2025). Bạn xem - tải xuống - xóa toàn bộ dữ liệu bất cứ lúc nào trong mục Học tập. Câu hỏi Trợ lý chưa trả lời được lưu ẩn danh để bổ sung hướng dẫn. Chi tiết ở tab "Pháp lý & bản quyền".`,
    acts:[{l:"Đọc Pháp lý & bản quyền", go:"about"}]},
   {id:"theodoicon", k:"theo doi con xem tien do cua con phu huynh kiem tra con hoc",
    a:`Mở mục <b>Học tập</b> trên chính thiết bị con học: điểm từng bài, tiến độ từng sách, Học bạ năm học. Mầm non có thêm Bảng quan sát 3 mức sau mỗi bài.`,
@@ -7373,7 +7375,7 @@ function adminHelp(el){
     <li><b>Đặt giá:</b> giá mặc định 0 = toàn bộ miễn phí để chạy thử; đặt giá riêng từng sách khi bắt đầu bán. 10 bài đầu của sách đúng lớp luôn học thử được (đổi số bài: trường <code>trialLessons</code> trong settings/main).</li>
     <li><b>Duyệt đơn:</b> người mua quét QR → bấm "Tôi đã chuyển khoản" → đơn hiện ở thẻ <b>Người mua</b> → bạn đối soát app ngân hàng → Xác nhận đã nhận tiền. Các cách kích hoạt khác: xem khung "Kích hoạt gói học cho khách" ở trên.</li>
     <li><b>Phân quyền:</b> ai mở trang bằng tài khoản được bạn chia sẻ quyền Biên tập đều là Quản trị; thành viên tổ chức là Học viên đồng bộ đám mây; khách công khai học ở chế độ lưu trên máy.</li>
-    <li><b>Kiểm soát độ tuổi:</b> người học phải đăng ký hồ sơ năm sinh trước khi vào học; hệ thống tự xếp lớp theo năm học (sinh ${academicYear()-12} học Lớp 7). Học sinh chỉ học đúng lớp mình; yêu cầu mở lớp khác hiện ở thẻ "Học viên & Phê duyệt" để bạn duyệt/từ chối. Dưới 16 tuổi bắt buộc cha mẹ xác nhận đồng ý (NĐ 13/2023).</li>
+    <li><b>Kiểm soát độ tuổi:</b> người học phải đăng ký hồ sơ năm sinh trước khi vào học; hệ thống tự xếp lớp theo năm học (sinh ${academicYear()-12} học Lớp 7). Học sinh chỉ học đúng lớp mình; yêu cầu mở lớp khác hiện ở thẻ "Học viên & Phê duyệt" để bạn duyệt/từ chối. Dưới 16 tuổi bắt buộc cha mẹ xác nhận đồng ý (Luật Bảo vệ dữ liệu cá nhân 2025).</li>
     <li><b>Xác thực độ tuổi (3 lớp):</b> mặc định TẮT khi thí điểm. Khi bật ở "Cài đặt" (Bắt buộc xác thực), học viên chỉ học thử 10 bài đầu; từ bài 11 cần ADMIN bấm "✓ Xác thực" trên hồ sơ (sau khi xem giấy khai sinh/thẻ HS qua Zalo-Email) hoặc nhập Mã xác thực độ tuổi KX-... bạn cấp ở thẻ "Học viên & Phê duyệt" (mã này không mở gói học). Xác thực gắn với năm sinh - đổi năm sinh là mất xác thực.</li>
     <li><b>Kho PDF bài học (Bộ A):</b> thư mục gom sẵn <code>FINAL_2.0\\_UPLOAD-GDRIVE\\SACH</code> trên máy bạn - kéo thả 1 lần vào Google Drive cá nhân, bấm Chia sẻ thư mục → "Bất kỳ ai có liên kết", rồi nhờ Claude "quét Drive gắn link sách" - 220 link được gắn tự động.</li>
   </ol>
