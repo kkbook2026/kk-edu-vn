@@ -36,8 +36,8 @@ từng thành phần. Các thành phần này thuộc về chủ sở hữu củ
    - Giọng đọc trong bài học là giọng tiếng Việt có sẵn của trình duyệt và hệ
      điều hành trên máy người học (ví dụ Microsoft Nam Minh, Hoài My, Google,
      Linh). KK-EDU không phân phối các giọng này.
-   - Giọng Đám mây (chỉ khi Quản trị viên bật): Microsoft Azure Speech, dùng
-     theo điều khoản dịch vụ của Microsoft.
+   - Giọng nam Đám mây (khi máy chủ giọng đọc đang bật): Microsoft Azure
+     Speech, dùng theo điều khoản dịch vụ của Microsoft.
    - Giọng AI chạy trong trình duyệt (mô hình Meta MMS-TTS tiếng Việt, giấy
      phép CC BY-NC 4.0, chỉ cho mục đích phi thương mại; thư viện
      Transformers.js, Apache License 2.0): ĐANG TẮT. Trang không nạp mô hình
