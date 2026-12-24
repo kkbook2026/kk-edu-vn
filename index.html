@@ -956,6 +956,13 @@ footer.ft .in a{display:inline-block;padding:4px 2px}
 .gssbar label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;cursor:pointer}
 .gssbar input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px}
 @media (max-width:700px){.gssbar{position:static;box-shadow:none}}
+.gsslobar{border-top:1px dashed var(--line);margin:2px 12px 0;padding:10px 2px 12px}
+.gsslobar label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.5;cursor:pointer;margin-top:8px}
+.gsslobar input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:2px}
+.gsslobar .btn,#phlCard .btn{min-height:44px}
+#gssList.locky .gssls:not(.ky){display:none}
+.phlkq{margin:8px 0 0;padding-left:20px;font-size:.88rem;color:var(--fg2)}
+.phlkq li{margin:2px 0;overflow-wrap:anywhere}
 .gssng2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
 .gssng2>div{border:1px solid var(--line);border-radius:var(--r-m);padding:12px 14px}
 .gssng2 h4{margin:0 0 6px;font-size:.98rem}
@@ -6518,20 +6525,35 @@ function viewAdmin(v){
 /* 18/12/2026 (bản 4.1): thẻ Học liệu GIA SƯ SỐ - tác giả xem, sửa, duyệt và phát hành từng bộ sách theo lô; bên dưới là bảng dẫn chứng 30 nền giáo dục.
    Bản nháp nằm trong kho riêng, chỉ tài khoản Quản trị đọc được qua máy chủ (/api/admin/gss). Người học chỉ thấy khối học liệu sau khi tác giả bấm
    "Duyệt và phát hành": máy chủ ghi biên bản duyệt vào kho (hồ sơ quá trình sáng tạo), rồi trình duyệt của tác giả đưa gói bài học mới lên Firestore. */
-const GSSA={lo:null, code:null, d:null, sua:new Set(), bo:new Set(), dv:{}, mo:null, tim:"", busy:false};
+/* 24/12/2026: bài giảng gốc sửa trong kho chỉ tới người học khi gói bài học được phát hành lại. Danh sách các bộ cần phát hành lại
+   và "dấu" của từng bộ do tools/phap-ly/ds_phat_hanh_lai.py của kho nội dung ghi vào giữa hai dấu KK-PHL (không sửa tay). */
+/*KK-PHL*/const KK_PHL={"ngay":"2026-12-23","bo":{"CS-CN-9":"d006a8dd","CS-DL-8":"5274efb2","CS-DL-9":"13019c98","CS-GDCD-7":"8af7ec3a","CS-GDCD-9":"c9fc4f2d","CS-HDTN-9":"3b5a80d6","CS-KHTN-7":"c310c55a","CS-LS-8":"a41f3a93","CS-NV-6":"1ed16ba5","CS-NV-7":"1fc85f49","CS-NV-8":"5ccef11f","CS-NV-9":"e2aac02a","CS-TIN-7":"d8751be0","CS-TIN-9":"80139955","DH-ANQP":"0bd59de6","DH-BC":"7c1b2143","DH-DL":"59446ee5","DH-DVXH":"859849ae","DH-GD":"fa76d507","DH-IT":"8cbf8fc7","DH-KD":"7daa5f81","DH-KT":"c6dd5576","DH-KTXD":"262977ca","DH-MT":"36e8955d","DH-NV":"1994f70e","DH-PL":"a15ff41a","DH-TY":"3038bc6b","DH-XH":"5ba20ccb","MN-NN-34":"f97222b0","MN-NN-45":"d69ce328","MN-NN-56":"1b5711be","MN-NN-NT":"4de58cba","MN-NT-34":"1343c00d","MN-TC-34":"e58ca291","MN-TC-56":"f4a1bce7","MN-TM-34":"2e2d45d7","MN-TM-45":"eb8ee650","MN-TM-56":"70d11a95","MN-TM-NT":"f646c7c5","MN-TX-45":"92584b8e","NC-CS-6":"582ae6f0","NC-CS-9":"bc12f330","NC-TH-2":"b9839dd1","NC-TH-5":"04e344a8","PT-AN-11":"8a1125d7","PT-DL-11":"d58310e1","PT-DL-12":"fe89ce82","PT-HDTN-10":"60caeca5","PT-HDTN-11":"c5262e2e","PT-KTPL-10":"aa6e9e76","PT-KTPL-11":"4d52258f","PT-KTPL-12":"f4a2061a","PT-LS-11":"699e2702","PT-NV-10":"a9f486ee","PT-NV-11":"8ee4f723","PT-NV-12":"cfd6f26f","PT-QPAN-10":"27eda9d0","PT-QPAN-11":"3f023c4e","PT-TIN-10":"1dafcb6d","PT-TIN-11":"19489fb7","QT-DH-AI":"811c9dc5","QT-DH-BV":"811c9dc5","QT-DH-DS":"811c9dc5","QT-DH-GT":"811c9dc5","QT-DH-KHDL":"1137b422","QT-DH-KT":"811c9dc5","QT-DH-VHT":"811c9dc5","QT-DH-XS":"811c9dc5","QT-THS-CS":"c642c7be","QT-THS-HT":"811c9dc5","QT-THS-ML":"811c9dc5","QT-THS-QT":"811c9dc5","QT-TS-AIKH":"811c9dc5","QT-TS-BY":"811c9dc5","QT-TS-GD":"811c9dc5","QT-TS-LN":"811c9dc5","TH-AN-1":"ca995da1","TH-AN-2":"8300cb50","TH-AN-3":"d0f6394c","TH-AN-4":"15fc7e15","TH-AN-5":"1c676d03","TH-DD-3":"d9afa4eb","TH-GDTC-5":"ee2eae9d","TH-HDTN-1":"e3b60e58","TH-HDTN-2":"99385ddc","TH-TA-5":"72cda42d","TH-TNXH-1":"379b39d3","TH-TV-1":"dff4ca2f","TH-TV-2":"7480abcb","TH-TV-3":"1c7e99bd","TH-TV-4":"947e524c","TH-TV-5":"dab7a812","THS-UD":"07046449","TS-NL":"f6441d80"}};/*/KK-PHL*/
+const PHL={tt:null, busy:false};
+/* Dấu của một gói: băm FNV-1a 32 bit của chuỗi "mã bài@ngày sửa|..." xếp theo mã bài, chỉ tính các bài có trường sua_goc. */
+function gssDau(P){ const a=((P&&P.lessons)||[]).filter(L=>L&&L.sua_goc&&L.sua_goc.ngay).map(L=>L.ma+"@"+L.sua_goc.ngay).sort().join("|"); let h=0x811c9dc5; for(let i=0;i<a.length;i++){ h^=a.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return ("0000000"+h.toString(16)).slice(-8); }
+const GSSA={lo:null, code:null, d:null, sua:new Set(), bo:new Set(), dv:{}, mo:null, tim:"", busy:false, loCk:new Set(), loMsg:{}, redraw:null};
 const gssLuc=s=>{ try{ const d=new Date(s); return isNaN(d)?"":d.toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"}); }catch(e){ return ""; } };
 const gssNgay=s=>/^\d{4}-\d{2}-\d{2}/.test(s||"")?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4):"";
 function adminM5050(el){
   let the=23; try{ the=Object.keys(KK5050.LK).length; }catch(e){}
   el.innerHTML = `<div class="gssad">
-    <div class="card"><h3 style="margin-top:0">Học liệu GIA SƯ SỐ: duyệt theo lô</h3>
-      <p class="note" style="font-size:.92rem;max-width:64em">Mỗi bài giảng được soạn thêm một khối học liệu gồm ba ý cốt lõi, một hoạt động và hai bài tập: một bài theo <b>Chương trình Việt Nam</b>, một bài theo <b>Phương pháp quốc tế</b>. Bản nháp chỉ tài khoản Quản trị thấy. Tác giả đọc, sửa chỗ cần sửa, bỏ khối không dùng, rồi bấm <b>Duyệt và phát hành</b>. Lúc đó người học mới thấy khối học liệu, và biên bản duyệt (thời điểm, các bài đã sửa, các bài đã bỏ) được ghi vào kho làm hồ sơ quá trình sáng tạo.</p>
+    <div class="card" id="phlCard"><h3 style="margin-top:0">Bài giảng đã sửa: phát hành lại cho người học</h3>
+      <p class="note" style="font-size:.92rem;max-width:64em">Người học đọc bài giảng từ bản đã phát hành, không đọc thẳng kho. Vì vậy những chỗ đã sửa trong bài giảng gốc (ghi tên tác giả thơ, truyện, bài hát; cập nhật theo pháp luật hiện hành) chỉ tới người học sau khi phát hành lại. Nút dưới đây lấy gói bài học mới nhất của từng bộ trong kho rồi đưa lên. Khối học liệu tác giả đã duyệt được giữ nguyên; bản nháp chưa duyệt không được đưa lên.</p>
+      <p id="phlTt" class="note" role="status" style="margin:0">Đang kiểm tra...</p>
+      <div class="mrow" style="margin-top:10px;align-items:center"><button class="btn pri" id="phlGo" disabled>Phát hành lại</button><button class="btn ghost" id="phlXem">Kiểm tra lại</button><span class="note" id="phlMsg" role="status"></span></div>
+      <div id="phlKq"></div></div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Học liệu GIA SƯ SỐ: duyệt theo lô</h3>
+      <p class="note" style="font-size:.92rem;max-width:64em">Mỗi bài giảng được soạn thêm một khối học liệu gồm ba ý cốt lõi, một hoạt động và hai bài tập: một bài theo <b>Chương trình Việt Nam</b>, một bài theo <b>Phương pháp quốc tế</b>. Bản nháp chỉ tài khoản Quản trị thấy. Tác giả đọc, sửa chỗ cần sửa, bỏ khối không dùng, rồi bấm <b>Duyệt và phát hành</b>. Lúc đó người học mới thấy khối học liệu, và biên bản duyệt (thời điểm, các bài đã sửa, các bài đã bỏ) được ghi vào kho làm hồ sơ quá trình sáng tạo. Đọc xong các bộ của một lô thì có thể tích cam kết ở cuối lô để duyệt cả lô trong một lần bấm.</p>
       <div id="gssLo" class="note" role="status">Đang tải danh sách lô...</div></div>
     <div id="gssRv"></div>
     <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Mô hình học liệu và dẫn chứng</h3>
       <p class="note" style="font-size:.92rem;max-width:64em">Mỗi bộ sách và mỗi buổi luyện có hai nửa. <b>Nửa Chương trình Việt Nam</b> bám yêu cầu cần đạt của chương trình Việt Nam, nhưng lời văn, ví dụ, bài tập, hình vẽ đều do KK-EDU tự soạn. <b>Nửa Phương pháp quốc tế</b> luyện cùng kĩ năng đó qua ${the} cách học mang tên riêng của KK-EDU, tổng hợp từ cách dạy của 30 nền giáo dục. Người học chỉ thấy tên cách học; bảng dẫn chứng dưới đây chỉ hiện trong tài khoản Quản trị.</p>
       <div class="linkrow"><a class="btn pri" href="/luyen-tap/#dan-chung">Mở Phòng luyện GIA SƯ SỐ (có bảng dẫn chứng)</a><a class="btn" href="/luyen-tap/">Xem như người học</a></div>
       <div id="kk55Admin" style="margin-top:14px">${window.KK5050?KK5050.htmlDanChung():""}</div></div></div>`;
+  { const go=el.querySelector("#phlGo"), xem=el.querySelector("#phlXem");      /* tìm trong chính khung vừa vẽ: khung có thể chưa gắn vào trang */
+    if(go) go.onclick=phlRun;
+    if(xem) xem.onclick=()=>{ if(PHL.busy) return; PHL.tt=null; const k=$("#phlKq"); if(k) k.innerHTML=""; phlLoad(); }; }
+  if(PHL.tt) phlDraw(); else phlLoad();
   gssLoadLots();
 }
 async function gssLoadLots(){
@@ -6560,7 +6582,8 @@ function gssDrawLots(){
       <div class="gsstim"><label for="gssTim" class="note" style="margin:0">Tìm bộ sách</label><input id="gssTim" type="search" autocomplete="off" placeholder="Mã sách, môn hoặc lớp, ví dụ: Toán lớp 6" value="${esc(GSSA.tim||"")}"></div>
       <div id="gssLoDs"></div>`;
     let t=0; $("#gssTim").oninput=e=>{ GSSA.tim=e.target.value; clearTimeout(t); t=setTimeout(gssDrawLots,160); };
-    $("#gssLoDs").addEventListener("click",e=>{ const b=e.target.closest("button[data-code]"); if(b) gssOpen(b.dataset.code,b.dataset.lo); });
+    $("#gssLoDs").addEventListener("click",e=>{ const d=e.target.closest("button[data-loduyet]"); if(d){ gssApproveLot(d.dataset.loduyet); return; } const b=e.target.closest("button[data-code]"); if(b) gssOpen(b.dataset.code,b.dataset.lo); });
+    $("#gssLoDs").addEventListener("change",e=>{ const c=e.target; if(!c.dataset||!c.dataset.lock) return; if(c.checked) GSSA.loCk.add(c.dataset.lock); else GSSA.loCk.delete(c.dataset.lock); const b=c.closest(".gsslobar").querySelector("button[data-loduyet]"); if(b) b.disabled=!c.checked||GSSA.busy; });
     $("#gssLoDs").addEventListener("toggle",e=>{ const el=e.target; if(!el.dataset||!el.dataset.lo||GSSA.tim) return; if(el.open) GSSA.mo.add(el.dataset.lo); else GSSA.mo.delete(el.dataset.lo); },true);
   }
   $("#gssTong").innerHTML=`Đã soạn ${GSSA.lo.length} lô, ${all.length} bộ sách. Tác giả đã duyệt <b>${okAll}/${all.length}</b> bộ.`;
@@ -6571,8 +6594,8 @@ function gssDrawLots(){
     const n=l.sach.reduce((a,c)=>a+((CATALOG.find(x=>x.code===c)||{}).lessons||0),0), ok=l.sach.filter(c=>dv[c]).length;
     const mo=tu.length?true:(GSSA.mo.has(l.id)||l.sach.includes(GSSA.code));
     return `<details class="gsslo" data-lo="${esc(l.id)}" ${mo?"open":""}><summary>Lô ${esc(l.id)} <span>soạn ngày ${esc(gssNgay(l.ngay))} · ${l.sach.length} bộ sách · ${n} bài</span><span class="${ok===l.sach.length?"ok":""}">đã duyệt ${ok}/${l.sach.length}</span></summary>
-    <div class="gssbk">${ds.map(c=>{ const b=CATALOG.find(x=>x.code===c)||{}, m=dv[c];
-      return `<button type="button" data-code="${esc(c)}" data-lo="${esc(l.id)}" class="${GSSA.code===c?"on":""}" aria-pressed="${GSSA.code===c}"><b>${esc(c)}</b><span>${esc((b.subject||"")+" · "+(b.grade||b.level||""))} · ${b.lessons||0} bài</span><span class="${m?"ok":""}">${m?("Đã duyệt "+esc(gssLuc(m.luc))):"Chờ duyệt"}</span></button>`; }).join("")}</div></details>`;
+    <div class="gssbk">${ds.map(c=>{ const b=CATALOG.find(x=>x.code===c)||{}, m=dv[c], con=(m&&b.lessons)?Math.max(0,b.lessons-(m.n||0)-(m.bo||0)):0;
+      return `<button type="button" data-code="${esc(c)}" data-lo="${esc(l.id)}" class="${GSSA.code===c?"on":""}" aria-pressed="${GSSA.code===c}"><b>${esc(c)}</b><span>${esc((b.subject||"")+" · "+(b.grade||b.level||""))} · ${b.lessons||0} bài</span><span class="${m?"ok":""}">${m?("Đã duyệt "+esc(gssLuc(m.luc))+(con?" · còn "+con+" bài chưa phát hành":"")):"Chờ duyệt"}</span></button>`; }).join("")}</div>${tu.length?"":gssLoBarHTML(l)}</details>`;
   }).join("");
   $("#gssLoDs").innerHTML=html||`<p class="note">Không có bộ sách nào khớp với "${esc(GSSA.tim||"")}".</p>`;
 }
@@ -6590,7 +6613,7 @@ async function gssOpen(code, lo){
   if(GSSA.code!==code||!$("#gssRv")) return;
   if(err){ rv.innerHTML=`<div class="card" style="margin-top:14px"><div class="note">${esc(err)} <button class="btn sm" id="gssRe2">Thử lại</button></div></div>`; $("#gssRe2").onclick=()=>gssOpen(code,lo); return; }
   const dv=(j.duyet&&j.duyet.duyet)||null, src=(j.duyet&&j.duyet.bai)||{}, nhap=(j.nhap&&j.nhap.bai)||{};
-  GSSA.d={code, lo, pack, nhap, bai:{}, duyet:dv, dirty:false, luuY:(j.nhap&&j.nhap.luu_y)||{}, phat:!!(pack.gss&&pack.gss.at)};
+  GSSA.d={code, lo, pack, nhap, bai:{}, duyet:dv, dirty:false, luuY:(j.nhap&&j.nhap.luu_y)||{}, phat:!!(pack.gss&&pack.gss.at), da:new Set(Object.keys(src))};
   GSSA.sua=new Set((dv&&dv.sua)||[]); GSSA.bo=new Set((dv&&dv.bo)||[]);
   pack.lessons.forEach(L=>{ const g=src[L.ma]||nhap[L.ma]; if(g) GSSA.d.bai[L.ma]=JSON.parse(JSON.stringify(g)); });
   gssDrawReview();
@@ -6598,8 +6621,8 @@ async function gssOpen(code, lo){
 function gssRowHTML(L,i,b){
   const D=GSSA.d, g=D.bai[L.ma];
   if(!g) return `<details class="gssls"><summary>${i+1}. ${esc(L.bai)} <small>chưa có bản nháp</small></summary></details>`;
-  const bo=GSSA.bo.has(L.ma), sua=GSSA.sua.has(L.ma), ly=D.luuY&&D.luuY[L.ma];
-  return `<details class="gssls${bo?" bo":""}" data-ma="${esc(L.ma)}"><summary>${i+1}. ${esc(L.bai)} <small>${esc(L.ma)}${ly?" · cần xem kĩ":""}${sua?" · đã sửa":""}${bo?" · không dùng":""}</small></summary>
+  const bo=GSSA.bo.has(L.ma), sua=GSSA.sua.has(L.ma), ly=D.luuY&&D.luuY[L.ma], cho=!!(D.duyet&&D.da&&!D.da.has(L.ma)&&!bo);
+  return `<details class="gssls${bo?" bo":""}${(ly||cho)?" ky":""}" data-ma="${esc(L.ma)}"><summary>${i+1}. ${esc(L.bai)} <small>${esc(L.ma)}${ly?" · cần xem kĩ":""}${cho?" · chưa phát hành":""}${sua?" · đã sửa":""}${bo?" · không dùng":""}</small></summary>
     <div class="gssin">${ly?`<div class="alertbox" style="margin:10px 0 4px"><b>Người soạn đề nghị xem kĩ:</b> ${esc(ly)}</div>`:""}<p class="note" style="margin:8px 0"><b>Mục tiêu của bài:</b> ${(L.muc_tieu||[]).map(esc).join(" · ")}</p>
       <div class="gssview">${gssHTML({gss:g}, b, {noNguon:true})}</div>
       <div class="mrow" style="margin-top:10px"><button class="btn sm" data-act="sua">Sửa</button><label class="note" style="display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" data-act="dung" ${bo?"":"checked"} style="width:20px;height:20px"> Dùng khối này</label></div></div></details>`;
@@ -6623,17 +6646,22 @@ function gssEditHTML(ma){
 function gssDrawReview(){
   const rv=$("#gssRv"), D=GSSA.d; if(!rv||!D) return;
   const b=CATALOG.find(x=>x.code===D.code)||{}, Ls=D.pack.lessons, co=Ls.filter(L=>D.bai[L.ma]).length;
+  const chua=D.duyet?Ls.filter(L=>D.bai[L.ma]&&!D.da.has(L.ma)&&!GSSA.bo.has(L.ma)).length:0, nky=Ls.filter(L=>D.bai[L.ma]&&((D.luuY&&D.luuY[L.ma])||(D.duyet&&!D.da.has(L.ma)&&!GSSA.bo.has(L.ma)))).length;
   rv.innerHTML=`<div class="card" style="margin-top:14px">
     <h3 style="margin-top:0">${esc(D.code)} · ${esc(D.pack.ten||b.subject||"")}</h3>
     <p class="note" style="max-width:64em">${co}/${Ls.length} bài có bản nháp${Object.keys(D.luuY||{}).length?`, trong đó <b>${Object.keys(D.luuY).length} bài người soạn đề nghị xem kĩ</b> (có nhãn "cần xem kĩ")`:""}. ${D.duyet?("Lần duyệt gần nhất: "+esc(gssLuc(D.duyet.luc))+"."+((!D.phat&&S.mode==="firebase")?" <b>Biên bản duyệt đã ghi nhưng gói bài học của người học chưa có khối học liệu.</b> Tích cam kết rồi bấm Duyệt và phát hành để phát hành lại."
-      :"")):"Bộ này chưa duyệt lần nào."} Mở từng bài để đọc đúng như người học sẽ thấy. Bấm <b>Sửa</b> nếu cần chỉnh lời, bỏ dấu tích <b>Dùng khối này</b> nếu không muốn đưa khối đó lên.</p>
+      :"")):"Bộ này chưa duyệt lần nào."} Mở từng bài để đọc đúng như người học sẽ thấy. Bấm <b>Sửa</b> nếu cần chỉnh lời, bỏ dấu tích <b>Dùng khối này</b> nếu không muốn đưa khối đó lên.${chua?`<span id="gssChua"> <b>Còn ${chua} bài chưa phát hành</b> (để lại khi duyệt cả lô vì người soạn đề nghị xem kĩ): đọc ghi chú, sửa nếu cần, rồi bấm Duyệt và phát hành để đưa nốt.</span>`:""}</p>
+    <div class="mrow" style="margin:0 0 2px;gap:8px"><button type="button" class="btn sm ghost" id="gssMoHet" aria-pressed="false">Mở hết các bài</button>${nky?`<button type="button" class="btn sm ghost" id="gssLoc" aria-pressed="false">Chỉ hiện ${nky} bài cần xem kĩ</button>`:""}</div>
     <div id="gssList">${Ls.map((L,i)=>gssRowHTML(L,i,b)).join("")}</div>
     <div class="gssbar">
       <label><input type="checkbox" id="gssCk"><span>Tôi là tác giả Nguyễn Duy Điển. Tôi đã đọc các khối học liệu của bộ này, sửa những chỗ cần sửa, quyết định nội dung cuối cùng và chịu trách nhiệm về nội dung cũng như tính hợp pháp của chúng.</span></label>
       <div class="mrow" style="margin-top:10px;align-items:center"><button class="btn pri" id="gssGo" disabled>Duyệt và phát hành bộ này</button><button class="btn ghost" id="gssDl">Tải biên bản về máy</button><span class="note" id="gssMsg" role="status"></span></div>
     </div></div>`;
   const list=$("#gssList");
-  const redraw=ma=>{ const el=list.querySelector('details[data-ma="'+ma+'"]'); if(!el) return; const i=Ls.findIndex(L=>L.ma===ma); const t=document.createElement("div"); t.innerHTML=gssRowHTML(Ls[i],i,b); const nu=t.firstElementChild; nu.open=true; el.replaceWith(nu); };
+  const redraw=(ma,giu)=>{ const el=list.querySelector('details[data-ma="'+ma+'"]'); if(!el) return; const i=Ls.findIndex(L=>L.ma===ma); const t=document.createElement("div"); t.innerHTML=gssRowHTML(Ls[i],i,b); const nu=t.firstElementChild; nu.open=giu?el.open:true; el.replaceWith(nu); };
+  GSSA.redraw=redraw;
+  { const mh=$("#gssMoHet"); mh.onclick=()=>{ const mo=mh.getAttribute("aria-pressed")!=="true"; list.querySelectorAll("details.gssls").forEach(d=>{ if(!d.querySelector(".gssed")) d.open=mo; }); mh.setAttribute("aria-pressed",String(mo)); mh.textContent=mo?"Thu gọn các bài":"Mở hết các bài"; };
+    const lc=$("#gssLoc"); if(lc) lc.onclick=()=>{ const on=lc.getAttribute("aria-pressed")!=="true"; list.classList.toggle("locky",on); lc.setAttribute("aria-pressed",String(on)); lc.textContent=on?"Hiện tất cả các bài":("Chỉ hiện "+nky+" bài cần xem kĩ"); }; }
   list.addEventListener("change",e=>{ const c=e.target; if(c.dataset&&c.dataset.act==="dung"){ const ma=c.closest("details").dataset.ma; if(c.checked) GSSA.bo.delete(ma); else GSSA.bo.add(ma); D.dirty=true; redraw(ma); } });
   list.addEventListener("click",e=>{ const bt=e.target.closest("button[data-act]"); if(!bt) return; const el=bt.closest("details"), ma=el.dataset.ma, act=bt.dataset.act;
     if(act==="sua"){ el.querySelector(".gssview").outerHTML=gssEditHTML(ma); bt.parentElement.hidden=true; const f=el.querySelector("textarea"); if(f) f.focus(); return; }
@@ -6667,7 +6695,118 @@ async function gssPublish(code, P, gm){
   const CH=900000, nc=Math.ceil(gz.length/CH);
   for(let k=0;k<nc;k++) await db.doc("packs/"+code+"/c/"+k).set({k, z:firebase.firestore.Blob.fromUint8Array(gz.slice(k*CH,(k+1)*CH))});
   for(let k=nc;k<(m.nc||0);k++) await db.doc("packs/"+code+"/c/"+k).delete();
-  await db.doc("packs/"+code).set({schema:P.schema||m.schema||null, book:P.book||code, ten:P.ten||m.ten||"", s, t:JSON.stringify(P.lessons[0]), tt:JSON.stringify(P.lessons.slice(0,m.trialN||10)), n:P.lessons.length, nc, gzBytes:gz.length, rawBytes:enc.length, at:new Date().toISOString(), v:(m.v||1)+1, gss:gm},{merge:true});
+  const doc={schema:P.schema||m.schema||null, book:P.book||code, ten:P.ten||m.ten||"", s, t:JSON.stringify(P.lessons[0]), tt:JSON.stringify(P.lessons.slice(0,m.trialN||10)), n:P.lessons.length, nc, gzBytes:gz.length, rawBytes:enc.length, at:new Date().toISOString(), v:(m.v||1)+1, sg:gssDau(P)};
+  if(gm) doc.gss=gm;    /* phát hành lại bài giảng đã sửa mà bộ chưa duyệt lần nào thì không đụng tới trường gss */
+  await db.doc("packs/"+code).set(doc,{merge:true});
+}
+/* Gọi máy chủ khi chạy nhiều bộ liền nhau: máy chủ báo quá tần suất (429) thì chờ rồi thử lại, tối đa ba lần chờ. */
+async function gssThuLai(goi){ for(let k=0;;k++){ const r=await goi(); if(r.status!==429||k>=3) return r; const ra=parseFloat(r.headers.get("retry-after")); await new Promise(z=>setTimeout(z,Math.min(30000,(isFinite(ra)&&ra>=0?ra:4*(k+1))*1000))); } }
+/* Gói bài học mới nhất trong kho (qua máy chủ, quyền Quản trị): bỏ bản nháp, chỉ gắn những khối học liệu tác giả đã duyệt (bai). */
+async function gssGoiKho(code, bai){
+  const tok=await S.fb.auth().currentUser.getIdToken();
+  const pr=await gssThuLai(()=>fetch(window.KK_API+"/pack/"+encodeURIComponent(code),{headers:{authorization:"Bearer "+tok}})); if(!pr.ok) throw new Error("Chưa lấy được gói bài học từ kho ("+pr.status+").");
+  const P=await pr.json(); if(!P||!Array.isArray(P.lessons)||!P.lessons.length) throw new Error("Gói bài học từ kho không hợp lệ.");
+  P.lessons.forEach(L=>{ delete L.gss_nhap; if(bai&&bai[L.ma]) L.gss=Object.assign({},bai[L.ma],{v:1}); else delete L.gss; });
+  delete P.gss;
+  return P;
+}
+/* ---- Phát hành lại bài giảng đã sửa (24/12/2026) ----
+   Tình trạng từng bộ trong KK_PHL: bản người học đang đọc (packs/<mã>) có trường sg trùng dấu của kho thì đã khớp; chưa có tài liệu packs/<mã>
+   nghĩa là người học đọc thẳng từ kho qua máy chủ, không cần phát hành. Chỉ đọc, không ghi gì. */
+async function phlLoad(){
+  const tt=$("#phlTt"), go=$("#phlGo"); if(!tt||PHL.busy) return;
+  const ds=Object.keys(KK_PHL.bo||{});
+  if(!ds.length){ tt.textContent="Không có bộ sách nào cần phát hành lại."; if(go) go.hidden=true; return; }
+  if(!(S.mode==="firebase"&&S.caps&&S.caps.db)){ tt.textContent="Chỉ kiểm tra được khi đăng nhập tài khoản Quản trị trên trang thật."; return; }
+  tt.textContent="Đang kiểm tra "+ds.length+" bộ sách...";
+  const db=S.caps.db, kq={can:[], xong:[], kho:[], loi:[]};
+  for(let i=0;i<ds.length;i+=8){
+    await Promise.all(ds.slice(i,i+8).map(async c=>{ try{ const m=await withTimeout(db.doc("packs/"+c).get(),10000); if(!m.exists) kq.kho.push(c); else if(((m.data()||{}).sg)===KK_PHL.bo[c]) kq.xong.push(c); else kq.can.push(c); }catch(e){ kq.loi.push(c); } }));
+  }
+  Object.keys(kq).forEach(k=>kq[k].sort());
+  PHL.tt=kq; phlDraw();
+}
+function phlDraw(){
+  const tt=$("#phlTt"), go=$("#phlGo"), k=PHL.tt; if(!tt||!k) return;
+  tt.innerHTML=`<b>${Object.keys(KK_PHL.bo).length} bộ sách</b> có bài giảng đã sửa trong kho (lần sửa gần nhất ${esc(gssNgay(KK_PHL.ngay))}): <b>${k.can.length} bộ cần phát hành lại</b>, ${k.xong.length} bộ đã khớp với kho${k.kho.length?`, ${k.kho.length} bộ người học đọc thẳng từ kho`:""}${k.loi.length?`, ${k.loi.length} bộ chưa kiểm tra được`:""}.`;
+  if(go){ go.hidden=false; go.textContent=PHL.busy?"Đang phát hành lại...":(k.can.length?("Phát hành lại "+k.can.length+" bộ"):"Đã phát hành lại đủ"); go.disabled=PHL.busy||GSSA.busy||!k.can.length; }
+}
+async function phlRun(){
+  const k=PHL.tt; if(PHL.busy||GSSA.busy||!k||!k.can.length) return;
+  const ds=k.can.slice();
+  if(!(await kkConfirm("Phát hành lại <b>"+ds.length+" bộ sách</b> có bài giảng đã sửa? Với mỗi bộ, gói bài học mới nhất trong kho sẽ thay cho bản người học đang đọc. Khối học liệu tác giả đã duyệt được giữ nguyên; bản nháp chưa duyệt không được đưa lên.","Phát hành lại"))) return;
+  PHL.busy=true; GSSA.busy=true; phlDraw(); gssDrawLots();
+  const say=t=>{ const e=$("#phlMsg"); if(e) e.textContent=t; }, loi=[]; let xong=0;
+  const mot=async code=>{
+    try{
+      /* khối học liệu đã duyệt của bộ (nếu có) lấy từ biên bản duyệt trong kho, để phát hành lại không làm mất khối đã duyệt */
+      let bai=null, gm=null;
+      const r=await gssThuLai(()=>adminAssistFetch("/admin/gss/"+encodeURIComponent(code)));
+      if(r.ok){ const j=await r.json().catch(()=>null), d=j&&j.duyet; if(d&&d.bai&&d.duyet){ bai=d.bai; gm={lo:d.lo||null, at:d.duyet.luc, n:Object.keys(d.bai).length, sua:(d.duyet.sua||[]).length, bo:(d.duyet.bo||[]).length}; } }
+      else if(r.status!==404) throw new Error("máy chủ trả lỗi "+r.status+" khi đọc biên bản duyệt");
+      const P=await gssGoiKho(code, bai);
+      if(P.book&&P.book!==code) throw new Error("gói trả về không đúng mã sách");
+      if(gssDau(P)!==KK_PHL.bo[code]||JSON.stringify(P).includes("KK-"+"2026")) throw new Error("máy chủ chưa trả bản mới nhất của bộ này, thử lại sau ít phút");
+      if(gm) P.gss={lo:gm.lo, at:gm.at, n:gm.n};
+      await gssPublish(code, P, gm);
+      delete S.goiCache[code]; xong++; k.can=k.can.filter(c=>c!==code); k.xong.push(code);
+    }catch(e){ loi.push(code+": "+((e&&e.message)||e)); }
+    say("Đã xử lí "+(xong+loi.length)+"/"+ds.length+" bộ...");
+  };
+  /* ba bộ một lượt: đủ nhanh mà không dồn máy chủ */
+  const hang=ds.slice(); say("Đang phát hành lại "+ds.length+" bộ...");
+  await Promise.all([0,1,2].map(async()=>{ while(hang.length) await mot(hang.shift()); }));
+  PHL.busy=false; GSSA.busy=false; k.xong.sort(); say(""); phlDraw(); gssDrawLots();
+  const kqEl=$("#phlKq"); if(kqEl) kqEl.innerHTML=`<p class="note" style="margin:10px 0 0" role="status">Đã phát hành lại <b>${xong} bộ</b> lúc ${esc(gssLuc(new Date().toISOString()))}.${loi.length?` <b>${loi.length} bộ chưa xong</b>, bấm lại nút để làm tiếp:`:""}</p>${loi.length?`<ul class="phlkq">${loi.slice(0,40).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}`;
+  toast("Đã phát hành lại "+xong+" bộ"+(loi.length?(", "+loi.length+" bộ chưa xong"):""));
+}
+/* ---- Duyệt cả lô (24/12/2026) ----
+   Tác giả tích cam kết một lần cho các bộ chờ duyệt của lô rồi bấm một lần. Mỗi bộ vẫn có biên bản duyệt riêng trong kho.
+   Bài nào người soạn đề nghị xem kĩ thì để lại, chưa phát hành: tác giả mở bộ đó, đọc ghi chú rồi duyệt riêng. */
+function gssLoBarHTML(l){
+  const dv=GSSA.dv||{}, cho=l.sach.filter(c=>!dv[c]), msg=GSSA.loMsg[l.id]||"";
+  if(!cho.length) return msg?`<div class="gsslobar"><p class="note" style="margin:0" role="status">${esc(msg)}</p></div>`:"";
+  const n=cho.reduce((a,c)=>a+((CATALOG.find(x=>x.code===c)||{}).lessons||0),0), ck=GSSA.loCk.has(l.id);
+  return `<div class="gsslobar" data-lo="${esc(l.id)}">
+    <p class="note" style="margin:0">Duyệt cả lô: còn <b>${cho.length} bộ chờ duyệt</b>, ${n} bài. Bài nào người soạn đề nghị xem kĩ thì chưa đi theo lần duyệt này: mở bộ đó, đọc ghi chú rồi duyệt riêng.</p>
+    <label><input type="checkbox" data-lock="${esc(l.id)}" ${ck?"checked":""} ${GSSA.busy?"disabled":""}><span>Tôi là tác giả Nguyễn Duy Điển. Tôi đã đọc các khối học liệu của những bộ chờ duyệt trong lô này, sửa những chỗ cần sửa, quyết định nội dung cuối cùng và chịu trách nhiệm về nội dung cũng như tính hợp pháp của chúng.</span></label>
+    <div class="mrow" style="margin-top:8px;align-items:center"><button type="button" class="btn pri" data-loduyet="${esc(l.id)}" ${ck&&!GSSA.busy?"":"disabled"}>Duyệt và phát hành ${cho.length} bộ của lô ${esc(l.id)}</button><span class="note" data-lomsg="${esc(l.id)}" role="status">${esc(msg)}</span></div></div>`;
+}
+async function gssApproveLot(loId){
+  const l=(GSSA.lo||[]).find(x=>x.id===loId); if(!l||GSSA.busy||PHL.busy||!GSSA.loCk.has(loId)) return;
+  if(GSSA.d&&GSSA.d.dirty){ toast("Bộ "+GSSA.d.code+" có chỗ đã sửa nhưng chưa duyệt. Duyệt bộ đó trước rồi mới duyệt cả lô."); return; }
+  const cho=l.sach.filter(c=>!(GSSA.dv||{})[c]); if(!cho.length) return;
+  if(!(await kkConfirm("Duyệt và phát hành <b>"+cho.length+" bộ sách</b> chờ duyệt của lô <b>"+esc(loId)+"</b>? Mỗi bộ được ghi một biên bản duyệt đứng tên tác giả. Người học sẽ thấy khối học liệu ngay sau khi phát hành. Bài nào người soạn đề nghị xem kĩ thì chưa phát hành.","Duyệt và phát hành"))) return;
+  GSSA.busy=true; const say=t=>{ GSSA.loMsg[loId]=t; const e=document.querySelector('[data-lomsg="'+loId+'"]'); if(e) e.textContent=t; };
+  say("Đang duyệt "+cho.length+" bộ..."); gssDrawLots(); phlDraw();
+  let xong=0, khoi=0, de=0, dung=""; const toan=[];
+  for(let i=0;i<cho.length;i++){
+    const code=cho[i], thu="Bộ "+(i+1)+"/"+cho.length+" ("+code+"): ";
+    try{
+      say(thu+"đọc bản nháp...");
+      const r=await gssThuLai(()=>adminAssistFetch("/admin/gss/"+encodeURIComponent(code))); const j=await r.json().catch(()=>null);
+      if(!r.ok||!j||!j.nhap||!j.nhap.bai) throw new Error(r.status===404?"chưa có bản nháp":("máy chủ trả lỗi "+r.status));
+      say(thu+"lấy gói bài học từ kho...");
+      const P=await gssGoiKho(code, null), nhap=j.nhap.bai, ky=j.nhap.luu_y||{}, bai={}; let lai=0;
+      P.lessons.forEach(L=>{ if(!nhap[L.ma]) return; if(ky[L.ma]) lai++; else bai[L.ma]=nhap[L.ma]; });
+      const n=Object.keys(bai).length; de+=lai;
+      if(!n){ toan.push(code); continue; }       /* cả bộ đều cần xem kĩ: để nguyên, chờ tác giả duyệt riêng */
+      say(thu+"ghi biên bản duyệt vào kho...");
+      const than=JSON.stringify({cam_ket:true, lo:loId, sua:[], bo:[], bai});
+      const r2=await gssThuLai(()=>adminAssistFetch("/admin/gss/"+encodeURIComponent(code),{method:"POST", body:than}));
+      const j2=await r2.json().catch(()=>({})); if(!r2.ok||!j2.ok) throw new Error("máy chủ chưa ghi được biên bản ("+(j2.detail||j2.error||r2.status)+")");
+      P.lessons.forEach(L=>{ if(bai[L.ma]) L.gss=Object.assign({},bai[L.ma],{v:1}); }); P.gss={lo:loId, at:j2.luc, n};
+      say(thu+"phát hành cho người học...");
+      await gssPublish(code, P, {lo:loId, at:j2.luc, n, sua:0, bo:0});
+      (GSSA.dv=GSSA.dv||{})[code]={luc:j2.luc, n, sua:0, bo:0, lo:loId}; delete S.goiCache[code]; xong++; khoi+=n;
+      if(PHL.tt&&KK_PHL.bo[code]&&PHL.tt.can.includes(code)&&gssDau(P)===KK_PHL.bo[code]){ PHL.tt.can=PHL.tt.can.filter(c=>c!==code); PHL.tt.xong.push(code); PHL.tt.xong.sort(); }
+      gssDrawLots();
+    }catch(e){ dung=code+": "+((e&&e.message)||e); break; }
+  }
+  GSSA.busy=false; if(!dung) GSSA.loCk.delete(loId);
+  say("Đã duyệt và phát hành "+xong+" bộ ("+khoi+" bài) lúc "+gssLuc(new Date().toISOString())+"."+(de?" Để lại "+de+" bài người soạn đề nghị xem kĩ, chưa phát hành: mở từng bộ để đọc ghi chú rồi duyệt bộ đó.":"")+(toan.length?" Bộ "+toan.join(", ")+" chỉ gồm bài cần xem kĩ nên chưa duyệt: mở bộ đó để duyệt riêng.":"")+(dung?" Dừng ở "+dung+". Bấm lại để làm tiếp.":""));
+  toast(dung?"Duyệt cả lô chưa xong":"Đã duyệt lô "+loId); gssDrawLots(); phlDraw();
+  if(GSSA.code&&cho.includes(GSSA.code)){ const c=GSSA.code; GSSA.d=null; gssOpen(c, loId); }
 }
 async function gssApprove(){
   const D=GSSA.d, ck=$("#gssCk"), go=$("#gssGo"), msg=$("#gssMsg"); if(!D||GSSA.busy||!ck||!ck.checked) return;
@@ -6682,14 +6821,13 @@ async function gssApprove(){
     const r=await adminAssistFetch("/admin/gss/"+encodeURIComponent(D.code),{method:"POST", body:JSON.stringify({cam_ket:true, lo:D.lo, sua, bo, bai})});
     const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw new Error("Máy chủ chưa ghi được biên bản ("+(j.detail||j.error||r.status)+").");
     say("Bước 2/3: lấy gói bài học từ kho...");
-    const tok=await S.fb.auth().currentUser.getIdToken();
-    const pr=await fetch(window.KK_API+"/pack/"+encodeURIComponent(D.code),{headers:{authorization:"Bearer "+tok}}); if(!pr.ok) throw new Error("Chưa lấy được gói bài học từ kho ("+pr.status+").");
-    const P=await pr.json(); if(!P||!Array.isArray(P.lessons)||!P.lessons.length) throw new Error("Gói bài học từ kho không hợp lệ.");
-    P.lessons.forEach(L=>{ delete L.gss_nhap; if(bai[L.ma]) L.gss=Object.assign({},bai[L.ma],{v:1}); else delete L.gss; });
+    const P=await gssGoiKho(D.code, bai);
     P.gss={lo:D.lo, at:j.luc, n};
     say("Bước 3/3: phát hành cho người học...");
     await gssPublish(D.code, P, {lo:D.lo, at:j.luc, n, sua:sua.length, bo:bo.length});
     (GSSA.dv=GSSA.dv||{})[D.code]={luc:j.luc, n, sua:sua.length, bo:bo.length, lo:D.lo}; delete S.goiCache[D.code]; D.duyet={luc:j.luc, sua, bo}; D.phat=true; D.dirty=false;
+    { const truoc=D.da||new Set(); D.da=new Set(Object.keys(bai)); if(truoc.size&&GSSA.d===D&&GSSA.redraw) D.pack.lessons.forEach(L=>{ if(D.da.has(L.ma)&&!truoc.has(L.ma)) GSSA.redraw(L.ma,true); }); const cc=$("#gssChua"); if(cc) cc.remove(); }
+    if(PHL.tt&&KK_PHL.bo[D.code]&&PHL.tt.can.includes(D.code)&&gssDau(P)===KK_PHL.bo[D.code]){ PHL.tt.can=PHL.tt.can.filter(c=>c!==D.code); PHL.tt.xong.push(D.code); PHL.tt.xong.sort(); phlDraw(); }
     say("Đã duyệt và phát hành "+n+" bài lúc "+gssLuc(j.luc)+"."); toast("Đã phát hành "+D.code); gssDrawLots();
   }catch(e){ say("Chưa xong: "+((e&&e.message)||e)+" Bấm lại để thử lần nữa."); }
   GSSA.busy=false; if($("#gssGo")) $("#gssGo").disabled=!($("#gssCk")&&$("#gssCk").checked);
@@ -7392,6 +7530,15 @@ function adminHelp(el){
     <li><b>Tự động hóa (bật một lần):</b> thẻ Người mua, khung <b>Tự động hóa</b> có 3 mục. Mục 2 nối SePay để <b>tiền về là gói tự mở</b>; mục 3 nối Brevo để <b>email tự gửi</b>. Mỗi mục có hướng dẫn từng bước và nút kiểm tra. Khóa được mã hóa, không hiện lại.</li>
     <li><b>Số đỏ cạnh chữ Quản trị và thẻ Người mua</b> là số việc cần bạn tự tay xử lý: đơn khách đã báo chuyển khoản, đơn chuyển thiếu, tiền về không rõ của ai. Hết việc thì số biến mất.</li>
     <li><b>Khách báo không kích hoạt được:</b> hỏi khách đang cầm mã dạng gì. Mã KX-... là mã xác thực độ tuổi, cần cấp mã KKGS-... hoặc kích hoạt trực tiếp. Trang hướng dẫn cho khách: <a href="/kich-hoat/" target="_blank" rel="noopener">www.kk-edu.com/kich-hoat/</a>.</li>
+  </ul></div>
+  <div class="card" style="max-width:52em;margin-bottom:14px">
+  <div class="eyebrow">Cập nhật 24/12/2026</div><h3 style="margin-top:.1em">Đưa bài giảng và học liệu tới người học</h3>
+  <div class="note" style="margin-bottom:8px">Người học đọc bản đã phát hành, không đọc thẳng kho. Mọi thao tác nằm ở thẻ <b>Học liệu GIA SƯ SỐ</b>.</div>
+  <ul style="padding-left:20px;line-height:1.8;margin:0">
+    <li><b>Bài giảng gốc đã sửa trong kho:</b> khung <b>Bài giảng đã sửa</b> đếm số bộ cần làm; bấm <b>Phát hành lại</b> một lần. Bộ nào báo "máy chủ chưa trả bản mới nhất" thì chờ ít phút rồi bấm lại.</li>
+    <li><b>Duyệt từng bộ:</b> mở bộ, đọc các khối (nút <b>Mở hết các bài</b>), bấm <b>Sửa</b> chỗ cần sửa, bỏ khối không dùng, tích cam kết rồi bấm <b>Duyệt và phát hành bộ này</b>.</li>
+    <li><b>Duyệt cả lô:</b> đọc xong các bộ của lô thì tích cam kết ở cuối lô và bấm một lần. Bài có nhãn <b>cần xem kĩ</b> được để lại: mở bộ đó, đọc ghi chú của người soạn rồi duyệt riêng để đưa nốt.</li>
+    <li><b>Dấu tích cam kết</b> là lời cam đoan của tác giả rằng đã đọc, sửa và quyết định nội dung cuối cùng. Biên bản duyệt được ghi vào kho làm hồ sơ quá trình sáng tạo, vì vậy chỉ tác giả tự tích.</li>
   </ul></div>
   <div class="card" style="max-width:52em">
   <h3>Vận hành bản thí điểm (hosting miễn phí)</h3>
